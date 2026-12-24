@@ -1,0 +1,2 @@
+compiled for the ATmega328P: 11100 of 30720 bytes of program memory (36 %), 397 of 2048 bytes of RAM (19 %)
+machine code run on a simulated new board: starts and asks for the set-up

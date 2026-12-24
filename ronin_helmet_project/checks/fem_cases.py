@@ -13,7 +13,7 @@ if case=='small':
     run('servo link, lifting (4.2 N)',L,.5,near(Ap,9.5),[(near(C0,1.9),f(4.2))],X); run('servo link, stalled, jammed shut %.0f N'%FC,L,.5,near(Ap,9.5),[(near(C0,1.9),f(FC))],X); run('servo link, 10 N sideways knock',L,.5,near(Ap,9.5),[(near(C0,1.9),(10,0,0))],X)
     F=ROD; rd=np.array([S['BIG_F'],S['BIG_Z']])-Ap; rd/=np.linalg.norm(rd); fr=np.array([0,*(F*rd)])
     run('crank, stalled, rod force %.0f N'%F,M['Crank_Left'],.5,lambda p:p[:,0]>105.9,[(near(Ap+t0,1.9,xb=c0+3),fr)],X)
-    run('push rod, stalled',M['Push_Rod'],.5,near(Ap+t0,1.9),[(near(Ps+s0,1.9),-fr)],X)
+    tip=near(Ps+s0,1.9); v,o=fem.voxels(M['Push_Rod'],.5); P_,x,s,c,*_=fem.solve(v,o,.5,near(Ap+t0,1.9),[(tip,-fr)],springs=[(tip,X,5000.,0.)]); vm=fem.mises(s); k=~(near(Ap+t0,2.9)(c)|near(Ps+s0,2.9)(c)); print('push rod, stalled, both ends screwed on  away from the screws %.1f MPa; bows sideways %.2f mm'%(vm[k].max(),np.abs(x[:,0]).max()),flush=True)
     run('servo arm, stalled',M['Servo_Arm_Left'],.5,lambda p:(np.hypot(p[:,1]-Ps[0],p[:,2]-Ps[1])<10.5)&(p[:,0]<a0+.3),[(near(Ps+s0,1.9,xa=a0+2.4),fr)],X)
 if case=='mount':
     P0,A0,U,W,_=Q.drive_frame(S); mid=S['BIG_L']/2-S['BIG_SHAFT']; F=1.0/0.0495/2*1000/1000

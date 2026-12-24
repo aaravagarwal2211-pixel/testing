@@ -1,0 +1,240 @@
+{
+ "Jaw": {
+  "total": 216.82053992671965,
+  "support": 1.3975428987519893,
+  "brim": 1.3179306243479978,
+  "time": "5h 53m 51s",
+  "sec": 34
+ },
+ "Rear": {
+  "total": 147.8321408093007,
+  "support": 7.780655051466985,
+  "brim": 1.2997105752280007,
+  "time": "3h 57m 10s",
+  "sec": 27
+ },
+ "Side_Left": {
+  "total": 139.00904301576838,
+  "support": 7.840434950321514,
+  "brim": 0.7849015604559971,
+  "time": "4h 55m 58s",
+  "sec": 27
+ },
+ "Side_Right": {
+  "total": 138.85095829362052,
+  "support": 7.698883485331488,
+  "brim": 0.7812199450899965,
+  "time": "4h 56m 14s",
+  "sec": 24
+ },
+ "00_JOINT_TEST_print_first": {
+  "total": 4.275876063705998,
+  "support": 0.06433016943599991,
+  "brim": 0.0,
+  "time": "20m 49s",
+  "sec": 2
+ },
+ "Brow": {
+  "total": 34.183301570392416,
+  "support": 1.6456574356299922,
+  "brim": 0.8189852435439958,
+  "time": "1h 19m 55s",
+  "sec": 10
+ },
+ "Cable_Clip_x3": {
+  "total": 0.5029008217739983,
+  "support": 0.0,
+  "brim": 0.0,
+  "time": "4m 58s",
+  "sec": 1
+ },
+ "Crank_Cap_x2": {
+  "total": 0.2807081040919995,
+  "support": 0.0,
+  "brim": 0.0,
+  "time": "1m 13s",
+  "sec": 0
+ },
+ "Crank_Left": {
+  "total": 2.795888903963953,
+  "support": 0.0,
+  "brim": 0.0,
+  "time": "8m 39s",
+  "sec": 2
+ },
+ "Crank_Right": {
+  "total": 2.7981757443899427,
+  "support": 0.0,
+  "brim": 0.0,
+  "time": "8m 41s",
+  "sec": 2
+ },
+ "Crown_Left": {
+  "total": 72.57442340238764,
+  "support": 0.0,
+  "brim": 0.9976598200399976,
+  "time": "2h 23m 28s",
+  "sec": 14
+ },
+ "Crown_Right": {
+  "total": 72.58726445738047,
+  "support": 0.0,
+  "brim": 0.9976936083659963,
+  "time": "2h 23m 34s",
+  "sec": 13
+ },
+ "Fan_Seat_Left": {
+  "total": 4.403859085314003,
+  "support": 0.0,
+  "brim": 0.0,
+  "time": "11m 16s",
+  "sec": 2
+ },
+ "Fan_Seat_Right": {
+  "total": 4.397884665122,
+  "support": 0.0,
+  "brim": 0.0,
+  "time": "11m 14s",
+  "sec": 2
+ },
+ "Glasses_Guide_x2": {
+  "total": 3.1716115104440115,
+  "support": 0.0,
+  "brim": 0.0,
+  "time": "11m 54s",
+  "sec": 1
+ },
+ "Link_Guide_Left": {
+  "total": 1.8386657774940032,
+  "support": 0.0,
+  "brim": 0.0,
+  "time": "4m 48s",
+  "sec": 1
+ },
+ "Link_Guide_Right": {
+  "total": 1.841541244556007,
+  "support": 0.0,
+  "brim": 0.0,
+  "time": "4m 45s",
+  "sec": 1
+ },
+ "Link_Servo_x2": {
+  "total": 3.7289204538560883,
+  "support": 0.9232383927780076,
+  "brim": 0.0,
+  "time": "12m 32s",
+  "sec": 2
+ },
+ "Mount_Left": {
+  "total": 17.459440292346223,
+  "support": 1.042478856510003,
+  "brim": 0.021735675234000013,
+  "time": "57m 51s",
+  "sec": 5
+ },
+ "Mount_Right": {
+  "total": 17.466404027566174,
+  "support": 1.0279868257880007,
+  "brim": 0.021736540072000002,
+  "time": "57m 44s",
+  "sec": 5
+ },
+ "Nape": {
+  "total": 43.231365139925416,
+  "support": 0.0,
+  "brim": 1.3255232757259947,
+  "time": "1h 41m 17s",
+  "sec": 8
+ },
+ "Pin_x34": {
+  "total": 0.17813241253599987,
+  "support": 0.06443141512599991,
+  "brim": 0.0,
+  "time": "1m 35s",
+  "sec": 1
+ },
+ "Pod_Left": {
+  "total": 11.067429642516037,
+  "support": 0.19001981959999925,
+  "brim": 0.2141896559399998,
+  "time": "39m 2s",
+  "sec": 4
+ },
+ "Pod_Right": {
+  "total": 11.092455101858034,
+  "support": 0.20892932353800028,
+  "brim": 0.2141892980759999,
+  "time": "39m 4s",
+  "sec": 3
+ },
+ "Push_Rod_x2": {
+  "total": 1.6033931007899889,
+  "support": 0.0,
+  "brim": 0.0,
+  "time": "4m 18s",
+  "sec": 1
+ },
+ "Rail_x2": {
+  "total": 5.774347912995983,
+  "support": 0.0,
+  "brim": 0.0,
+  "time": "14m 34s",
+  "sec": 1
+ },
+ "Servo_Arm_Left": {
+  "total": 1.9331274098240256,
+  "support": 0.0,
+  "brim": 0.0,
+  "time": "5m 50s",
+  "sec": 2
+ },
+ "Servo_Arm_Right": {
+  "total": 1.9299773417860262,
+  "support": 0.0,
+  "brim": 0.0,
+  "time": "5m 50s",
+  "sec": 1
+ },
+ "Servo_Frame_Left": {
+  "total": 16.05796214211762,
+  "support": 0.8751563523560086,
+  "brim": 0.0,
+  "time": "42m 32s",
+  "sec": 4
+ },
+ "Servo_Frame_Right": {
+  "total": 16.036872739445606,
+  "support": 0.8547561957480018,
+  "brim": 0.0,
+  "time": "42m 40s",
+  "sec": 4
+ },
+ "Servo_Plate_Left": {
+  "total": 4.915056268199195,
+  "support": 0.0,
+  "brim": 0.0,
+  "time": "14m 45s",
+  "sec": 2
+ },
+ "Servo_Plate_Right": {
+  "total": 4.921805791993194,
+  "support": 0.0,
+  "brim": 0.0,
+  "time": "14m 42s",
+  "sec": 2
+ },
+ "Tab_Left": {
+  "total": 1.2558843727820024,
+  "support": 0.0,
+  "brim": 0.0,
+  "time": "10m 12s",
+  "sec": 2
+ },
+ "Tab_Right": {
+  "total": 1.2590851680420005,
+  "support": 0.0,
+  "brim": 0.0,
+  "time": "10m 12s",
+  "sec": 2
+ }
+}

@@ -1,2 +1,2 @@
 lowest side point [103. -21. -69.]
-shell pulled apart with 20 N each side at the lower edge: opens 2.3 mm in all, peak 3.5 MPa at x 92 F -32 z -51  [37899 bricks 11720 steps 231s]
+shell pulled apart with 20 N each side at the lower edge: opens 2.3 mm in all, peak 3.5 MPa at x 92 F -32 z -51  [37907 bricks 0 steps 24s]

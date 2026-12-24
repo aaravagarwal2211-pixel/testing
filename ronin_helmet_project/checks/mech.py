@@ -41,7 +41,7 @@ probe=[np.array(p)-C0 for p in ((140,60),(150,-60),(100,-120),(120,100))]
 for _ in range(400):
     e=rng.uniform(-.4,.4,(4,2)); s=rng.uniform(-3,3); r=path(A+e[0],B+e[1],C0+e[2],D0+e[3],np.clip(dg[::8],0,200)+s*(dg[::8]>0)); dv.append([[np.linalg.norm(P0(x[0],x[3],p)-P0(C[8*i],ph[8*i],p)) for p in probe] for i,x in enumerate(r)])
 dv=np.array(dv); print('position error of the face with 0.4 mm pivot error and 3 deg servo error: closed 95%% %.1f mm, during travel 95%% %.1f mm, at open %.1f mm'%(np.percentile(dv[:,0].max(1),95),np.percentile(dv[:,1:-1].max((1,2)),95),np.percentile(dv[:,-1].max(1),95)))
-one=path(A,B,C0,D0,dg+3); print('one servo 3 deg ahead of the other: sides differ by up to %.1f mm (twist of the face)'%max(np.linalg.norm(P0(x[0],x[3],p)-P0(C[i],ph[i],p)) for i,x in enumerate(one) for p in probe))
+one=path(A,B,C0,D0,dg+3); print('one CRANK 3 deg ahead, if the face had no stiffness at all: sides would differ by up to %.1f mm (the real, stiff face: see fem_big links)'%max(np.linalg.norm(P0(x[0],x[3],p)-P0(C[i],ph[i],p)) for i,x in enumerate(one) for p in probe))
 
 # the servo's side of the push rod drive
 dr=Q.drive_solve(R.SIZES); sv,ck=dr['servo'],dr['crank']; gr_=np.gradient(ck,sv); se=(sv>=0)&(sv<=R.SIZES['SERVO_SWING']); lv=np.interp(dg,ck[se],gr_[se]); print('drive: servo turns %.0f deg, arm %.2f mm, rod %.2f mm, crank at 33 deg = servo at %.1f; %.0f deg from the dead point at both ends'%(R.SIZES['SERVO_SWING'],dr['arm'],dr['rod'],Q.servo_angle(R.SIZES,33.),dr['margin']))

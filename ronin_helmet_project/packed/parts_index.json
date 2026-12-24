@@ -1,5 +1,97 @@
 {
- "sizes": {},
+ "sizes": {
+  "SCALE_WIDTH": 0.975,
+  "SCALE_LENGTH": 0.96,
+  "SCALE_HEIGHT": 0.96,
+  "BACK_ROOM": 0.0,
+  "CHANNEL_FILL": 6.0,
+  "GLASS_WIDTH": 151.6,
+  "GLASS_F": 125.0,
+  "GLASS_DEEP": 23.0,
+  "GLASS_LOW": 12.0,
+  "GLASS_HIGH": 54.0,
+  "GLASS_GAP": 2.5,
+  "WALL": 2.65,
+  "ROUND_OUT": 1.0,
+  "ROUND_IN": 2.0,
+  "MOVE_GAP": 1.6,
+  "CROWN_CUT": 136.0,
+  "REAR_CUT": -36.0,
+  "NAPE_CUT": -8.3,
+  "FACE_CUT_F": 38.0,
+  "FACE_CUT_Z": 24.05,
+  "FACE_CUT_TILT": 4.5,
+  "POD_FOOT": 0.7,
+  "JOINT_CLEARANCE": 0.2,
+  "BED_CHAMFER": 0.4,
+  "PIN_D": 4.0,
+  "PIN_DEEP": 5.0,
+  "BOSS_WALL": 2.5,
+  "SERVO_L": 40.8,
+  "SERVO_W": 20.0,
+  "SERVO_H": 26.0,
+  "SERVO_SHAFT": 10.4,
+  "SERVO_HOLES_L": 49.5,
+  "SERVO_HOLES_W": 10.0,
+  "SERVO_DROP": 8.0,
+  "HORN_D": 20.0,
+  "HORN_CIRCLE": 14.0,
+  "HORN_SCREW": 3.3,
+  "HORN_HEAD": 6.3,
+  "FAN_SIZE": 30.0,
+  "FAN_HOLES": 24.0,
+  "BUTTON_D": 12.2,
+  "BUTTON_F": -58.0,
+  "BUTTON_Z": 48.0,
+  "GUIDE_X": 79.0,
+  "BIG_EARS": 28.0,
+  "BIG_TOP": 38.0,
+  "BIG_HORN": 47.2,
+  "BIG_EAR_T": 2.5,
+  "BIG_L": 40.8,
+  "BIG_W": 20.2,
+  "BIG_SHAFT": 10.4,
+  "BIG_F": 54.0,
+  "BIG_Z": 119.5,
+  "BIG_DEG": 326.0,
+  "ARM_R": 11.0,
+  "ARM_FROM": 34.0,
+  "SERVO_SWING": 125.0,
+  "SERVO_TURN": 1,
+  "DRIVE_GAP": 0.45,
+  "DRIVE_PLATE": 3.2,
+  "ROD_PLATE": 3.1,
+  "ROD_RIB": 3.6,
+  "MAGNET_D": 0.0,
+  "MAGNET_AT": 57.5,
+  "RECESS_X": 106.0,
+  "LINK_IN": 0.8,
+  "LINK_THICK": 3.0,
+  "LINK_PLATE": 2.8,
+  "LINK_STEP": 3.4,
+  "LINK_STEP_FROM": 14.5,
+  "LINK_STEP_TO": 52.5,
+  "LINK_COVER": 0.8,
+  "EAR_IN": 4.2,
+  "EAR_THICK": 2.7,
+  "POD_OUT": 0.0,
+  "MOUNT_SEAT": 3.3,
+  "RAIL_LENGTH": 58.0,
+  "RAIL_F": 57.0,
+  "RAIL_Z": 34.0,
+  "RAIL_SLOTS": 5,
+  "RAIL_PITCH": 10.008,
+  "RAIL_SLOT": 5.23,
+  "RAIL_X": 122.2,
+  "RAIL_YAW": 1.5,
+  "RAIL_TILT": 4.5,
+  "FAN_X": 40.0,
+  "FAN_F": -14.0,
+  "FAN_BORE": 28.0,
+  "FAN_RING": 2.2,
+  "VENT_SLOT": 4.8,
+  "VENT_RIB": 2.8
+ },
  "parts": {
   "Crown_Left": {
    "file": "Crown_Left.stl",
@@ -44,7 +136,7 @@
     56.09825897216797,
     136.0
    ],
-   "sha256": "c5b691e6247c7ca422a0697a3de949ebb3e7576df512bcefa8efcd3fbac951f1"
+   "sha256": "009080af06e47238be8522235be5e1423a1f96adaad9667529872a6f946e4bca"
   },
   "Side_Right": {
    "file": "Side_Right.stl",
@@ -59,7 +151,7 @@
     56.09825897216797,
     136.0
    ],
-   "sha256": "509c20b085274fb0f649e4a867b4bf9e365b9b5fc8f11ac0c2ada0c22e9b5f51"
+   "sha256": "70e0e177f8e53fd0b32aebdfe74c03ce24cc12ed546609ae81522896837a609e"
   },
   "Rear": {
    "file": "Rear.stl",
@@ -89,7 +181,7 @@
     -74.8438835144043,
     -8.300000190734863
    ],
-   "sha256": "a1ec92c09a2438148c5ea76a3b567cc92515c3ceebdeb2aeaab4f73393a01746"
+   "sha256": "a8201e04a62fb62421d37277225f39882dddf7c0f2ccfff6c4ac33eec9540ece"
   },
   "Jaw": {
    "file": "Jaw.stl",
@@ -104,7 +196,7 @@
     90.70188819343917,
     20.994418649325166
    ],
-   "sha256": "8ab51c01fc16b6bf5684e79da6dce5894241e727eabc7d0743540f4f4746a674"
+   "sha256": "feb1d0764d8b10325fcae70ce1829632f73f0a036d94db535f45dee42caa869f"
   },
   "Brow": {
    "file": "Brow.stl",
@@ -119,7 +211,7 @@
     -113.17110825441259,
     -20.994413941857275
    ],
-   "sha256": "413420613bfbc47789d387cf4a1292a305dece092df79cfd138188c76a8745b6"
+   "sha256": "6abc51aa2079d7d27280189665803010ddce17756755bcc73eb59652e19ed48f"
   },
   "Pod_Left": {
    "file": "Pod_Left.stl",
@@ -134,7 +226,7 @@
     -51.917068745054024,
     -23.56022396974176
    ],
-   "sha256": "640be1c32eb6c387f525930fbc4901aad316e8e8a436c67b94f4a3b1efe7dfa5"
+   "sha256": "5fce953de6a8592eed9b7c494e61926b9ee66d5d4fc60b12e105a25ddd3e7870"
   },
   "Pod_Right": {
    "file": "Pod_Right.stl",
@@ -149,7 +241,7 @@
     -51.917068745054024,
     -23.56022396974176
    ],
-   "sha256": "d61fcdf8620c8dff1bb880066e213d79ff6a9bde4f64f2f55e5d10862305d7bd"
+   "sha256": "1e0b41ed3a841aad7d83991079e258eeb4dc73d6b5572c9b0902ec71df641d52"
   },
   "Tab_Left": {
    "file": "Tab_Left.stl",
@@ -164,7 +256,7 @@
     30.54213326196636,
     23.560225957392692
    ],
-   "sha256": "0a0bc8fe3b4603d1942fd89592b1291eae31e1f6dbad8d7ea83b96687a32abc8"
+   "sha256": "29d1ca004c9de73c5f476c02ebd10b5c74aa1a20aa7b5f77fd77585b345af740"
   },
   "Tab_Right": {
    "file": "Tab_Right.stl",
@@ -179,7 +271,7 @@
     30.54213326196636,
     23.560225957392692
    ],
-   "sha256": "de40a9c7df4627c997dd41e303d66a5072028522d645f4536c63423ad414eec6"
+   "sha256": "b71c1ff2d93f629c27f3cd6fbf272c191cf0cb56985275dc3e3bd3b0bd3c924b"
   },
   "Mount_Left": {
    "file": "Mount_Left.stl",
@@ -194,7 +286,7 @@
     -128.5333137512207,
     -0.0
    ],
-   "sha256": "8b55acbdf1548a975f90c0a53c9eb19d25ce2918acb49eddd861f1d6e09b6364"
+   "sha256": "fab55362517037ab37bdea5a42424ee2bc658933c658d122a707d4d3d8f82e5c"
   },
   "Mount_Right": {
    "file": "Mount_Right.stl",
@@ -209,7 +301,7 @@
     128.5333137512207,
     -0.0
    ],
-   "sha256": "ecd2d44c0b5d6c11784a9a65157480843832ea54fa384d579720a426aff28202"
+   "sha256": "b95d7f5f98fff3bbc880beccdde5391161442535e97a745e64adb0f9a8e1dcb6"
   },
   "Link_Servo": {
    "file": "Link_Servo_x2.stl",
@@ -220,11 +312,11 @@
     -0.0
    ],
    "shift": [
-    -35.44999980926514,
-    39.19999837875366,
-    113.19999694824219
+    -35.45000076293945,
+    39.20000112056732,
+    113.0
    ],
-   "sha256": "a1897d8ca9bbbd4185ac13d37c1f0e6145472c260d2ae4aaea7c2167b17975c4"
+   "sha256": "c15c0270b79e64fdf3b6cae865e051b3f2717bc62986174c89dd5e30cf0c4748"
   },
   "Link_Guide_Left": {
    "file": "Link_Guide_Left.stl",
@@ -235,11 +327,11 @@
     0.0
    ],
    "shift": [
-    -56.75,
-    -31.09999990463257,
+    -56.75000190734863,
+    -31.100000739097595,
     -106.80000305175781
    ],
-   "sha256": "278589ec86740cf82881df23f42ed89fdfd986ab35f4356f2fef2a4643c6554b"
+   "sha256": "3679b0840f8d506f6ba89d23c1db603e531802eef4a2d3685b80eb1986858548"
   },
   "Link_Guide_Right": {
    "file": "Link_Guide_Right.stl",
@@ -250,11 +342,11 @@
     -0.0
    ],
    "shift": [
-    -56.75,
-    31.09999990463257,
+    -56.75000190734863,
+    31.100000739097595,
     -106.80000305175781
    ],
-   "sha256": "60db3704d2f900cfa8d4c48cdb8f94281d65aef1e5901d63131aba058bfabdab"
+   "sha256": "70d356ac8c7f444b55c96c36af91f94875ccb284355e9542fd59b3b2b9bf4fad"
   },
   "Servo_Tray_Left": {
    "file": "only_for_low_profile_servos/Servo_Tray_Left.stl",
@@ -269,7 +361,7 @@
     -75.46025276184082,
     -95.3499984741211
    ],
-   "sha256": "7bd79c048dad6fc53f1c09deac6b50fb9e9266e1b299b9f7a51d4bf3a0c53928"
+   "sha256": "5c0ef92abefa052f86246244c638266c99ccaf03d42c72c6208feaef204846d6"
   },
   "Servo_Tray_Right": {
    "file": "only_for_low_profile_servos/Servo_Tray_Right.stl",
@@ -284,7 +376,7 @@
     75.46025276184082,
     -95.3499984741211
    ],
-   "sha256": "69f5706a536f66e7d60df00d0ca73bb91ab336788f705e2cbc2e7dfc819838ce"
+   "sha256": "6c4691d26260cee9502c8b5787477637d5be3e11c131b679e14e5c649bf49e7d"
   },
   "Glasses_Guide": {
    "file": "Glasses_Guide_x2.stl",
@@ -314,7 +406,7 @@
     -3.1405430925226243,
     -163.2020016407606
    ],
-   "sha256": "58c1ebd146186a7d165e8d2e73f086c6e0a2774853c5b912836e33de57d4cfba"
+   "sha256": "3a1a1354dc5449f8f5a2563563fda17db3cab0f136afa577e3ce5bcff1b025e2"
   },
   "Fan_Seat_Right": {
    "file": "Fan_Seat_Right.stl",
@@ -329,7 +421,7 @@
     -3.1405430925226243,
     -163.2020016407606
    ],
-   "sha256": "5c7acb2fea027fa0f7576d04637fb357f0596fa8f565e78aabf50ba16ec9f716"
+   "sha256": "7da9e6da5eb492b6f1c452a7f52c5c908f4de46a3ec535e6d9f39e3eedfcac79"
   },
   "Rail": {
    "file": "Rail_x2.stl",
@@ -362,8 +454,8 @@
    "sha256": "7e915f56f6d618d3f639164159b390351129924a0ccb0c3cb5bd6fad786471dd"
   },
   "Cable_Clip": {
-   "file": "Cable_Clip_x3.stl",
-   "count": 3,
+   "file": "Cable_Clip_x10.stl",
+   "count": 10,
    "up": [
     0.0,
     0.0,
@@ -386,10 +478,10 @@
    ],
    "shift": [
     -51.599998474121094,
-    -69.16340446472168,
-    -98.9000015258789
+    -67.2949047088623,
+    -99.69999694824219
    ],
-   "sha256": "84924cab4a7fb74bcce934f01c512667d6cb0d66d7a618767b0199bfb67d8558"
+   "sha256": "e85f1e43e524d513d8fcc9aa1fc5ddb4ac85b1de110ba600301eed47fdebc44e"
   },
   "Crank_Right": {
    "file": "Crank_Right.stl",
@@ -401,10 +493,10 @@
    ],
    "shift": [
     -51.599998474121094,
-    69.16340446472168,
-    -98.9000015258789
+    67.2949047088623,
+    -99.69999694824219
    ],
-   "sha256": "eeeb205c9c9944e8b4b6bc001542ea1fbeca7d1be714ae305531dd64884eb381"
+   "sha256": "3e1946304073705924adec7e0ea560e5f2705d9af57b806afe9e6a5d22f3107f"
   },
   "Crank_Cap": {
    "file": "Crank_Cap_x2.stl",
@@ -425,16 +517,16 @@
    "file": "Push_Rod_x2.stl",
    "count": 2,
    "up": [
-    1.0,
-    0.0,
-    0.0
+    -1.0,
+    -0.0,
+    -0.0
    ],
    "shift": [
-    -46.54143142700195,
-    -104.77681350708008,
-    -95.0999984741211
+    -48.515119552612305,
+    102.42647933959961,
+    99.25
    ],
-   "sha256": "b70735cd5c6fbd82b5abc4e1cec0062f3470bdd2019522e43a608b5ae88b443d"
+   "sha256": "472dafd35569ed75f1b86b697fe31ecca2d30f4b9aae1ecb5795b7badb5e91f0"
   },
   "Servo_Arm_Left": {
    "file": "Servo_Arm_Left.stl",
@@ -445,11 +537,11 @@
     0.0
    ],
    "shift": [
-    -56.0,
-    -118.8634033203125,
-    -91.0
+    -53.99999809265137,
+    -120.28157806396484,
+    -92.5
    ],
-   "sha256": "62de8715bd8886a7a42a448bd1d3f28cdda8171f5da0fbb6bd977b2e86dedc12"
+   "sha256": "e2326d0096fbc0f8d386917a0da6339d92ecc666cd8d4dddb1973406144b4a84"
   },
   "Servo_Arm_Right": {
    "file": "Servo_Arm_Right.stl",
@@ -460,11 +552,11 @@
     0.0
    ],
    "shift": [
-    -56.0,
-    118.8634033203125,
-    -91.0
+    -53.99999809265137,
+    120.28157806396484,
+    -92.5
    ],
-   "sha256": "7bcead4f9fd0e7dd52cea3d217cc803366e01e9e862de8e6db42b993fff3808a"
+   "sha256": "6b6cafcf460d243c36e6e8afa2eba71c917d4f5e42781b7ee24e55cbfcdf7dee"
   },
   "Servo_Plate_Left": {
    "file": "Servo_Plate_Left.stl",
@@ -475,11 +567,11 @@
     0.0
    ],
    "shift": [
-    -64.6602554321289,
-    -107.80454635620117,
-    -74.30000305175781
+    -62.29037666320801,
+    -112.98137664794922,
+    -75.80000305175781
    ],
-   "sha256": "832d835d0d569de25abaf577ac5e97a58d974379911dc8f04de9bf52e4c71507"
+   "sha256": "ac30bdd93fa547842befebf341fa1eb46f768af3b2a306dd9e0698de6388f2a6"
   },
   "Servo_Plate_Right": {
    "file": "Servo_Plate_Right.stl",
@@ -490,11 +582,11 @@
     0.0
    ],
    "shift": [
-    -64.6602554321289,
-    107.80454635620117,
-    -74.30000305175781
+    -62.29037666320801,
+    112.98137664794922,
+    -75.80000305175781
    ],
-   "sha256": "15742df72743d00597a85c4c5f504862b770653baad9ba206a9e6436b3bdf73a"
+   "sha256": "520fe5ef892ed3682c58b9823510103c2f818a460c7ae5b4b90a2cbe95e852db"
   },
   "Servo_Frame_Left": {
    "file": "Servo_Frame_Left.stl",
@@ -505,11 +597,11 @@
     0.0
    ],
    "shift": [
-    -61.886661529541016,
-    -107.80432891845703,
-    -78.30000305175781
+    -60.60837173461914,
+    -112.98134994506836,
+    -79.80000305175781
    ],
-   "sha256": "fe0e2f3c52d728f917c3da0478da948dc4669294633db7788db40b51871bd22c"
+   "sha256": "7af94672380d1f0689843a77200d8188793d0bd7e3fefa563adccddf9a4461ac"
   },
   "Servo_Frame_Right": {
    "file": "Servo_Frame_Right.stl",
@@ -520,11 +612,101 @@
     0.0
    ],
    "shift": [
-    -61.886661529541016,
-    107.80432891845703,
-    -78.30000305175781
+    -60.60837173461914,
+    112.98134994506836,
+    -79.80000305175781
    ],
-   "sha256": "252b9be6b39a2c43f29904f9e3de0009cc8585b8830631030c7423c84cb6bf14"
+   "sha256": "dd810008944b24d5414c76f3c0e5f3b4820f63c56f1f5de16cd3bd64ef982ad4"
+  },
+  "Strap_Anchor_Left": {
+   "file": "Strap_Anchor_Left.stl",
+   "count": 1,
+   "up": [
+    0.4783488729030552,
+    0.8781698900511089,
+    2.7755575615628914e-17
+   ],
+   "shift": [
+    -100.55498114523823,
+    -39.48705196380615,
+    -27.23739073456752
+   ],
+   "sha256": "4aa84ba8fb5b35e1bf1cea7d11e125162f4859747b8bf29ee26c1e7af19c4edb"
+  },
+  "Strap_Anchor_Right": {
+   "file": "Strap_Anchor_Right.stl",
+   "count": 1,
+   "up": [
+    -0.4783488729030552,
+    0.8781698900511089,
+    2.7755575615628914e-17
+   ],
+   "shift": [
+    100.55498114523823,
+    -39.48705196380615,
+    -27.23739073456752
+   ],
+   "sha256": "8fa37a128d78c2e12038c7f77ef9f26743204c49f0b7a18e526345e891c8772b"
+  },
+  "Electronics_Tray": {
+   "file": "Electronics_Tray.stl",
+   "count": 1,
+   "up": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "shift": [
+    -65.5,
+    -24.5,
+    103.25
+   ],
+   "sha256": "8c02cee7a4d4bd06d4dc48140817490b5a5eeb7189c6f816ae17be9b5d03a8e9"
+  },
+  "Glasses_Guide_Wide": {
+   "file": "Glasses_Guide_Wide_x2.stl",
+   "count": 2,
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "shift": [
+    -92.57500076293945,
+    40.99997520446777,
+    -27.0
+   ],
+   "sha256": "6a87cf2ba744785abc05465fd9f2a502d9e7d61d8565c2dadb385d088eca9110"
+  },
+  "Pocket_Box": {
+   "file": "Pocket_Box.stl",
+   "count": 1,
+   "up": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "shift": [
+    -49.00000071525574,
+    -39.00000071525574,
+    -0.0
+   ],
+   "sha256": "d95a38e58d28cdd1526ee6c0ab38931429b1bb70721e52051357e65a2a23b5c1"
+  },
+  "Pocket_Box_Lid": {
+   "file": "Pocket_Box_Lid.stl",
+   "count": 1,
+   "up": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "shift": [
+    -49.00000071525574,
+    -39.00000071525574,
+    -0.0
+   ],
+   "sha256": "76acdfb89d8cdb1257643a3b5c60c9f87eb71fa2798205500364b8af9fcde759"
   }
  }
 }

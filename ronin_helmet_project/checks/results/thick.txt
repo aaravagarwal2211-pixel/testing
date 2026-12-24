@@ -1,20 +1,22 @@
-Jaw              wall seen at  87% of the surface: thinnest 0.5% 2.56, 2% 2.67, median 2.80; under 2.2 mm: 0.13%   near [-112, 42, 14] x6 [-112, 56, 28] x3 [-112, 42, 0] x2 [0, 140, 28] x2 [112, 42, 14] x2
-Side_Left        wall seen at  81% of the surface: thinnest 0.5% 1.93, 2% 2.60, median 2.80; under 2.2 mm: 0.76%   near [98, -28, 0] x32 [98, -42, 0] x29 [112, 14, -28] x10 [112, 28, 42] x9 [112, 28, 56] x8
+Jaw              wall seen at  87% of the surface: thinnest 0.5% 2.56, 2% 2.67, median 2.80; under 2.2 mm: 0.13%   near [-112, 42, 14] x6 [-112, 56, 28] x3 [-112, 42, 0] x2 [112, 42, 14] x2 [-112, 42, 28] x1
+Side_Left        wall seen at  81% of the surface: thinnest 0.5% 1.91, 2% 2.55, median 2.80; under 2.2 mm: 0.75%   near [98, -28, 0] x34 [98, -42, 0] x30 [112, 28, 56] x11 [112, 14, -28] x10 [112, 28, 42] x7
 Rear             wall seen at  93% of the surface: thinnest 0.5% 2.44, 2% 2.66, median 2.79; under 2.2 mm: 0.23%   near [-98, -42, 98] x15 [98, -42, 98] x8 [-56, -56, 140] x4 [56, -56, 140] x2 [98, -42, 112] x2
 Crown_Left       wall seen at  81% of the surface: thinnest 0.5% 1.80, 2% 2.08, median 2.80; under 2.2 mm: 3.16%   near [84, 14, 140] x72 [84, 28, 154] x72 [84, 0, 140] x69 [84, 28, 140] x51 [70, 14, 154] x48
-Brow             wall seen at  77% of the surface: thinnest 0.5% 2.29, 2% 2.57, median 2.85; under 2.2 mm: 0.35%   near [0, 154, 42] x8 [84, 112, 28] x8 [-98, 98, 28] x7 [-112, 98, 28] x6 [112, 84, 28] x5
+Brow             wall seen at  77% of the surface: thinnest 0.5% 2.29, 2% 2.57, median 2.85; under 2.2 mm: 0.35%   near [0, 154, 42] x8 [84, 112, 28] x8 [-98, 98, 28] x7 [-14, 140, 28] x6 [-112, 98, 28] x6
 Nape             wall seen at  65% of the surface: thinnest 0.5% 1.98, 2% 2.39, median 2.81; under 2.2 mm: 1.18%   near [-56, -70, -42] x52 [56, -70, -42] x37 [-56, -70, -28] x22 [56, -70, -28] x16 [70, -70, -42] x13
 Mount_Left       wall seen at  44% of the surface: thinnest 0.5% 2.51, 2% 2.77, median 3.39; under 2.2 mm: 0.11%   near [14, 140, 84] x4 [0, 98, 154] x2 [14, 126, 126] x2 [14, 112, 140] x1 [28, 112, 140] x1
-Servo_Frame_Left wall seen at  48% of the surface: thinnest 0.5% 0.27, 2% 1.10, median 3.00; under 2.2 mm: 5.89%   near [98, 42, 126] x84 [84, 56, 140] x80 [98, 56, 126] x70 [84, 56, 126] x70 [84, 42, 126] x65
-Pod_Left         wall seen at  68% of the surface: thinnest 0.5% 1.80, 2% 2.08, median 2.86; under 2.2 mm: 3.00%   near [112, 42, 56] x212 [112, 28, 28] x121 [112, 28, 42] x71 [112, 84, 42] x22 [112, 84, 56] x17
-Fan_Seat_Left    wall seen at  24% of the surface: thinnest 0.5% 1.32, 2% 1.61, median 4.05; under 2.2 mm: 9.18%   near [56, 0, 154] x120 [28, 0, 168] x116 [28, -28, 168] x79 [56, -28, 154] x60 [42, -28, 154] x53
-Link_Servo       wall seen at  61% of the surface: thinnest 0.5% 1.00, 2% 1.00, median 3.00; under 2.2 mm: 5.76%   near [112, 14, 0] x273 [112, 14, 14] x188 [112, 56, 70] x122 [112, 42, 70] x86 [112, 56, 56] x71
-Tab_Left         wall seen at  38% of the surface: thinnest 0.5% 1.23, 2% 1.79, median 2.97; under 2.2 mm: 11.49%   near [112, 28, 28] x910 [126, 28, 28] x67 [126, 42, 28] x61 [112, 28, 14] x7
-Link_Guide_Left  wall seen at  72% of the surface: thinnest 0.5% 2.20, 2% 2.30, median 3.00; under 2.2 mm: 0.00%
-Servo_Plate_Left wall seen at  60% of the surface: thinnest 0.5% 1.88, 2% 2.44, median 4.00; under 2.2 mm: 1.45%   near [84, 70, 84] x29 [84, 70, 126] x28 [84, 84, 112] x24 [70, 70, 84] x24 [70, 84, 112] x20
-Servo_Arm_Left   wall seen at  59% of the surface: thinnest 0.5% 1.40, 2% 1.40, median 3.80; under 2.2 mm: 6.02%   near [98, 56, 126] x324 [98, 42, 126] x316 [98, 56, 112] x206 [98, 56, 140] x6 [98, 42, 140] x4
-Crank_Left       wall seen at  37% of the surface: thinnest 0.5% 1.50, 2% 1.50, median 4.00; under 2.2 mm: 5.65%   near [98, 42, 84] x498 [98, 42, 70] x9
-Push_Rod         wall seen at  69% of the surface: thinnest 0.5% 2.70, 2% 2.80, median 3.50; under 2.2 mm: 0.00%
+Servo_Frame_Left wall seen at  48% of the surface: thinnest 0.5% 0.30, 2% 1.00, median 3.00; under 2.2 mm: 3.14%   near [98, 56, 140] x66 [98, 28, 98] x61 [84, 70, 126] x48 [112, 28, 98] x30 [98, 42, 98] x23
+Pod_Left         wall seen at  68% of the surface: thinnest 0.5% 1.77, 2% 2.07, median 2.85; under 2.2 mm: 3.06%   near [112, 42, 56] x216 [112, 28, 28] x123 [112, 28, 42] x73 [112, 84, 56] x27 [112, 84, 42] x22
+Fan_Seat_Left    wall seen at  25% of the surface: thinnest 0.5% 1.29, 2% 1.66, median 4.08; under 2.2 mm: 8.57%   near [56, 0, 154] x128 [28, 0, 168] x102 [28, -28, 168] x83 [56, -28, 154] x63 [42, -28, 154] x54
+Tab_Left         wall seen at  38% of the surface: thinnest 0.5% 1.23, 2% 1.78, median 2.96; under 2.2 mm: 11.56%   near [112, 28, 28] x915 [126, 28, 28] x68 [126, 42, 28] x61 [112, 28, 14] x7
+Link_Servo       wall seen at  61% of the surface: thinnest 0.5% 0.70, 2% 0.70, median 2.80; under 2.2 mm: 6.78%   near [112, 14, 0] x284 [112, 14, 14] x202 [112, 56, 70] x141 [112, 42, 70] x87 [112, 56, 56] x76
+Link_Guide_Left  wall seen at  73% of the surface: thinnest 0.5% 2.00, 2% 2.10, median 2.80; under 2.2 mm: 2.56%   near [112, 56, 42] x74 [112, 70, 42] x60 [112, 56, 28] x56 [112, 42, 14] x51 [112, 70, 56] x50
+Servo_Plate_Left wall seen at  60% of the surface: thinnest 0.5% 1.88, 2% 2.44, median 4.00; under 2.2 mm: 1.42%   near [84, 70, 84] x64 [84, 70, 126] x48 [84, 84, 112] x33 [84, 28, 112] x26 [84, 84, 126] x21
+Push_Rod         wall seen at  43% of the surface: thinnest 0.5% 1.50, 2% 1.65, median 3.10; under 2.2 mm: 12.93%   near [98, 42, 84] x164 [98, 56, 126] x157 [98, 42, 126] x146 [98, 56, 84] x138 [98, 42, 112] x136
+Crank_Left       wall seen at  36% of the surface: thinnest 0.5% 0.73, 2% 0.75, median 3.20; under 2.2 mm: 8.17%   near [98, 42, 70] x451 [98, 42, 84] x205 [98, 56, 70] x36 [112, 42, 70] x8 [112, 56, 70] x2
+Servo_Arm_Left   wall seen at  56% of the surface: thinnest 0.5% 0.80, 2% 0.80, median 3.20; under 2.2 mm: 8.24%   near [98, 56, 126] x813 [98, 56, 112] x138 [98, 42, 126] x129 [98, 56, 140] x14 [98, 70, 112] x4
+Strap_Anchor_Left wall seen at  40% of the surface: thinnest 0.5% 0.34, 2% 0.87, median 3.40; under 2.2 mm: 5.43%   near [112, 0, -42] x323 [112, 0, -28] x166 [112, 0, -56] x27
+Electronics_Tray wall seen at  71% of the surface: thinnest 0.5% 1.40, 2% 1.40, median 3.20; under 2.2 mm: 32.55%   near [-98, 56, 14] x799 [-98, 70, 42] x774 [-98, 56, 42] x625 [-98, 70, 14] x616 [-98, 84, 42] x612
 Crank_Cap        wall seen at  92% of the surface: thinnest 0.5% 0.60, 2% 0.60, median 0.60; under 2.2 mm: 98.22%   near [112, 56, 70] x6726 [112, 42, 70] x5717 [112, 56, 56] x4727 [112, 42, 56] x2847 [112, 56, 84] x980
 Glasses_Guide    wall seen at  26% of the surface: thinnest 0.5% 2.30, 2% 2.49, median 2.66; under 2.2 mm: 0.11%
 Cable_Clip       wall seen at  55% of the surface: thinnest 0.5% 1.97, 2% 2.01, median 2.30; under 2.2 mm: 4.18%   near [0, 14, 0] x405 [0, 0, 0] x78 [0, 14, 14] x56 [0, 0, 14] x10

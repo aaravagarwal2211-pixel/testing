@@ -1,1 +1,2 @@
-servo plate + frame, stalled       peak stress   3.3 MPa (99.9%   2.0) at F 33 z 108 x 79; pull across layers   3.3 (99.9%  1.5); moves 0.03 mm  [32425 bricks, 1293 steps, 76s] 
+one servo stalled (1.0 Nm): pushes 16 N at joint C in mid travel, 25 N if the face jams in the last millimetres; rod then 219 N
+servo plate + frame, stalled       peak stress   4.6 MPa (99.9%   2.9) at F 39 z 117 x 80; pull across layers   3.0 (99.9%  1.5); moves 0.04 mm  [32102 bricks, 0 steps, 35s] 

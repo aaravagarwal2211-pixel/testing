@@ -2,12 +2,18 @@
 2 setting up over USB
    bad numbers must be refused
 3 open and close
-   opens in 1.60 s
-   closes in 1.60 s
+   opens in 1.48 s
+   closes in 1.76 s
 4 press while it moves turns it round
 5 long press: fans only
+   holding on for 3 s: next opening style; all four open and close
+   style 2: opens in 2.43 s, closes in 2.44 s
+   style 3: opens in 2.22 s, closes in 1.56 s
+   style 4: opens in 1.13 s, closes in 1.44 s
+   style 1: opens in 1.49 s, closes in 1.75 s
+   resting when shut
 6 left open: warns, then closes itself
 7 power cut at 400 random moments
 8 clock roll-over after 49 days
 9 button held at switch-on, damaged memory
-1322194 checks, 0 failed; top speed 94 deg/s; largest left-right difference 0.10 deg; most writes to one memory cell 2019
+1326949 checks, 0 failed; top speed 153 deg/s; largest left-right difference 0.10 deg; most writes to one memory cell 2065

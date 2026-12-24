@@ -1,1 +1,1 @@
-test beam: deflection 10.699 mm, theory 11.429; stress near root 23.8 MPa, theory 25.0; 4480 bricks 494 steps
+test beam: deflection 10.699 mm, theory 11.429; stress near root 23.8 MPa, theory 25.0; 4480 bricks 0 steps

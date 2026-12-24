@@ -1,5 +1,8 @@
-head 56 cm, gaps: servo 6.9  Servo_Plate_Left 23.4  Servo_Frame_Left 16.9  fan 25.0  Fan_Seat_Left 25.0  Glasses_Guide 5.2  Crown_Left 25.0  Side_Left 20.8  Rear 11.0  Nape 7.5  Mount_Left 25.0  arm/rod/crank 25.9
-head 58 cm, gaps: servo 4.3  Servo_Plate_Left 20.7  Servo_Frame_Left 14.1  fan 23.2  Fan_Seat_Left 25.0  Glasses_Guide 2.2  Crown_Left 25.0  Side_Left 18.0  Rear 7.0  Nape 4.3  Mount_Left 25.0  arm/rod/crank 22.9
-head 60 cm, gaps: servo 1.9  Servo_Plate_Left 18.2  Servo_Frame_Left 11.7  fan 21.1  Fan_Seat_Left 25.0  Glasses_Guide 0.0  Crown_Left 25.0  Side_Left 15.5  Rear 3.5  Nape 1.5  Mount_Left 25.0  arm/rod/crank 20.4
+head 56 cm,  0 mm up, gaps: servo 9.0  Servo_Plate_Left 25.0  Servo_Frame_Left 18.2  fan 25.0  Fan_Seat_Left 25.0  Glasses_Guide 5.2  Crown_Left 25.0  Side_Left 20.8  Rear 11.0  Nape 7.5  Mount_Left 25.0  arm/rod/crank 27.0
+head 56 cm, 10 mm up, gaps: servo 2.6  Servo_Plate_Left 20.7  Servo_Frame_Left 14.3  fan 15.7  Fan_Seat_Left 25.0  Glasses_Guide 5.3  Crown_Left 24.3  Side_Left 24.7  Rear 10.0  Nape 14.0  Mount_Left 25.0  arm/rod/crank 24.4
+head 58 cm,  0 mm up, gaps: servo 6.3  Servo_Plate_Left 22.7  Servo_Frame_Left 15.4  fan 23.2  Fan_Seat_Left 25.0  Glasses_Guide 2.2  Crown_Left 25.0  Side_Left 18.0  Rear 7.0  Nape 4.3  Mount_Left 25.0  arm/rod/crank 24.0
+head 58 cm, 10 mm up, gaps: servo 0.0  Servo_Plate_Left 17.9  Servo_Frame_Left 11.4  fan 13.7  Fan_Seat_Left 23.7  Glasses_Guide 2.2  Crown_Left 21.7  Side_Left 21.9  Rear 6.0  Nape 10.6  Mount_Left 25.0  arm/rod/crank 21.4
+head 60 cm,  0 mm up, gaps: servo 3.8  Servo_Plate_Left 20.2  Servo_Frame_Left 13.0  fan 21.1  Fan_Seat_Left 25.0  Glasses_Guide 0.0  Crown_Left 25.0  Side_Left 15.5  Rear 3.5  Nape 1.5  Mount_Left 25.0  arm/rod/crank 21.5
+head 60 cm, 10 mm up, gaps: servo 0.0  Servo_Plate_Left 15.4  Servo_Frame_Left 9.0  fan 11.6  Fan_Seat_Left 21.7  Glasses_Guide 0.0  Crown_Left 19.3  Side_Left 19.5  Rear 2.6  Nape 7.7  Mount_Left 25.0  arm/rod/crank 18.9
 fixed parts overlapping: none
-  20s
+  21s

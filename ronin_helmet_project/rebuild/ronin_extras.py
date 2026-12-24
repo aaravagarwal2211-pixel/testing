@@ -12,7 +12,7 @@ EXTRA = dict(
     TRAY_AT=(47.0, 0.5), TRAY=(37.0, 48.0),         # lower rear corner (F, z) of the electronics tray on the flat inner wall, and its size
     BATTERY=(76.0, 36.0, 20.0),                     # room for a 2S 1300 mAh LiPo
     REGULATOR=(68.0, 40.0, 22.0),                   # room for an XL4015 board with display and its screws
-    BOX_WALL=2.4, SWITCH=(19.4, 13.0),              # pocket box; cut-out for a small rocker switch (KCD1)
+    BOX_WALL=2.4, SWITCH=20.2,                      # pocket box; hole for a round 10 A rocker switch
 )
 RND = mf.JoinType.Round
 def rect(a, b, c, d, r=0.0):
@@ -57,7 +57,7 @@ def pocket_box():
     m = m + posts - add(*[dot(x, y, 1.25).extrude(14).translate([0, 0, H + t - 13]) for x, y in corners])
     slits = lambda y0, y1, x0, x1, z0, hgt: [mf.Manifold.cube([3.0, y1 - y0, hgt]).translate([x, y0, z0]) for x in np.arange(x0, x1, 6.5)]
     m = m - add(*slits(W - 1, W + t + 1, 30, L - 14, t + 5, 12.0))          # air for the regulator, in the long wall beside it
-    sw, sh = E['SWITCH']; yc = bw + 2 + rw / 2 - 4; m = m - mf.Manifold.cube([t + 2, sw, sh]).translate([-t - 1, yc - sw / 2, t + (H - sh) / 2])          # switch in the short wall
+    yc = bw + 2 + rw / 2 - 4; m = m - mf.Manifold.cylinder(t + 2, E['SWITCH'] / 2, E['SWITCH'] / 2, 96).rotate([0, 90, 0]).translate([-t - 1, yc, t + H / 2 - 0.4])          # switch in the short wall
     m = m - mf.Manifold.cylinder(t + 2, 3.2, 3.2, 32).rotate([0, 90, 0]).translate([-t - 1, 16.0, t + H / 2])          # cable to the helmet; tie a knot or a cable tie inside
     lid = bevelled(out, 0, t, 0.6) + (rect(0.3, L - 0.3, 0.3, W - 0.3, 2.4) - rect(2.0, L - 2.0, 2.0, W - 2.0, 1.5) - add_cs([rect(x - 4.8, x + 4.8, y - 4.8, y + 4.8) for x, y in corners])).extrude(2.2).translate([0, 0, t - 0.2])
     lid = lid - add(*[dot(x, y, 1.7).extrude(9).translate([0, 0, -1]) for x, y in corners] + [mf.Manifold.cylinder(1.7, 3.3, 1.6, 48).translate([x, y, -0.01]) for x, y in corners]) - add(*[mf.Manifold.cube([3.0, 26.0, 9]).translate([x, bw + 2 + 8, -1]) for x in np.arange(30, L - 14, 6.5)])

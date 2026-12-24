@@ -1,6 +1,6 @@
 Jaw                241 x 171 x 170   193.2 cm3  bed  9.63 cm2  past45  41.9  support   2.8  pieces 1  open edges 0
         x112 F24 z15:0.9  x56 F124 z7:0.8  x94 F100 z24:0.2  x52 F138 z-127:0.1  x26 F137 z19:0.1  x65 F120 z7:0.1  x0 F145 z27:0.1
-Side_Left          127 x 184 x 205   116.9 cm3  bed  6.91 cm2  past45  23.4  support   4.0  pieces 1  open edges 0
+Side_Left          127 x 184 x 205   116.9 cm3  bed  6.91 cm2  past45  23.3  support   4.0  pieces 1  open edges 0
         x121 F21 z4:0.4  x15 F138 z83:0.4  x5 F120 z128:0.3  x114 F25 z71:0.3  x118 F26 z72:0.3  x107 F36 z102:0.2  x117 F21 z6:0.2
 Rear               227 x  85 x 144   119.9 cm3  bed  6.25 cm2  past45   4.3  support   0.6  pieces 1  open edges 0
         x108 F-39 z62:0.1  x3 F-116 z83:0.1  x58 F-55 z125:0.1  x91 F-39 z112:0.1
@@ -12,22 +12,30 @@ Nape               216 x  78 x  49    44.0 cm3  bed 27.82 cm2  past45  12.2  sup
         x26 F-81 z-38:0.1  x19 F-83 z-37:0.1  x84 F-39 z-48:0.1  x32 F-78 z-39:0.1
 Mount_Left          60 x  90 x  61    18.3 cm3  bed  2.44 cm2  past45   9.6  support   3.2  pieces 1  open edges 0
         x20 F133 z115:2.2  x19 F137 z101:0.3  x19 F126 z127:0.3  x19 F138 z97:0.1  x18 F118 z144:0.1
-Servo_Frame_Left    75 x  52 x  36    17.4 cm3  bed  9.81 cm2  past45   2.7  support   1.8  pieces 1  open edges 0
-        x100 F44 z104:0.7  x100 F36 z97:0.4  x100 F48 z132:0.4  x100 F38 z123:0.3
+Servo_Frame_Left    72 x  60 x  34    16.8 cm3  bed  9.29 cm2  past45   1.6  support   0.7  pieces 1  open edges 1
+        x100 F36 z97:0.3  x101 F41 z108:0.2  x101 F54 z99:0.1
 Pod_Left            19 x  63 x  52     9.7 cm3  bed  1.74 cm2  past45   2.9  support   0.2  pieces 1  open edges 0
         x124 F29 z41:0.2
-Fan_Seat_Left       37 x  37 x  10     5.2 cm3  bed  5.44 cm2  past45   0.5  support   0.1  pieces 1  open edges 0
-Link_Servo          53 x  76 x   6     3.0 cm3  bed  4.02 cm2  past45   3.7  support   3.1  pieces 1  open edges 0
-        x110 F17 z11:1.5  x110 F52 z62:0.8  x110 F51 z72:0.8
+Fan_Seat_Left       37 x  37 x  10     5.2 cm3  bed  5.37 cm2  past45   0.6  support   0.1  pieces 1  open edges 0
 Tab_Left            12 x  19 x  21     1.2 cm3  bed  0.70 cm2  past45   0.3  support   0.0  pieces 1  open edges 0
-Link_Guide_Left     45 x  57 x   3     2.1 cm3  bed  6.33 cm2  past45   0.1  support   0.0  pieces 1  open edges 0
-Servo_Plate_Left    69 x  52 x   8     5.5 cm3  bed 10.45 cm2  past45   0.3  support   0.0  pieces 1  open edges 0
-Servo_Arm_Left      28 x  33 x   4     2.1 cm3  bed  5.31 cm2  past45   0.4  support   0.1  pieces 1  open edges 0
-        x94 F49 z130:0.1
-Crank_Left          28 x  33 x   7     3.7 cm3  bed  6.32 cm2  past45   0.1  support   0.0  pieces 1  open edges 0
-Push_Rod            14 x  60 x   4     1.9 cm3  bed  4.86 cm2  past45   0.3  support   0.0  pieces 1  open edges 0
+Link_Servo          53 x  76 x   6     2.9 cm3  bed  4.02 cm2  past45   3.9  support   3.8  pieces 1  open edges 0
+        x109 F52 z67:2.0  x109 F17 z11:1.8
+Link_Guide_Left     45 x  57 x   3     1.9 cm3  bed  6.33 cm2  past45   0.1  support   0.0  pieces 1  open edges 0
+Servo_Plate_Left    68 x  60 x   8     5.8 cm3  bed 11.24 cm2  past45   0.3  support   0.0  pieces 1  open edges 0
+Push_Rod            15 x  62 x   7     2.3 cm3  bed  4.17 cm2  past45   1.1  support   0.0  pieces 1  open edges 0
+Crank_Left          28 x  29 x   6     3.0 cm3  bed  5.75 cm2  past45   0.3  support   0.1  pieces 1  open edges 0
+Servo_Arm_Left      26 x  28 x   3     1.3 cm3  bed  4.01 cm2  past45   0.4  support   0.1  pieces 1  open edges 0
+        x95 F51 z129:0.1
 Servo_Tray_Left     51 x  63 x   8     4.4 cm3  bed  4.98 cm2  past45   0.4  support   0.0  pieces 1  open edges 0
+Pocket_Box         103 x  83 x  27    47.0 cm3  bed 82.02 cm2  past45   3.3  support   0.6  pieces 1  open edges 0
+        x38 F79 z19:0.2  x70 F79 z19:0.2  x1 F54 z25:0.1  x54 F79 z19:0.1
+Strap_Anchor_Left   16 x  25 x  30     5.4 cm3  bed  2.35 cm2  past45   0.8  support   0.4  pieces 1  open edges 0
+        x113 F-0 z-38:0.4
+Pocket_Box_Lid     103 x  83 x   4    18.2 cm3  bed 69.83 cm2  past45   1.6  support   0.0  pieces 1  open edges 0
+Electronics_Tray    37 x  48 x  10     6.4 cm3  bed 12.95 cm2  past45   3.3  support   2.3  pieces 1  open edges 0
+        x101 F66 z10:1.2  x101 F66 z41:1.2
 Crank_Cap           25 x  25 x   1     0.2 cm3  bed  4.08 cm2  past45   0.0  support   0.0  pieces 1  open edges 0
+Glasses_Guide_Wide  21 x  21 x  15     3.9 cm3  bed  2.69 cm2  past45   0.4  support   0.1  pieces 1  open edges 0
 Glasses_Guide       24 x  21 x  15     4.4 cm3  bed  3.06 cm2  past45   0.3  support   0.1  pieces 1  open edges 0
 Cable_Clip          11 x   9 x   8     0.4 cm3  bed  0.54 cm2  past45   0.0  support   0.0  pieces 1  open edges 0
 Rail                76 x  26 x   8     7.4 cm3  bed 13.85 cm2  past45   2.9  support   0.0  pieces 1  open edges 0

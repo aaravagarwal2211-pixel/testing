@@ -1,5 +1,5 @@
 """Putting the helmet on with the face open: searches a path for heads of 56, 58 and 60 cm (with ears and nose) and reports the tightest squeeze.
-python3 don.py      needs the clearance fields (made by fields.py the first time, about 2 minutes)"""
+python3 don.py      rough: the head is a cloud of points, so figures can be 1 to 2 mm off.  Needs the clearance fields (made by fields.py the first time, about 2 minutes)"""
 from common import *
 import math,heapq,fields
 d=fields.load(); x,f,z=d['x'],d['f'],d['z']; sh=d['shell'].astype(np.float32); o=np.array([x[0],f[0],z[0]]); h=float(d['h'])          # h: mm between two points of the field

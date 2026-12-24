@@ -266,3 +266,7 @@ Oldest first. Times are Indian time (UTC+5:30). Spelling is the user's own. Late
 **2026-12-23 22:40**
 
 > Give me a handover file with every single detail of this project because I want to start it freshly on a new chat with a better AI model. Give it every single detain such as folder location, etc. I dont want to prompt anything extra or do any extra work explaining it anything more, just giving it a file and code file and then ill prompt it "continue the project here, find every single mistake and opportunities to improve the present product, give me a better product" and it should work perfectly, make no mistakes. Thank you
+
+**2026-12-24** (second chat, with this handover attached)
+
+> Continue my helmet project. [...] Your job: find every mistake and every opportunity to improve this helmet, fix them, and give me a better product. Do the work, don't just give me a list. [...] Keep the outside look I approved. Ask me before any visible change to the outside. The whole face opens with two servos and one button. No fixed chin, no lens in front of my XREAL One glasses. It must print on my Anycubic Kobra 4 in PLA, with as little support and waste as possible. Don't buy anything. Don't drop a feature without asking. Decide everything else yourself. Only ask me if you are really stuck, one question at a time. Be honest. Tell me what you couldn't test, and never say it works perfectly if it hasn't been printed. [...]

@@ -1,0 +1,20 @@
+ok     servo with arm and rod slides into the frame: tightest 0.50 mm free (rod / Crank_Left, 0 mm before the end)
+ok     rod swings onto the crank: 0.96 mm free
+ok     crank slides into its hole from inside (touches 0.09 mm3)
+ok     servo plate to frame, u -12 v -15: driver goes straight in
+ok     servo plate to frame, u 27 v -15: driver goes straight in
+ok     servo plate to frame, u 9 v 15: driver goes straight in
+ok     servo plate to frame, u 27 v 15: driver goes straight in
+ok     rod to crank: driver goes straight in
+ok     ear pod 1, from inside: driver goes straight in
+ok     ear pod 2, from inside: driver goes straight in
+ok     guide link to jaw (D), from inside: driver goes straight in
+ok     servo link to jaw (C), from outside, pod off, face pushed out to 40 degrees: driver goes straight in
+ok     guide link to side (B), from outside: driver goes straight in
+ok     servo link to crank 1 1, from outside: driver goes straight in
+ok     servo link to crank 1 -1, from outside: driver goes straight in
+ok     servo link to crank -1 1, from outside: driver goes straight in
+ok     servo link to crank -1 -1, from outside: driver goes straight in
+ok     rail screw 1, pod on the bench: driver goes straight in
+ok     rail screw 2, pod on the bench: driver goes in tilted by 6 degrees (thin shank, 4 mm)
+0 blocked

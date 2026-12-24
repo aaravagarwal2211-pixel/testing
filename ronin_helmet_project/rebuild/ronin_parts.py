@@ -277,7 +277,7 @@ def hardware(S, g, F, parts):
     roof = gaussian_filter(roof[tuple(distance_transform_edt(~ok, return_distances=False, return_indices=True))], 0.8); base = roof[ok].min() - 5.0
     def lift(P): P = np.array(P); P[:, 2] = base + P[:, 2] * (map_coordinates(roof, ((P[:, :2] - a[0]) / 0.8).T, order=1, mode='nearest') - 0.1 - base); return P
     m = ring.extrude(1.0).refine_to_length(1.5).warp_batch(lift)
-    m = m - mf.Manifold.batch_boolean([mf.Manifold.cylinder(6.0, 1.25, 1.25, 32).translate([a * h, b * h, base - 1]) for a in (-1, 1) for b in (-1, 1)], mf.OpType.Add); m = edge_chamfer(m, (0, 0, 1), base, S['BED_CHAMFER'])
+    m = m - mf.Manifold.batch_boolean([mf.Manifold.batch_hull([mf.Manifold.cylinder(6.0, 1.2, 1.2, 32).translate([a * k, b * k, base - 1]) for k in (h, h + 0.5)]) for a in (-1, 1) for b in (-1, 1)], mf.OpType.Add); m = edge_chamfer(m, (0, 0, 1), base, S['BED_CHAMFER'])
     out['Fan_Seat_Left'] = [eased(turned(m, Q.T, up), [parts['Crown_Left'][0]]), ax, 1]; out['Fan_Seat_Right'] = [mirrored(out['Fan_Seat_Left'][0]), ax * [-1, 1, 1], 1]
     c, al, w, n = R.rail_frame(S); rail = R.rail_solid(S, 1).trim_by_plane(n, float(n @ c) + 0.08); 
     for k in ('Pod', 'Tab'): parts[k + '_Left'][0] = eased(parts[k + '_Left'][0], [rail], 0.06); parts[k + '_Right'][0] = mirrored(parts[k + '_Left'][0])
@@ -355,7 +355,9 @@ def drive(S, parts):
     ring = circle(tuple(A), 12.6, 128) - circle(tuple(A), 4.0, 64) - mf.CrossSection.batch_boolean([circle(tuple(A + a * h * u + b * h * v), 1.8, 32) for a in (-1, 1) for b in (-1, 1)], mf.OpType.Add); out['Crank_Cap'] = [slab(ring, top, wall + S['LINK_IN']), Xp, 2]          # thin disc between crank and servo link: keeps the crank from slipping inwards
     # push rod: countersunk from inside at the crank, from outside at the servo arm
     rod = bar(A + t, P + ta, 5.0); k = 1.2; m = plate(rod, r0, r1) ^ (slab(rod, r0, r1 - k) + mf.Manifold.batch_boolean([slab(rod.offset(-(q + 0.5) * k / 8, RND, 2, 32), r1 - k + q * k / 8, r1 - k + (q + 1) * k / 8 + 0.004) for q in range(8)], mf.OpType.Add))          # the outer edge is cut back: it passes close to the shell
-    m = m - countersunk(side(A + t, r0), -Xp) - countersunk(side(P + ta, r1), Xp); out['Push_Rod'] = [m, Xp, 2]
+    e = unit(P + ta - A - t); c = lambda u, r, o=0.0: circle(tuple(float(v) for v in A + t + u * e), r - o); j = S['ROD_RIB']
+    if j: m = m + mf.Manifold.batch_hull([slab(mf.CrossSection.batch_hull([c(9.5, 4.2, o), c(25.0, 4.2, o)]), x, r0 + 0.3) for x, o in ((r0 - j + 0.5, 0.0), (r0 - j, 0.5))])          # stiffening rib on the inner side, where the servo arm never passes: against buckling
+    m = m - countersunk(side(A + t, r0), -Xp) - countersunk(side(P + ta, r1), Xp); out['Push_Rod'] = [m, -Xp if j else Xp, 2]
     # servo arm: sits on whatever horn came with the servo; long countersunk slots take screw circles from 13 to 18 mm
     m = plate(cs_a, a0, a1); w = unit(ta); k = np.array([-w[1], w[0]])
     slots = [mf.Manifold.batch_hull([cylinder(side(P + r * e, a1), Xp, -9, 0.02, 1.65) for r in (6.5, 9.0)]) + mf.Manifold.batch_hull([cylinder(side(P + r * e, a1), Xp, -1.5, 0.01, 1.65, 3.15) for r in (6.5, 9.0)]) for e in ((w + k) / math.sqrt(2), (w - k) / math.sqrt(2), (-w + k) / math.sqrt(2), (-w - k) / math.sqrt(2))]

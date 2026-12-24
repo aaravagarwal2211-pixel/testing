@@ -1,0 +1,757 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Ronin helmet: build guide</title><style>@page{size:A4;margin:14mm 13mm}body{font:10.5pt/1.42 "DejaVu Sans",Arial,sans-serif;color:#1d1d1d}h1{font-size:21pt;margin:0 0 6pt}h2{font-size:15pt;margin:18pt 0 6pt;border-bottom:2px solid #444;padding-bottom:3pt;break-after:avoid}h3{font-size:12pt;break-after:avoid}table{border-collapse:collapse;width:100%;font-size:9pt;margin:6pt 0 10pt}th,td{border:1px solid #bbb;padding:3pt 5pt;text-align:left;vertical-align:top}th{background:#ecebe5}tr{break-inside:avoid}img{max-width:100%;max-height:235mm;display:block;margin:6pt auto;break-inside:avoid}code{background:#f1f0ea;padding:0 3px;font-size:9pt}li{margin:3pt 0}</style><h1>Ronin helmet: build guide</h1>
+<p><strong>Costume and display only. This is not protective headgear.</strong>
+Original helmet shape: "Devtac Ronin Respirator Helmet" by Just/SDA, CC-BY. Keep that credit if you share the files.</p>
+<p><strong>Nothing in this set has been printed yet.</strong> It has been checked on a computer only. That is why you print small test pieces first.</p>
+<h2>1. What to print first</h2>
+<table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Print</th>
+<th>Why</th>
+<th>Go on when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>00_JOINT_TEST_print_first</code></td>
+<td>shows how tight your printer makes the pins and joints</td>
+<td>the pin pushes in by hand and the halves close flat</td>
+</tr>
+<tr>
+<td>2</td>
+<td>One side of the drive: <code>Servo_Frame_Left</code>, <code>Servo_Plate_Left</code>, <code>Servo_Arm_Left</code>, <code>Push_Rod</code>, <code>Crank_Left</code>, <code>Crank_Cap</code> (about 26 g, 1 h 15)</td>
+<td>checks your real servo, horn and screws before the big parts</td>
+<td>the servo fits its plate, the arm screws to your horn, and the rod turns freely on both screws</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>Side_Left</code></td>
+<td>the tallest and riskiest big part; lets you try the drive in place</td>
+<td>the crank turns freely in its hole</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Everything else</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Test the servos before step 2.</strong> Upload the code, type <code>k</code>, then <code>o</code>: each servo must turn at least 125 degrees from <code>c</code>. Many MG995 do about 180, some less. If yours stops short, do not print the drive; tell Claude the angle, so the drive can be recalculated.</p>
+<h2>2. Print settings</h2>
+<p>PLA, 0.4 mm nozzle, 0.2 mm layers. Do not turn the parts: every file already lies the right way.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Shell parts</th>
+<th>Drive and links</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Which</td>
+<td>everything not in the next column</td>
+<td>links, cranks, crank caps, push rods, servo arms, plates and frames, rails, strap anchors</td>
+</tr>
+<tr>
+<td>Walls</td>
+<td>3</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Infill</td>
+<td>15 %</td>
+<td>100 %</td>
+</tr>
+<tr>
+<td>Supports</td>
+<td>tree (auto), <strong>"Support critical regions only" ON</strong></td>
+<td>the same</td>
+</tr>
+<tr>
+<td>Brim</td>
+<td><strong>8 mm outer brim</strong> on both Sides, Jaw, Rear and Crowns</td>
+<td>none needed</td>
+</tr>
+</tbody>
+</table>
+<p>The Sides stand 205 mm high on a small foot. Clean the bed, use the brim, and slow the outer wall down to about 100 mm/s for them.</p>
+<p><code>_x2</code>, <code>_x10</code>, <code>_x34</code> in a file name is how many to print.</p>
+<h2>3. Parts</h2>
+<p>Grams and times are the slicer's estimate for <strong>one</strong> piece, supports included.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Print</th>
+<th>Size, mm</th>
+<th>Supports</th>
+<th>Filament</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>00 JOINT TEST print first</strong></td>
+<td>1</td>
+<td>77 x 20 x 30</td>
+<td>0.1 g</td>
+<td>4.3 g</td>
+<td>21 min</td>
+</tr>
+<tr>
+<td>Jaw</td>
+<td>1</td>
+<td>241 x 171 x 170</td>
+<td>1.4 g</td>
+<td>217 g</td>
+<td>5 h 53</td>
+</tr>
+<tr>
+<td>Rear</td>
+<td>1</td>
+<td>227 x 85 x 144</td>
+<td>7.8 g</td>
+<td>148 g</td>
+<td>3 h 57</td>
+</tr>
+<tr>
+<td>Side, left and right</td>
+<td>1 + 1</td>
+<td>127 x 184 x 205</td>
+<td>7.8 g</td>
+<td>139 g</td>
+<td>4 h 55</td>
+</tr>
+<tr>
+<td>Crown, left and right</td>
+<td>1 + 1</td>
+<td>203 x 44 x 108</td>
+<td>none</td>
+<td>73 g</td>
+<td>2 h 23</td>
+</tr>
+<tr>
+<td>Nape</td>
+<td>1</td>
+<td>216 x 78 x 49</td>
+<td>none</td>
+<td>43 g</td>
+<td>1 h 41</td>
+</tr>
+<tr>
+<td>Brow</td>
+<td>1</td>
+<td>233 x 78 x 46</td>
+<td>1.6 g</td>
+<td>34 g</td>
+<td>1 h 19</td>
+</tr>
+<tr>
+<td>Mount, left and right</td>
+<td>1 + 1</td>
+<td>60 x 90 x 61</td>
+<td>1.0 g</td>
+<td>17 g</td>
+<td>58 min</td>
+</tr>
+<tr>
+<td>Servo Frame, left and right</td>
+<td>1 + 1</td>
+<td>72 x 60 x 34</td>
+<td>0.6 g</td>
+<td>16 g</td>
+<td>41 min</td>
+</tr>
+<tr>
+<td>Pod, left and right</td>
+<td>1 + 1</td>
+<td>19 x 63 x 52</td>
+<td>0.2 g</td>
+<td>11 g</td>
+<td>39 min</td>
+</tr>
+<tr>
+<td>Electronics Tray</td>
+<td>1</td>
+<td>37 x 48 x 10</td>
+<td>none</td>
+<td>5.9 g</td>
+<td>16 min</td>
+</tr>
+<tr>
+<td>Rail</td>
+<td>2</td>
+<td>76 x 26 x 8</td>
+<td>none</td>
+<td>5.8 g</td>
+<td>15 min</td>
+</tr>
+<tr>
+<td>Servo Plate, left and right</td>
+<td>1 + 1</td>
+<td>68 x 60 x 8</td>
+<td>none</td>
+<td>5.1 g</td>
+<td>15 min</td>
+</tr>
+<tr>
+<td>Strap Anchor, left and right</td>
+<td>1 + 1</td>
+<td>16 x 25 x 30</td>
+<td>none</td>
+<td>4.6 g</td>
+<td>22 min</td>
+</tr>
+<tr>
+<td>Fan Seat, left and right</td>
+<td>1 + 1</td>
+<td>37 x 37 x 10</td>
+<td>none</td>
+<td>4.4 g</td>
+<td>11 min</td>
+</tr>
+<tr>
+<td>Link Servo</td>
+<td>2</td>
+<td>53 x 76 x 6</td>
+<td>0.9 g</td>
+<td>3.6 g</td>
+<td>12 min</td>
+</tr>
+<tr>
+<td>Glasses Guide</td>
+<td>2</td>
+<td>24 x 21 x 15</td>
+<td>none</td>
+<td>3.2 g</td>
+<td>12 min</td>
+</tr>
+<tr>
+<td>Crank, left and right</td>
+<td>1 + 1</td>
+<td>28 x 29 x 6</td>
+<td>none</td>
+<td>2.3 g</td>
+<td>7 min</td>
+</tr>
+<tr>
+<td>Push Rod</td>
+<td>2</td>
+<td>15 x 62 x 7</td>
+<td>none</td>
+<td>1.9 g</td>
+<td>6 min</td>
+</tr>
+<tr>
+<td>Link Guide, left and right</td>
+<td>1 + 1</td>
+<td>45 x 57 x 3</td>
+<td>none</td>
+<td>1.8 g</td>
+<td>5 min</td>
+</tr>
+<tr>
+<td>Servo Arm, left and right</td>
+<td>1 + 1</td>
+<td>26 x 28 x 3</td>
+<td>none</td>
+<td>1.3 g</td>
+<td>4 min</td>
+</tr>
+<tr>
+<td>Tab, left and right</td>
+<td>1 + 1</td>
+<td>12 x 19 x 21</td>
+<td>none</td>
+<td>1.3 g</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td>Cable Clip</td>
+<td>10</td>
+<td>11 x 9 x 8</td>
+<td>none</td>
+<td>0.5 g</td>
+<td>5 min</td>
+</tr>
+<tr>
+<td>Crank Cap</td>
+<td>2</td>
+<td>25 x 25 x 1</td>
+<td>none</td>
+<td>0.3 g</td>
+<td>1 min</td>
+</tr>
+<tr>
+<td>Pin</td>
+<td>34</td>
+<td>4 x 9 x 3</td>
+<td>0.1 g</td>
+<td>0.2 g</td>
+<td>2 min</td>
+</tr>
+<tr>
+<td>Pocket Box</td>
+<td>1</td>
+<td>103 x 83 x 27</td>
+<td>none</td>
+<td>47 g</td>
+<td>1 h 31</td>
+</tr>
+<tr>
+<td>Pocket Box Lid</td>
+<td>1</td>
+<td>103 x 83 x 4</td>
+<td>none</td>
+<td>17 g</td>
+<td>40 min</td>
+</tr>
+<tr>
+<td>Glasses Guide Wide (only for 59 to 60 cm heads)</td>
+<td>2</td>
+<td>21 x 21 x 15</td>
+<td>none</td>
+<td>2.9 g</td>
+<td>12 min</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Helmet in total: 1041 g, of that 34 g supports, about 38 hours.</strong> The times are for the Kobra 3 V2 profile, since no Kobra 4 profile is public for Linux; your slicer will show slightly different ones. All figures use 3 walls and 15 % infill everywhere; printing the drive parts solid, as advised above, adds about 30 g and 1 hour.</p>
+<h3>Old against new</h3>
+<table>
+<thead>
+<tr>
+<th>Same slicer, same settings</th>
+<th>Old</th>
+<th>New</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Filament</td>
+<td>1025 g</td>
+<td>1041 g</td>
+</tr>
+<tr>
+<td>Of that supports</td>
+<td>35 g</td>
+<td>34 g</td>
+</tr>
+<tr>
+<td>Print time</td>
+<td>36.6 h</td>
+<td>38.1 h</td>
+</tr>
+<tr>
+<td>Print files</td>
+<td>33</td>
+<td>36</td>
+</tr>
+<tr>
+<td>Pieces in the helmet, with pins</td>
+<td>73</td>
+<td>83</td>
+</tr>
+<tr>
+<td>Pocket box (new, not in the figures above)</td>
+<td>did not exist</td>
+<td>64 g, 2.2 h</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Shopping list</h2>
+<p>Nothing has been ordered. Prices are from Robu.in on 2 December 2026 and may have changed. Parts without a price are cheap hardware-shop items.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>How many</th>
+<th>Rs</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Servo MG995 or MG996R, <strong>180 degree</strong> type</td>
+<td>2</td>
+<td>738</td>
+<td>not the "360 degree" version: it cannot hold a position</td>
+</tr>
+<tr>
+<td>Arduino Nano V3 (CH340) and pin headers</td>
+<td>1</td>
+<td>244</td>
+<td></td>
+</tr>
+<tr>
+<td>XL4015 5 A regulator with display</td>
+<td>1</td>
+<td>259</td>
+<td>set it to 5.2 V before connecting anything</td>
+</tr>
+<tr>
+<td>2S LiPo battery, 1300 mAh</td>
+<td>1</td>
+<td>1,181</td>
+<td>up to 76 x 36 x 20 mm fits the pocket box</td>
+</tr>
+<tr>
+<td>LiPo balance charger (B3)</td>
+<td>1</td>
+<td>349</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>New:</strong> LiPo low-voltage alarm</td>
+<td>1</td>
+<td></td>
+<td>plugs on the white connector; a LiPo dies if drained too far</td>
+</tr>
+<tr>
+<td>Fan 30 x 30 x 10 mm, 5 V</td>
+<td>2</td>
+<td>138</td>
+<td></td>
+</tr>
+<tr>
+<td>Push button, 12 mm</td>
+<td>1</td>
+<td>19</td>
+<td></td>
+</tr>
+<tr>
+<td>Fan switch IRLZ44N</td>
+<td>1</td>
+<td>38</td>
+<td></td>
+</tr>
+<tr>
+<td>Resistor 10 kohm</td>
+<td>1</td>
+<td>11</td>
+<td>pack</td>
+</tr>
+<tr>
+<td><strong>New:</strong> capacitor 1000 uF, 10 V or more</td>
+<td>1</td>
+<td></td>
+<td>stops the Arduino from restarting when both servos start</td>
+</tr>
+<tr>
+<td>Round rocker switch, 10 A, 20 mm hole</td>
+<td>1</td>
+<td>16</td>
+<td></td>
+</tr>
+<tr>
+<td>Fuse holder and 5 A fuse</td>
+<td>1 + 2</td>
+<td>50</td>
+<td></td>
+</tr>
+<tr>
+<td>20 AWG wire, red and black</td>
+<td>2 m each</td>
+<td>160</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>New:</strong> XT30 plug pair, small 2-pin plug pair</td>
+<td>1 + 1</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Jumper wires</td>
+<td>1 pack</td>
+<td>49</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>New:</strong> black EVA foam, 10 mm, about 50 x 50 cm; soft foam, 10 mm, about 30 x 30 cm</td>
+<td>1 each</td>
+<td></td>
+<td>a yoga mat works for the EVA</td>
+</tr>
+<tr>
+<td><strong>New:</strong> webbing 20 mm, about 60 cm, with a 20 mm side-release buckle</td>
+<td>1</td>
+<td></td>
+<td>chin strap</td>
+</tr>
+<tr>
+<td><strong>New:</strong> cable ties 2.5 to 3 mm</td>
+<td>10</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>New:</strong> super glue gel or 2-part epoxy, contact glue for foam, thread lock</td>
+<td>1 each</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Do not buy</strong> the heat-set inserts, the magnets or the socket-head screw kit from the old cart: this design does not use them.</p>
+<table>
+<thead>
+<tr>
+<th>Screws and nuts</th>
+<th>How many</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M3 x 6 countersunk</td>
+<td>6</td>
+<td>servo link to face 2, push rods 4</td>
+</tr>
+<tr>
+<td>M3 x 8 countersunk</td>
+<td>2</td>
+<td>guide link to face</td>
+</tr>
+<tr>
+<td>M3 x 10 countersunk</td>
+<td>20</td>
+<td>servo link to crank 8, servo plate to frame 8, pocket box lid 4</td>
+</tr>
+<tr>
+<td>M3 x 12 countersunk</td>
+<td>2</td>
+<td>guide link to side</td>
+</tr>
+<tr>
+<td>M3 x 8 pan head</td>
+<td>5</td>
+<td>rails 4, fan switch 1</td>
+</tr>
+<tr>
+<td>M3 x 12 pan head</td>
+<td>12</td>
+<td>servos to plates 8, ear pods 4</td>
+</tr>
+<tr>
+<td>M3 x 14 pan head</td>
+<td>8</td>
+<td>fans; or stick the fans on with foam tape</td>
+</tr>
+<tr>
+<td>M3 plain nut, 2.4 mm</td>
+<td>8</td>
+<td>servo links 2, guide links 2, cranks 2, servo arms 2</td>
+</tr>
+<tr>
+<td>M3 lock nut</td>
+<td>2</td>
+<td>guide link to side, inside the helmet</td>
+</tr>
+<tr>
+<td>M3 washer, 0.5 mm</td>
+<td>6</td>
+<td>under the links at the face and at the side</td>
+</tr>
+</tbody>
+</table>
+<p>Buy a few spares. The screws that came with the servo horns fix the horns.</p>
+<h2>5. Putting it together</h2>
+<p><img alt="Exploded view" src="../rebuild/exploded.png" /></p>
+<p><strong>A. Shell</strong></p>
+<ol>
+<li>Dry-fit everything with the loose pins first. No glue yet.</li>
+<li>Glue the fan seats into the crown halves while they lie open. Then glue the two crown halves together.</li>
+<li>Glue a servo frame, a glasses guide and a strap anchor into each side. Frames and guides sit on pins. The strap anchor goes at the bottom of the lobe behind the ear, loop downwards.</li>
+<li>Glue the electronics tray inside the <strong>right</strong> side, in front of the ear, open end down.</li>
+<li>Glue left side, right side, rear and nape together, then the crown on top, then the forehead mount halves.</li>
+<li>Glue brow to jaw. That is the face that opens.</li>
+<li>Ear pods: glue the pod tab under the pod with an 8 mm piece of filament as a pin. Screw the rail on from inside the pod.</li>
+<li>Sand and paint now (section 8), before any moving part goes in. Keep paint off the crank holes.</li>
+</ol>
+<p><strong>B. Drive, one side at a time</strong></p>
+<ol start="9">
+<li>On the table: screw the servo to its plate. Join rod and servo arm (M3 x 6 and nut). <strong>This screw cannot be reached later.</strong> Tighten until the rod has no play but still swings by its own weight.</li>
+<li>Set the servo to "closed" with the code (section 7), then screw horn and arm on so that the arm points as in the left picture below (left side of the helmet, seen from inside; the right side is a mirror image). The horn has teeth, so you will not hit it exactly; the last few degrees are set in the code.</li>
+</ol>
+<p><img alt="Drive positions" src="../rebuild/drive_positions.png" /></p>
+<ol start="11">
+<li>From inside the helmet, push the crank through its round hole. Outside, lay the crank cap on it and screw the servo link on with 4 screws. It must turn freely.</li>
+<li>Screw the guide link to the side (M3 x 12, washer, lock nut inside). It goes <strong>under</strong> the step of the servo link.</li>
+<li>Slide the servo with plate, arm and rod into the frame from inside and fix the plate with 4 screws.</li>
+<li>Fit the face: guide link first, from inside. Then push the face forward by hand until the cranks have turned about 40 degrees. Only there can you reach the last screw, from the servo link to the face.</li>
+<li>Move the face by hand from shut to open. It must not rub anywhere.</li>
+<li>Set up both servos with the rods still loose (section 7). Then screw the rods to the cranks and check all three positions again.</li>
+<li>Screw the ear pods on from inside, <strong>before</strong> the Nano goes into its tray.</li>
+</ol>
+<p>Put a drop of thread lock on the four nuts at the face. Keep it off the plastic: it can crack PLA.</p>
+<p><strong>C. Wires</strong></p>
+<ol start="18">
+<li>Clip the cables down with the 10 glued cable clips, along these routes:<ul>
+<li>Left servo: up the left side, over the crown <strong>behind</strong> the fans, down the right side to the tray. 4 clips.</li>
+<li>Right servo and fans: straight down to the tray. 2 clips.</li>
+<li>Button: along the rear edge of the right side to the tray. 1 clip.</li>
+<li>Power: from the tray back along the right side, out at the bottom of the right lobe. 1 clip. Tie a knot or cable tie inside, so a tug pulls on the shell and not on the solder.</li>
+<li>XREAL cable: from the end of the <strong>left</strong> temple down the left lobe. 2 clips. Leave a loop of about 10 cm, so the helmet can come off without pulling the glasses.</li>
+</ul>
+</li>
+<li>Keep every wire at least 10 mm away from the round cranks and the arms next to the servos. Open and shut the face by hand and watch the wires.</li>
+</ol>
+<h2>6. Wiring</h2>
+<p><img alt="Wiring diagram" src="wiring.svg" /></p>
+<ol>
+<li>Set the regulator to 5.2 V with nothing connected to its output. Use its display, better a multimeter.</li>
+<li>Solder and check plus against ground with a multimeter: no beep. Then connect the battery.</li>
+<li><strong>Pull the small plug in the Nano's 5V wire whenever the USB cable is in.</strong> Otherwise the computer feeds the servos.</li>
+<li>Battery, fuse, switch and regulator go in the pocket box. Never charge or store the LiPo in the helmet.</li>
+</ol>
+<h2>7. Setting up the servos and using the helmet</h2>
+<p>Open <code>ronin_helmet_rebuild/ronin_helmet_rebuild.ino</code> in the Arduino IDE, board "Arduino Nano", and upload. If it fails, pick "ATmega328P (Old Bootloader)". Open the Serial Monitor at 115200.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>k</code></td>
+<td>start the set-up, both servos go to closed</td>
+</tr>
+<tr>
+<td><code>r</code> / <code>l</code></td>
+<td>pick the wearer's right / left servo</td>
+</tr>
+<tr>
+<td><code>c</code> <code>m</code> <code>o</code></td>
+<td>go to closed / end of push / open</td>
+</tr>
+<tr>
+<td><code>+</code> <code>-</code> <code>&gt;</code> <code>&lt;</code></td>
+<td>turn the picked servo a little / more</td>
+</tr>
+<tr>
+<td><code>s</code> / <code>x</code></td>
+<td>save / leave without saving</td>
+</tr>
+<tr>
+<td><code>h</code></td>
+<td>"rest when shut" on or off</td>
+</tr>
+</tbody>
+</table>
+<p>The face does not move by the button until this set-up has been saved. Both sides must reach shut, 33 degrees and open <strong>together</strong>. Three degrees of difference between the servos sets the front corners of the open face about 4 mm apart, and about 1 mm when shut.</p>
+<p><strong>"Rest when shut":</strong> switch the battery off with the face shut and shake the helmet. If the face stays shut, type <code>h</code>: the servos then switch off after closing and stay cool and silent. If it falls open, leave <code>h</code> off.</p>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Short press</td>
+<td>open or close; while moving: turn round</td>
+</tr>
+<tr>
+<td>Hold 0.8 s</td>
+<td>fans on or off</td>
+</tr>
+<tr>
+<td>Keep holding, 3 s</td>
+<td>next opening style: two steps, slow and heavy, mechanical notches, quick sweep. The fans pulse 1 to 4 times</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Put the helmet on and take it off with the face <strong>open</strong>. First power-ups with the helmet off your head, fingers out of the way.</li>
+<li>The face closes by itself after 5 minutes open, to keep the servos from cooking the plastic.</li>
+<li>Never leave it in a hot car: PLA goes soft at 55 to 60 C.</li>
+</ul>
+<h2>8. Cushions, chin strap, finish</h2>
+<p><strong>Cushions.</strong> Cut the pads with <code>docs/foam_templates.pdf</code> (print at 100 %, check the 50 mm line). Stack 10 mm EVA for the thickness and finish with one layer of soft foam on the head side.</p>
+<table>
+<thead>
+<tr>
+<th>Pad</th>
+<th>Size, mm</th>
+<th>How many</th>
+<th>54 cm head</th>
+<th>56 cm</th>
+<th>58 cm</th>
+<th>60 cm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forehead</td>
+<td>80 x 35</td>
+<td>1</td>
+<td>53</td>
+<td>49</td>
+<td>45</td>
+<td>42</td>
+</tr>
+<tr>
+<td>Top, in front of the fans</td>
+<td>36 x 50</td>
+<td>1</td>
+<td>50</td>
+<td>46</td>
+<td>44</td>
+<td>42</td>
+</tr>
+<tr>
+<td>Top, behind the fans</td>
+<td>90 x 40</td>
+<td>1</td>
+<td>42</td>
+<td>40</td>
+<td>37</td>
+<td>35</td>
+</tr>
+<tr>
+<td>Back</td>
+<td>110 x 55</td>
+<td>1</td>
+<td>26</td>
+<td>22</td>
+<td>18</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Nape</td>
+<td>100 x 35</td>
+<td>1</td>
+<td>27</td>
+<td>22</td>
+<td>18</td>
+<td>14</td>
+</tr>
+<tr>
+<td>Side, behind the ear, above</td>
+<td>45 x 55</td>
+<td>2</td>
+<td>40</td>
+<td>36</td>
+<td>33</td>
+<td>29</td>
+</tr>
+</tbody>
+</table>
+<p>These are the free depths in millimetres from a smooth, average head to the shell. Hair takes some of it. Start one layer thinner and add.</p>
+<ul>
+<li><strong>The two top pads set your eye height, so fit them first.</strong> Your eyes should look straight out of the middle of the openings, 20 to 30 mm above your ear canals. Too low: add foam on top.</li>
+<li>The servos sit at the temples and are the tightest place: about 6 mm free for a 56 cm head, 3 mm for 58 cm and almost nothing for 60 cm. Stick 2 mm felt on their lower corners, no thick foam.</li>
+<li>60 cm heads: print <code>Glasses_Guide_Wide_x2</code> instead of <code>Glasses_Guide_x2</code>. It is snug; I cannot promise it is comfortable.</li>
+</ul>
+<p><strong>Chin strap.</strong> Thread 20 mm webbing through the two loops, fold it back and sew it, buckle on one side. The strap keeps the helmet from tipping when the face opens and its weight moves forward.</p>
+<p><strong>Finish.</strong> Sand 120, 240, 400. Fill the seams with spot putty. Two coats of filler primer, sand 400 wet, then colour and matt clear coat. Mask the rails, crank holes and the inside of the ear openings. Paint the inside matt black: then the tray and the servos disappear behind the eye openings.</p>
+<h2>9. If something does not fit</h2>
+<p>All sizes are in <code>SIZES</code> at the top of <code>ronin_helmet.py</code>. Pins too tight: <code>python3 checks/build.py --trial loose --set JOINT_CLEARANCE=0.25</code> writes new files to <code>trials/loose/print_parts</code>. Servo sizes: <code>BIG_...</code>; horn: <code>HORN_...</code>. Only the small parts change for a different servo, not the shell.</p>

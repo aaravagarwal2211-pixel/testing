@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, here); mode = sys.argv[1] if len(sys.argv) > 1 else 'all'
 import common; OUT = common.RESULTS; os.makedirs(OUT, exist_ok=True); common.load_parts(); print('parts loaded from', os.path.relpath(common.PRINT, common.ROOT), flush=True)
 QUICK = ['stlcheck', 'mech', 'firmware_sim', 'fit a', 'fit b', 'fit c', 'hw 0', 'hw 1', 'hw 2', 'hw 3', 'hw still', 'access', 'field_of_view', 'visible']
-FULL = QUICK + ['firmware_build', 'measure', 'thick', 'islands', 'fem_cases small', 'fem_cases mount', 'fem_cases ear', 'fem_big links', 'fem_big twist', 'fem_big shell', 'fem', 'fields', 'don', 'holder', 'pics']
+FULL = QUICK + ['firmware_build', 'measure', 'thick', 'islands', 'fem_cases small', 'fem_cases mount', 'fem_cases ear', 'fem_big links', 'fem_big twist', 'fem_big shell', 'fem', 'fields', 'don', 'holder', 'cushions', 'pics']
 AFTER = {'don', 'holder'}; env = dict(os.environ, OMP_NUM_THREADS='2', VECLIB_MAXIMUM_THREADS='2', OPENBLAS_NUM_THREADS='2')
 if 'PARTS_DIR' in env: env['PARTS_DIR'] = os.path.abspath(env['PARTS_DIR'])
 def one(c):

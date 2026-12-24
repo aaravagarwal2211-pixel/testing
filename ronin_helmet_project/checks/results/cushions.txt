@@ -1,0 +1,11 @@
+head 54 cm, free depth from head to shell:  front 53 (48-65)   top_front 50 (44-54)   top_rear 42 (35-52)   back 26 (16-36)   nape 27 (17-35)   side 40 (30-50)
+head 56 cm, free depth from head to shell:  front 49 (44-62)   top_front 46 (41-51)   top_rear 40 (32-49)   back 22 (12-30)   nape 22 (13-30)   side 36 (26-47)
+head 58 cm, free depth from head to shell:  front 45 (41-58)   top_front 44 (39-49)   top_rear 37 (29-45)   back 18 (8-24)   nape 18 (9-25)   side 33 (23-41)
+head 60 cm, free depth from head to shell:  front 42 (37-55)   top_front 42 (37-46)   top_rear 35 (25-42)   back 15 (4-20)   nape 14 (5-20)   side 29 (20-38)
+front      80 x 35 mm, 1: middle at x 0 F 95 z 118; touches nothing; nearest servo 5 mm
+top_front  36 x 50 mm, 1: middle at x 0 F 34 z 154; touches nothing; nearest fan 6 mm
+top_rear   90 x 40 mm, 1: middle at x 0 F -61 z 140; touches nothing; nearest fan 11 mm
+back       110 x 55 mm, 1: middle at x 0 F -107 z 70; touches nothing; nearest Electronics 30 mm
+nape       100 x 35 mm, 1: middle at x 0 F -107 z 10; touches nothing; nearest Electronics 30 mm
+side       45 x 55 mm, 2: middle at x 81 F -46 z 78; touches nothing; nearest Electronics 30 mm
+0 pads in the way of something

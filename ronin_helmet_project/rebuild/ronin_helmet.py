@@ -51,7 +51,7 @@ SIZES = dict(
     ARM_R=11.0, ARM_FROM=34.0,                     # crank: radius, and its angle from the line crank centre - servo shaft when the face is shut
     SERVO_SWING=125.0, SERVO_TURN=1,               # how far the servo turns for the whole opening, and which way.  The servo arm's radius and the rod's length follow from this (drive_solve):
                                                    # near both ends the arm and the rod are almost in line, so the face can hardly push the servo back (54 % of its torque arrives when shut, 72 % when open).  More swing holds better, but pushes harder on the links if the face jams just before it is shut
-    DRIVE_GAP=0.45, DRIVE_PLATE=3.2, ROD_PLATE=3.1,          # push rod drive: gap between moving plates; thickness of crank and servo arm; of the rod (rod + gap + plate must be over 6, the length of the screws)
+    DRIVE_GAP=0.45, DRIVE_PLATE=3.2, ROD_PLATE=3.1, ROD_RIB=3.6,          # push rod drive: gap between moving plates; thickness of crank and servo arm; of the rod (rod + gap + plate must be over 6, the length of the screws)
     MAGNET_D=0.0, MAGNET_AT=57.5,                  # 6 x 3 mm magnets are no longer needed to hold the face shut (MAGNET_D=6.2 brings their holes back)
     # side stack, from the centre line outwards
     RECESS_X=106.0,         # flat wall under the pod that carries the servo

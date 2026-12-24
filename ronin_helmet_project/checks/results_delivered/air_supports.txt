@@ -1,0 +1,13 @@
+Jaw        spot at [113  38  18], 6 mm up (bed height 6.0): support 0.0 mm beside or under it
+Jaw        spot at [112  14  15], 7 mm up (bed height 7.1): support 0.0 mm beside or under it
+Jaw        spot at [-111   14   15], 7 mm up (bed height 7.1): support 0.2 mm beside or under it
+Jaw        spot at [ 30 136  20], 12 mm up (bed height 11.7): support 0.1 mm beside or under it
+Jaw        spot at [-30 136  20], 12 mm up (bed height 11.7): support 0.1 mm beside or under it
+Jaw        spot at [ 55 123   7], 24 mm up (bed height 23.7): support 0.0 mm beside or under it
+Brow       spot at [ 84 107  54], 24 mm up (bed height 24.4): support 0.0 mm beside or under it
+Brow       spot at [-84 107  54], 24 mm up (bed height 24.4): support 0.0 mm beside or under it
+Brow       spot at [-96  80  60], 32 mm up (bed height 32.5): support 0.1 mm beside or under it
+Brow       spot at [ 38 123  67], 36 mm up (bed height 36.1): support 0.1 mm beside or under it
+Brow       spot at [-38 123  67], 36 mm up (bed height 36.1): support 0.1 mm beside or under it
+Side_Left  spot at [ 84 101  69], 67 mm up (bed height 67.0): support 0.0 mm beside or under it
+0 spots without support

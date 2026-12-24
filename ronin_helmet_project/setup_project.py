@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """First step after unzipping:   python3 setup_project.py
-Writes the 36 print files (STL) into rebuild/print_parts, checks every one against its fingerprint, and says what is missing on this computer."""
+Writes the print files (STL) into rebuild/print_parts, checks every one against its fingerprint, and says what is missing on this computer."""
 import hashlib, importlib, json, os, shutil, sys
 root = os.path.dirname(os.path.abspath(__file__)); miss = []
 for m in ('numpy', 'scipy', 'manifold3d', 'PIL'):

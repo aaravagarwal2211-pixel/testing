@@ -1,6 +1,6 @@
 # HANDOVER: Ronin HUD helmet
 
-Written 23 December 2026, for an AI that has never seen this project. You were given two files: this one and
+Written 23 December 2026, **brought up to date 24 December 2026** (new drive, new small parts, build guide), for an AI that has never seen this project. You were given two files: this one and
 `ronin_helmet_project.zip`. Together they hold everything. You need nothing from the old chat.
 
 The user's prompt will be close to this: *"continue the project here, find every single mistake and opportunities to improve
@@ -23,7 +23,7 @@ code and instructions. Do the work; do not only write a list. Do not start over:
 
 1. Unzip `ronin_helmet_project.zip` into a normal folder that will still be there tomorrow, not a temporary one.
 2. `python3 -m pip install -r requirements.txt` (numpy, scipy, manifold3d, pillow; Python 3.9 or newer).
-3. `python3 setup_project.py` unpacks the 36 print files into `rebuild/print_parts/` and checks each one.
+3. `python3 setup_project.py` unpacks the 42 print files into `rebuild/print_parts/` and checks each one.
 4. `python3 checks/run_all.py quick` (about 1 minute). It must end with "stopped with an error: none" and "Overlapping parts: none".
 5. Look at `rebuild/front_side_back.png`, `rebuild/exploded.png` and `reference/original_vs_rebuilt.jpg`. Then read
    `rebuild/ronin_helmet.py` and `rebuild/ronin_parts.py`.
@@ -59,12 +59,13 @@ What it must do (all of these were asked for by the user):
 | Devtac Ronin look, sleek, not bulky, not toy-like | Done, shape approved 22 December |
 | **The whole face opens**: it pushes forward, then lifts. Two servos, one button | Designed and simulated, never built |
 | XREAL One glasses (not the Pro) stay on the wearer's face when the helmet opens. The helmet has **no lens** in front of them | Openings and temple guides are there. Real glasses never measured or tried |
-| Glasses cable runs down to a pocket | Three cable clips; exact route not designed |
+| Glasses cable runs down to a pocket | Ten cable clips, routes described in the build guide; no wire has been modelled |
 | Side rails that really hold clip-on flashlights | Rails printed separately, screwed on. Load never tested |
 | Two small fans at the top, with vents | Fan seats and slots are there |
-| **Designed cushioning** | **Missing.** No pads or foam plan exists. Asked for on 1 December |
-| One size fits most, "not obnoxiously huge" | 56 to 58 cm heads. 60 cm touches, with no room for foam |
-| Smooth, clean, easy to print on a Kobra 4 | 36 files, sliced; nothing printed yet |
+| **Designed cushioning** | Foam plan with thickness per head size (`checks/cushions.py`) and cutting templates (`docs/foam_templates.pdf`). Never tried on a head |
+| One size fits most, "not obnoxiously huge" | 54 to 58 cm heads. 60 cm needs `Glasses_Guide_Wide` and is snug: 0.5 mm at the servos |
+| Smooth, clean, easy to print on a Kobra 4 | 40 files, sliced; nothing printed yet |
+| Chin strap, place for the electronics, pocket box, wiring diagram | New on 24 December, never printed |
 
 **State:** complete set of files, every simulated check passes, **nothing from this set has been printed**, and the code has
 never run on a real Arduino. Servos, horns, fans and glasses have not been measured. Nothing has been ordered as far as I know.
@@ -126,11 +127,14 @@ Everything needed is inside the zip. The project folder is wherever you unzip it
 | `rebuild/ronin_helmet.py` | Source, part 1: **all sizes (`SIZES`)**, outside shape, walls, moving gap, rails |
 | `rebuild/ronin_parts.py` | Source, part 2: cuts, pins, print aids, links, drive, servo mounts, small parts, STL writing. **Run this one to build** |
 | `rebuild/ronin_surface.npz` | The original outer surface the source reads |
-| `rebuild/print_parts/` | The 36 STLs. Appears after `setup_project.py` |
+| `rebuild/print_parts/` | The 42 STLs. Appears after `setup_project.py` |
 | `rebuild/print_parts/only_for_low_profile_servos/` | 2 trays, only for flat servos 26 mm deep |
 | `rebuild/ronin_helmet_rebuild/ronin_helmet_rebuild.ino` | Arduino code |
-| `rebuild/README.md` | For the user: part table, settings, screws, assembly (also Appendix A) |
-| `rebuild/MORNING_REPORT.md` | What was found and fixed on 23 December |
+| `rebuild/README.md` | For the user: the build guide |
+| `rebuild/MORNING_REPORT.md` | What was found and fixed on 23 December (older) |
+| `rebuild/ronin_extras.py` | Source, part 3: strap anchors, electronics tray, wide glasses guide, pocket box |
+| `docs/` | Build guide (template, PDF), wiring diagram, foam templates and the scripts that make them |
+| `CHANGES.md` | What was wrong and what changed on 24 December |
 | `rebuild/*.png` | Current pictures |
 | `checks/` | All tests, `run_all.py` to run them, `build.py` to rebuild |
 | `checks/results_delivered/` | The answers for the delivered files. Compare yours with these |
@@ -174,7 +178,7 @@ PARTS_DIR=trials/wall28/print_parts python3 checks/run_all.py quick
 - Build with `checks/build.py`, not with the bare command in the README: only `build.py` writes the index the checks need.
 - `--grid 1.6` is a fast rough build for a first look. Never deliver or judge fits from it: use the normal 0.8 mm grid.
 - To change the real helmet: edit the source, run `checks/build.py`, then all checks, then slice, then pictures (`checks/pics.py`), README and tables.
-- On the Mac where this was made, a rebuild gives all 36 files back **byte for byte**. Another computer or other package versions may differ in the last digits; then rely on the checks. Versions used: Python 3.9.6, numpy 2.0.2, scipy 1.13.1, manifold3d 3.5.5, pillow 11.3.0.
+- On the Mac where this was made, a rebuild gives all files back **byte for byte**. Another computer or other package versions may differ in the last digits; then rely on the checks. Versions used: Python 3.9.6, numpy 2.0.2, scipy 1.13.1, manifold3d 3.5.5, pillow 11.3.0.
 - A trial's answers go to `trials/<name>/results/`, those of the real files to `checks/results/`.
 - Times are from a 10-core Mac with 16 GB. The build needs a few GB of memory: run one build at a time.
 
@@ -236,16 +240,17 @@ reach in to x 79.
 - The crank turns 0 to 33 degrees for the push, then to 101 for the lift. The face turns 65 degrees; its centre of mass goes from F 112, z -36 to F 198, z 113.
 - **Two links cannot share one plane here.** The servo link passes over pivot B from about 80 degrees, so it steps outwards by 3.4 mm between 14.5 and 52.5 mm from A.
 
-**Side stack from the inside out (x):** servo bottom 43.8; ears 71.8; body top 81.8; horn face 91.0; servo arm 91.0 to 94.8; push rod 95.1 to 98.6;
-crank 98.9 to 102.9; side wall 103.35 to 106.0; links 106.8 to 109.8, the servo link's stepped part 110.2 to 113.2; face ear 110.2 to 112.9.
+**Side stack from the inside out (x):** servo bottom 45.3; horn face 92.5; servo arm 92.5 to 95.7; push rod 96.15 to 99.25 (its rib reaches in to 92.55 where the
+arm never passes); crank 99.7 to 102.9; side wall 103.35 to 106.0; links 106.8 to 109.6, the servo link's stepped part outside that.
 
-**Drive:** the servo sits inside, above the temple, shaft at F 56, z 116.5, body pointing to 330 degrees. Horn, printed servo arm (15 mm radius), push rod (49.9 mm between
-holes), printed crank (15 mm radius), servo link. Equal arms, so the crank turns exactly as far as the servo. It is there because a real MG995 is 47 mm tall
-with its horn and does not fit between a head and the wall at A.
+**Drive (24 December):** servo shaft at F 54, z 119.5, body pointing to 326 degrees. The servo arm is now **shorter than the crank**: arm 9.59 mm, rod 52.74 mm, crank 11 mm.
+The servo turns **125 degrees** for 101 at the crank (0, 43.8, 125 at crank 0, 33, 101). Close to in line at both ends, so the servo holds the face shut and open with less
+torque and an error between the servos shows less. All numbers follow from `ARM_R, ARM_FROM, SERVO_SWING, BIG_F, BIG_Z, BIG_DEG` through `drive_solve`; the three angles in the
+Arduino code must be changed with them.
 
-**Forces:** face 249 g printed. Total torque for both servos, head level: -1.6 kgf.cm shut (gravity **opens** it), +5.4 open; worst +5.9 with the head tilted
-30 degrees back. One MG995 stalls at 9.4 to 11 kgf.cm. One stalled servo pushes 15 N at C. No dead point in the travel.
-Two servos 3 degrees apart twist the open face by 18 mm.
+**Forces:** each servo carries 0.45 kgf.cm shut (0.78 without the new geometry), 1.89 open (2.68), 2.16 at most; it stalls near 10. To stay shut unpowered each servo must resist 0.56 kgf.cm
+when turned by hand: measure it, then the code's `h` setting may be used. A stalled servo pushes 16 N at C in mid travel and 25 N if the face jams in the last millimetres.
+3 degrees between the servos sets the front corners 1.3 mm apart shut and 3.7 mm open (`fem_big links`). The older "18 mm" and "39 mm" figures ignored the stiffness of the face or clamped it wrongly.
 
 ---
 
@@ -256,9 +261,9 @@ The full table with size, print direction, supports, grams and time is in Append
 - **Fixed shell:** Side left and right, Crown left and right, Rear, Nape, forehead Mount left and right, ear Pods. Glued, except the pods, which are screwed on from inside.
 - **Moving face:** Jaw, Brow and two small pod Tabs, glued.
 - **Mechanism, each side:** Servo_Frame (glued in), Servo_Plate, Servo_Arm, Push_Rod, Crank, Crank_Cap, Link_Servo, Link_Guide.
-- **Small parts:** 2 Rails, 2 Fan seats, 2 Glasses guides, 3 Cable clips, 34 Pins, 1 joint test.
-- Total 1,035 g including 36 g of supports, about 48 hours. The old set was 1,176 g with 90 g of supports in the same slicer.
-- Settings: 0.2 mm layers, 3 walls, 15 % infill, tree supports with **"support critical regions only"**, 5 mm brim on tall parts, 100 % infill for links, cranks, rods, arms, plates, rails.
+- **Small parts:** 2 Rails, 2 Fan seats, 2 Glasses guides (and 2 wide ones for big heads), 10 Cable clips, 34 Pins, 2 Strap anchors, Electronics tray, Pocket box with lid, 1 joint test.
+- Weight, time and supports: table in `rebuild/README.md`, made from the slicer's results by `docs/make_guide.py`.
+- Settings: 0.2 mm layers, 3 walls, 15 % infill, tree supports with **"support critical regions only"**, 8 mm outer brim on tall parts, 100 % infill for links, cranks, rods, arms, plates, rails.
 
 Print the joint test first, then one side's moving parts with a real servo, then the big parts.
 
@@ -279,12 +284,12 @@ Print the joint test first, then one side's moving parts with a real servo, then
 
 - Servo power comes straight from the regulator, not through the Nano. Fans go from +5 V to the MOSFET drain.
 - In a pocket: battery (2S LiPo), rocker switch, 5 A fuse, regulator. About 1 m of two-core 20 AWG to the helmet. **Unplug it before connecting the Nano by USB.**
-- In the helmet: Nano on foam tape inside the left side, near x 104, F 6, z 50 (52 x 24 x 14 mm free, 2.4 mm spare for a 58 cm head); MOSFET beside it; button in the 12.2 mm hole behind the right ear.
-- No diagram has been drawn and no wire route is modelled.
+- In the helmet: Nano and fan MOSFET on `Electronics_Tray` inside the **right** side in front of the ear, USB socket down; button in the 12.2 mm hole behind the right ear.
+- 1000 uF capacitor near the servos. A small plug in the Nano's 5V wire, pulled whenever USB is in. Diagram: `docs/wiring.png` (made by `docs/make_wiring.py`).
 
 **What the code does:** short press opens or closes; a press while moving turns it round; hold 0.8 s for the fans; the face closes itself after 5 minutes open, with a
 30 second fan warning; soft start; after a power cut with the face open it waits for a press. **It refuses to move until both servos have been set up** over USB:
-Serial Monitor at 115200, type `k`, then use the letters in the comment at the top of the file. Three saved positions per servo: 0, 33 and 101 degrees.
+Serial Monitor at 115200, type `k`, then use the letters in the comment at the top of the file. Three saved positions per servo: 0, 43.8 and 125 servo degrees (crank 0, 33, 101). Four opening styles (hold the button 3 seconds), and `h` lets the servos rest when shut.
 
 **Shopping (Robu.in, seen 2 December 2026, total Rs 3,701.85, a cart was filled but nothing was ordered):** 2 TowerPro MG995 180 degree servos 738; Nano V3 CH340 225.72; headers 18;
 XL4015 5 A regulator with display 259; Bonka 2S 1300 mAh LiPo 1,181; IMAX B3 charger 349; two 3010 5 V fans 138; 12 mm button 19; IRLZ44N 38; 10 kohm resistors 11.13;
@@ -301,74 +306,46 @@ Links are in `history/old_design_notes/ELECTRONICS_ROBU.md`.
 
 ## 9. What has been tested, with results
 
-All of this is simulation on the delivered files, run again on 23 December from a clean unzipped copy. Full output: `checks/results_delivered/`.
+All simulation, on the files of 24 December. Full output: `checks/results_delivered/`. New checks: `access` (order of assembly, screwdriver to every screw), `air_supports`
+(does the slicer support every spot that starts in mid-air), `cushions`, `firmware_build` (real compiler and a simulated Arduino), `fem_big links`.
 
 | Check | Result |
 |---|---|
-| `stlcheck` | 36 files, all watertight and valid, all within 250 mm |
-| `fit` | 414 pairs of parts, face shut: no overlap. 25 positions of the opening: none |
-| `hw` (real servo, screws, nuts, fan, flashlight) | 32 positions, 0 to 101 degrees: no overlap |
-| Smallest running gaps, mm | screw B to side 0.14; crank to its screw 0.15; crank cap to side 0.15; nut C to side 0.20; crank to side 0.29; push rod to crank and arm 0.30; guide link to jaw 0.30; the two links 0.33 |
-| Gap to a 56 / 58 / 60 cm head, mm | servo 6.9 / 4.3 / 1.9; glasses guide 5.2 / 2.2 / 0.0; nape 7.5 / 4.3 / 1.5; rear 11.0 / 7.0 / 3.5 |
-| `don` (putting it on, head with ears and nose) | never tighter on the way than in place. Smallest gap in place 2.3 / 0.1 / 0.0 mm for 56 / 58 / 60 cm, with a roomy box standing in for the servo |
-| `field_of_view` | eyes 25 or 33 mm above the ear canals: clear ahead, 81 % or 74 % of a 60 x 40 degree field. **12 mm: the jaw blocks the view** |
-| `visible` | outside matches the approved shape: 95 % within 0.05 to 0.31 mm. From straight behind 0.44: that is the jaw's **inner** wall seen under the nape, slightly thicker on purpose |
-| `fem_cases`, servo stalled | servo link 22.7 MPa, push rod 23.1, servo arm 16.5, crank 16.1, frame 3.3, face ear 1.1 |
-| `fem_cases`, 10 N sideways on an unguided servo link | 35 MPa and 12 mm bend. The weakest case |
-| `fem_big` | shell pulled apart by 20 N each side opens 2.3 mm at 3.5 MPa; the face twists 39 mm under 10 N at one joint |
-| `thick` | median wall 2.8. Under 2.2 mm: Crown 3.2 % (near x 84, F 0 to 28, z 140 to 154), Pod 3.0 %, Nape 1.2 %, Side 0.8 %, Servo_Frame 5.9 %, Tab 11.5 %, Fan seat 9.2 % |
-| `measure`, `islands` | overhang past 45 degrees: Jaw 42 cm2, Side 23, Crown 13, Brow 12, Nape 12, Mount 10, Rear 4. Layers starting in mid-air: Jaw 6 spots, Brow 5, Side 1 |
-| `firmware_sim` | 1.3 million checks with 400 random power cuts: no failure |
-| `slice` | whole set 1,030 g, of that 36 g supports, 47.5 hours; the joint test is 4 g more. **Brims are not in these figures**: the slicer's automatic brim adds none to the tall parts, so it must be switched on by hand |
+| `stlcheck` | 42 files (40 and 2 for flat servos), all watertight, one piece each, within 250 mm |
+| `fit`, `hw` | no overlap from 0 to 101 degrees |
+| Smallest running gaps, mm | crank to side 0.39; crank cap to side 0.40; rod to crank, rod to arm, link to link 0.45; guide link to jaw 0.50; crank screws to rod 0.35. Before: 0.14 to 0.33 |
+| Gap to a 56 / 58 / 60 cm head sitting 5 mm up, mm | servo 5.7 / 3.0 / 0.5 |
+| `access` | every screw reachable; one rail screw needs a thin driver tilted 6 degrees; screw C only with the face pushed out to 40 degrees; screw rod-arm only on the bench |
+| `field_of_view` | clear straight ahead from 20 mm eye height above the ear canals; 81 % of a 60 x 40 degree field at 25 to 28 mm. Below 20 mm the jaw blocks the view |
+| `visible` | outside the same as the approved shape. Only difference: the electronics tray can be glimpsed through the eye opening |
+| `fem_cases`, servo stalled and face jammed | servo link 39 MPa, push rod 21, crank 45 (70 at one point), servo arm 43 (57 at one point), frame 5, face ear 2. **Crank and arm are near the limit of PLA when a servo stalls** |
+| `fem_cases`, normal lifting | servo link 7 MPa |
+| `fem_cases`, 10 N sideways on an unguided servo link | 37 MPa and 12 mm bend |
+| `air_supports` | all 12 spots of Jaw, Brow and Side have support under them with "critical regions only" on |
+| `firmware_sim`, `firmware_build` | 1.3 million checks, no failure; compiles for the Nano, 36 % of its memory, starts on a simulated board |
 
 Printed PLA breaks at roughly 45 MPa along the layers and 20 across them. The figures assume solid plastic; a real print is weaker.
 
-**What these checks cannot see.** Anything here may hide a mistake:
-
-- Real print tolerance, warping, layer adhesion, rough supported surfaces, whether "critical regions only" is enough.
-- **Whether a hand and a screwdriver can reach each screw in the assembly order given.** Never simulated.
-- Whether real horns, fans, buttons, glasses and flashlights match the assumed sizes.
-- Wires: no wire or connector is modelled, so nothing proves they clear the moving parts.
-- Foam, hair, chin strap, comfort, balance on a real head. The heads are smooth shapes.
-- Heat. About 2 W per servo while the face is held open is an estimate. PLA softens at 55 to 60 C.
-- Wear, vibration, drops, and how much the glued joints hold.
+**What these checks cannot see:** print tolerance, warping and rough supported surfaces; whether the real servo turns 125 degrees and how hard it is to turn by hand; real horns, fans, buttons, glasses,
+flashlights; wires; foam, hair, comfort, balance; heat; wear, drops, glue.
 
 ---
 
 ## 10. Known weak points and ideas, ranked
 
-Not solved. The ideas are suggestions, not decisions. Find more yourself.
+1. **Nothing has been printed.** Print the joint test and one side's drive first.
+2. The servo's range (125 degrees needed) and its friction are unmeasured. If the range is short, lower `SERVO_SWING` and change the code's angles.
+3. A stalled servo loads crank and servo arm close to what PLA takes. The code cannot feel a jam. PETG for those two parts would help, if the user agrees.
+4. Whether the face stays shut unpowered depends on the servo's friction. Otherwise the servos hold it.
+5. 60 cm heads: 0.5 mm at the servos, no foam there.
+6. Wires are not modelled; the route text keeps them 10 mm from the cranks.
+7. Slicing used the Kobra 3 V2 profile. Slice again with the Kobra 4 profile on the user's Mac.
+8. Glued shell with 34 loose pins; printed-in keys could save work.
+9. The two trays for flat servos are unchanged from 23 December and were not checked against the new drive.
+10. A 3MF with parts arranged on plates would save clicks.
 
-**A. Could stop it working**
-
-1. **Running gaps are too small for a 0.4 mm nozzle.** Several are 0.14 to 0.30 mm, and a home printer is usually off by 0.1 to 0.2 per surface. Expect rubbing. Aim for 0.4 mm or more on everything that turns, or add washers or bushings.
-2. **The two servos fight or twist the face.** The face is soft in twist (0.3 N per degree at the joint), so a few degrees of mismatch hangs it crooked. Nothing joins left and right. Ideas: a stiffer closed section in the jaw or brow, a hidden cross-shaft, better set-up in the code.
-3. **The bought parts are assumed.** Shaft offset, ear holes and horn are guesses for the servo sold by the shop. Many MG995 horns have small holes rather than M3, so check how the arm screws on. Idea: an adjustable plate and an arm that fits any horn.
-4. **Assembly access is unproven**, above all the crank and rod screws inside the shell, the rail screws, and the Nano's USB socket once it is fitted.
-5. **Gravity opens the shut face.** The servos must hold it, or the optional magnets, which were never tried (a rough sum says about 2 N is enough). Idea: a latch or a shut position past the dead point, so the servos can rest.
-
-**B. Makes printing or building harder than it should be**
-
-6. Sides stand 205 mm tall on 7 cm2 of bed contact, for almost 7 hours. A wobble ruins the largest parts, and the slicer's automatic brim adds nothing there.
-7. Supports depend on one slicer setting that nobody has tried in plastic. Jaw and brow still have spots that start in mid-air.
-8. 34 loose pins and 22 kinds of part. Printed-in keys would save work.
-9. Some walls are under the 2.4 mm rule (crown, pod, nape; see `thick`).
-10. The front screw hole of each rail has nothing behind it, so the load goes through one screw and glue. Flashlights hang there.
-11. About 48 hours and 1 kg is still a lot. The jaw alone takes 8 hours.
-
-**C. Missing against what the user asked for**
-
-12. **Cushioning.** No pads, no foam thickness map, no fixing points. Eye height depends on it, and at 12 mm above the ear canals the jaw blocks the view. Only 2 to 4 mm is free at the temples of a 58 cm head.
-13. **"One size fits most"** ends at about 58 cm. Inner space is lost to the glasses guides first, then the servos and the nape.
-14. **Holding it on the head.** No chin strap or nape strap points. With the face open the weight moves 19 mm forward and 33 mm up.
-15. **Cable and wire routes**, a Nano holder, a wiring diagram, a pocket box for the battery and regulator.
-16. The "fun opening animations" from 1 December exist only for the first design.
-
-**D. Would make it nicer**
-
-17. Less heat: lighter face, a counterweight spring or elastic, or servos that rest at both ends.
-18. A finish guide (sanding, filler, paint, seam filling), since PLA layers will show on the large smooth planes.
-19. Arrange small parts on shared plates as a ready 3MF project with the settings saved, so the user only presses print.
+Claims in older versions of this file that were wrong: the front rail screw does have 2.7 mm of plastic behind it; the thin crown spots are mostly a measuring effect near the seam
+(real wall about 2.8 mm, few spots of 1.8 to 2); a fresh install did not work until the package versions were pinned; the twist figures (see section 6).
 
 ---
 
@@ -386,6 +363,10 @@ Not solved. The ideas are suggestions, not decisions. Find more yourself.
 | Rounded "slim", detailed, and protruding-muzzle restyles (22 December) | bulky, toy-like, flat. The user wanted the original look back |
 | Servo directly on the crank axis | a real MG995 is too tall and pushes into the head |
 | Both links in one plane | they collide from about 80 degrees |
+| Equal servo arm and crank (23 December) | more holding torque and more visible servo mismatch than the short arm |
+| Stiffening ridge in the jaw | the face is stiff enough on its real links; would add 75 to 150 g |
+| Servo swing of 140 or 160 degrees | up to 37 N on a jammed face, and many servos do not turn that far |
+| Magnets | not needed for the new drive; holes removed |
 | Lock nuts at the two pivots on the face | 4 mm thick, only 2.8 mm of room |
 
 ---
@@ -424,134 +405,9 @@ Put everything in one lasting folder and give the user the files.
 
 ---
 
-## Appendix A: README for the user, in full (paths are inside `rebuild/`)
+## Appendix A: the user's guide
 
-Costume and display use only. This is not protective headgear.
-Original helmet shape: CC-BY, Just/SDA. Keep that credit if you share the files.
-
-### Files
-
-| What | Where |
-|---|---|
-| Parts, one STL each, in mm, already turned the right way up | `print_parts/` |
-| Only if you use flat (26 mm deep) servos | `print_parts/only_for_low_profile_servos/` |
-| Joint test: print this first | `print_parts/00_JOINT_TEST_print_first.stl` |
-| Editable source (all sizes are in `SIZES` at the top) | `ronin_helmet.py`, `ronin_parts.py`, `ronin_surface.npz` |
-| Servo code for the new linkage | `ronin_helmet_rebuild/ronin_helmet_rebuild.ino` |
-| Pictures | `front_side_back.png`, `exploded.png`, `print_positions.png` |
-
-`_x2`, `_x3`, `_x34` in a file name is how many to print.
-
-### Print settings
-
-PLA, 0.4 mm nozzle, 0.2 mm layers, **3 walls**, 15 % infill. Do not rotate the parts.
-Supports: tree (auto), with **"Support critical regions only" switched on**. The slicer then holds up only the spots that
-would start in mid-air. With it off, the whole set needs about 120 g more, mostly tall trees inside the shells.
-This has been sliced but not printed. If the first big part droops on the inside, switch it off for the rest.
-Use a 5 mm brim on the jaw, sides, rear, crown and forehead mount: they are tall and stand on a thin wall.
-Print the links, cranks, crank caps, push rods, servo arms, servo plates and rails with 100 % infill.
-Tall parts need a clean bed: the sides stand 205 mm high on 7 cm2.
-
-### Parts
-
-Grams and times are the slicer's estimate for **one** piece, supports included.
-
-| Part | Print | Size, mm | Stands on | Supports | Filament | Time |
-|---|---|---|---|---|---|---|
-| **Joint test (first)** | 1 | 77 x 20 x 30 | cut faces | 0.1 g | 4 g | 23 min |
-| Jaw | 1 | 241 x 171 x 170 | its top cut, upside down | 1 g | 218 g | 8 h 05 |
-| Brow | 1 | 233 x 78 x 46 | its bottom cut | 2 g | 34 g | 1 h 58 |
-| Side, left and right | 1 + 1 | 127 x 184 x 205 | its top cut, upside down | 8.5 g | 140 g | 6 h 44 |
-| Rear | 1 | 227 x 85 x 144 | its bottom cut | 8.5 g | 150 g | 5 h 07 |
-| Crown, left and right | 1 + 1 | 203 x 44 x 108 | the centre cut | none | 73 g | 3 h 12 |
-| Nape | 1 | 216 x 78 x 49 | its top cut, upside down | none | 42 g | 1 h 59 |
-| Forehead mount, left and right | 1 + 1 | 60 x 90 x 61 | the centre cut | 1 g | 17 g | 1 h 13 |
-| Ear pod, left and right | 1 + 1 | 19 x 63 x 52 | its bottom cut | 0.2 g | 11 g | 44 min |
-| Pod tab, left and right | 1 + 1 | 12 x 19 x 21 | its top cut, upside down | none | 1 g | 11 min |
-| Rail | 2 | 76 x 26 x 8 | flat | none | 6 g | 16 min |
-| Servo link | 2 | 53 x 76 x 6 | flat, step upwards | 0.9 g | 4 g | 15 min |
-| Guide link, left and right | 1 + 1 | 45 x 57 x 3 | flat | none | 2 g | 5 min |
-| Crank, left and right | 1 + 1 | 28 x 33 x 7 | flat | none | 3 g | 10 min |
-| Crank cap | 2 | 25 x 25 x 0.6 | flat | none | 0.3 g | 2 min |
-| Push rod | 2 | 14 x 60 x 4 | flat | none | 2 g | 5 min |
-| Servo arm, left and right | 1 + 1 | 28 x 33 x 4 | flat | none | 2 g | 7 min |
-| Servo plate, left and right | 1 + 1 | 69 x 52 x 8 | flat | none | 5 g | 17 min |
-| Servo frame, left and right | 1 + 1 | 75 x 52 x 36 | flat | 0.8 g | 16 g | 51 min |
-| Fan seat, left and right | 1 + 1 | 37 x 37 x 10 | flat | none | 4 g | 13 min |
-| Glasses guide | 2 | 24 x 21 x 15 | flat | none | 3 g | 13 min |
-| Cable clip | 3 | 11 x 9 x 8 | flat | none | 0.5 g | 5 min |
-| Pin | 34 | 4 x 9 x 3 | flat side | 0.1 g | 0.2 g | 2 min |
-
-| Whole helmet, same settings | Filament | Of that supports | Print time |
-|---|---|---|---|
-| New | 1,035 g | 36 g | about 48 h |
-| Old | 1,176 g | 90 g | about 51 h |
-
-The old front shell does not fit the Kobra 4 in one piece, so the old figure uses its two backup halves.
-
-### Parts to buy, and the sizes used
-
-Measure your own before printing the servo arms, plates and frames. Change `SIZES` if they differ.
-
-| Part | Size used, and where it comes from |
-|---|---|
-| 2 servos, MG995 or MG996R | MG995 drawing: body 40 x 20 mm, 28 mm from bottom to ears, 47.2 mm to the top of the horn, ear holes 49.5 x 10 mm apart |
-| Servo horn | any round or cross horn with screws on a 13 to 18 mm circle |
-| 2 fans, 3010 | 30 x 30 x 10 mm, holes 24 mm apart |
-| Button | 12.2 mm hole behind the right ear (`BUTTON_D=0` leaves it out) |
-| Arduino Nano | fits inside the left side, above the ear, on foam tape: 52 x 24 x 14 mm is free there |
-| Battery, 5 V regulator, switch, fuse | do not fit in the helmet. Carry them in a pocket |
-| 2 or 4 magnets, 6 x 3 mm (optional) | hole in each servo link and behind it in the side: they help hold the face shut |
-
-| Screws, both sides together | Where |
-|---|---|
-| 2 M3 x 6 countersunk + 2 plain nuts | servo link to face |
-| 2 M3 x 8 countersunk + 2 plain nuts | guide link to face |
-| 2 M3 x 12 countersunk + 2 lock nuts | guide link to side, nut inside the helmet |
-| 8 M3 x 10 countersunk | servo link to crank |
-| 4 M3 x 8 countersunk + 2 plain nuts | push rod: into the crank, and through the servo arm |
-| 8 M3 x 10 countersunk | servo plate to frame |
-| 8 M3 x 12 | servo ears to plate |
-
-**Lock nuts are too thick for the two pivots on the face.** Use plain M3 nuts (2.4 mm) there with a drop of thread lock,
-and keep thread lock off the plastic.
-
-### Changing a size
-
-    pip install numpy scipy manifold3d
-    python3 ronin_parts.py --set JOINT_CLEARANCE=0.25
-
-It takes 4 to 8 minutes and writes new files to `print_parts/`. The two `Servo_Tray` files it writes there are the ones
-for low-profile servos: skip them if you use MG995 or MG996R servos.
-
-### Putting it together
-
-1. Dry-fit with the loose pins. If they are tight in the joint test, set `JOINT_CLEARANCE=0.25` and run again.
-2. Glue the two crown halves. Glue left side, right side, rear and nape together, then the crown on top.
-3. Glue the forehead mount halves on. Glue brow to jaw: that is the face that opens.
-4. Glue the servo frames, glasses guides, fan seats and cable clips inside. The guides and frames sit on pins.
-5. Glue each pod tab under its pod with an 8 mm cut of filament as the pin. Screw the rails on from inside the pods (M3)
-   with a little glue, since the front hole of the rail has nothing behind it.
-6. On the table: screw each push rod to its servo arm (the screw head ends up against the wall, so you cannot reach it
-   later). Bolt each servo to its plate.
-7. Upload `ronin_helmet_rebuild.ino`, open the Serial Monitor at 115200 and type `k`: both servos go to "closed".
-   Now put the horns on, screw the arms to them, and screw the plates to the frames. The text at the top of the code
-   explains the other letters. Nothing moves with the button until this set-up is saved.
-8. Push the crank through the round hole from inside, lay the cap on it outside, and screw the servo link on top.
-   It must turn freely. Fit the guide link **under** the step of the servo link.
-9. Fit the face to both links. Move it by hand from shut to open and back: it must not touch anything.
-10. Screw the push rods to the cranks from inside, check closed, 33 degrees and open once more with `k`, and save.
-    Then screw the pods on from inside. Do the first power-ups with the helmet off your head.
-
-**Do not use the older code**: it turns the servos 115 degrees and this linkage stops at 101.
-
-### Using it
-
-- Short press: open or close. A press while it moves turns it round. Long press: fans on or off.
-- The face closes by itself after 5 minutes open, so the servos do not overheat the PLA. The fans pulse for the last
-  30 seconds as a warning. Change `OPEN_LIMIT_S` in the code (0 = never).
-- Put the helmet on and take it off with the face open.
-- Do not leave it in a hot car: PLA goes soft at about 55 to 60 C.
+It is `rebuild/README.md`, made from `docs/README.template.md` by `docs/make_guide.py` (tables from the slicer), and `docs/BUILD_GUIDE.pdf`. Change the template, not the README.
 
 ---
 
@@ -823,3 +679,7 @@ Oldest first. Times are Indian time (UTC+5:30). Spelling is the user's own. Late
 **2026-12-23 22:40**
 
 > Give me a handover file with every single detail of this project because I want to start it freshly on a new chat with a better AI model. Give it every single detain such as folder location, etc. I dont want to prompt anything extra or do any extra work explaining it anything more, just giving it a file and code file and then ill prompt it "continue the project here, find every single mistake and opportunities to improve the present product, give me a better product" and it should work perfectly, make no mistakes. Thank you
+
+**2026-12-24** (second chat, with this handover attached)
+
+> Continue my helmet project. [...] Your job: find every mistake and every opportunity to improve this helmet, fix them, and give me a better product. Do the work, don't just give me a list. [...] Keep the outside look I approved. Ask me before any visible change to the outside. The whole face opens with two servos and one button. No fixed chin, no lens in front of my XREAL One glasses. It must print on my Anycubic Kobra 4 in PLA, with as little support and waste as possible. Don't buy anything. Don't drop a feature without asking. Decide everything else yourself. Only ask me if you are really stuck, one question at a time. Be honest. Tell me what you couldn't test, and never say it works perfectly if it hasn't been printed. [...]

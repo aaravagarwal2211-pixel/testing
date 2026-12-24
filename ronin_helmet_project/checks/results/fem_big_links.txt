@@ -1,0 +1,9 @@
+crank   0, joints firm sideways: 1 degree between the cranks sets the front corners 0.72 mm apart; 3 degrees between the SERVOS 1.25 mm; 10 N pushing one corner down moves it 0.4 mm (peak 1.1 MPa)
+crank   0, joints loose sideways: 1 degree between the cranks sets the front corners 0.72 mm apart; 3 degrees between the SERVOS 1.25 mm; 10 N pushing one corner down moves it 0.4 mm (peak 1.1 MPa)
+crank  33, joints firm sideways: 1 degree between the cranks sets the front corners 0.78 mm apart; 3 degrees between the SERVOS 1.99 mm
+crank  33, joints loose sideways: 1 degree between the cranks sets the front corners 0.76 mm apart; 3 degrees between the SERVOS 1.95 mm
+crank  60, joints firm sideways: 1 degree between the cranks sets the front corners 1.10 mm apart; 3 degrees between the SERVOS 2.86 mm
+crank  60, joints loose sideways: 1 degree between the cranks sets the front corners 1.08 mm apart; 3 degrees between the SERVOS 2.82 mm
+crank 101, joints firm sideways: 1 degree between the cranks sets the front corners 1.76 mm apart; 3 degrees between the SERVOS 3.71 mm
+crank 101, joints loose sideways: 1 degree between the cranks sets the front corners 1.74 mm apart; 3 degrees between the SERVOS 3.67 mm
+worst: 1.76 mm per degree between the cranks  [16385 bricks, 41s]
