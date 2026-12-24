@@ -47,12 +47,16 @@ SIZES = dict(
     GUIDE_X=79.0,           # how far in the glasses guides reach
     # drive for full-size servos (MG995, MG996R).  From the maker's drawing: bottom to underside of the ears, to the body's top, to the horn's outer face
     BIG_EARS=28.0, BIG_TOP=38.0, BIG_HORN=47.2, BIG_EAR_T=2.5, BIG_L=40.8, BIG_W=20.2, BIG_SHAFT=10.4,
-    BIG_F=56.0, BIG_Z=116.5, BIG_DEG=330.0,        # where the shaft sits inside the helmet, and which way the body points
-    ARM_R=15.0, ARM_FROM=34.0,                     # push rod: radius of both arms; their angle from the rod's line when the face is closed
-    MAGNET_D=6.2, MAGNET_AT=57.5,                  # optional 6 x 3 mm magnets that hold the face shut: hole, distance from pivot A along the servo link (MAGNET_D=0: no holes)
+    BIG_F=54.0, BIG_Z=119.5, BIG_DEG=326.0,        # where the shaft sits inside the helmet, and which way the body points
+    ARM_R=11.0, ARM_FROM=34.0,                     # crank: radius, and its angle from the line crank centre - servo shaft when the face is shut
+    SERVO_SWING=125.0, SERVO_TURN=1,               # how far the servo turns for the whole opening, and which way.  The servo arm's radius and the rod's length follow from this (drive_solve):
+                                                   # near both ends the arm and the rod are almost in line, so the face can hardly push the servo back (54 % of its torque arrives when shut, 72 % when open).  More swing holds better, but pushes harder on the links if the face jams just before it is shut
+    DRIVE_GAP=0.45, DRIVE_PLATE=3.2, ROD_PLATE=3.1,          # push rod drive: gap between moving plates; thickness of crank and servo arm; of the rod (rod + gap + plate must be over 6, the length of the screws)
+    MAGNET_D=0.0, MAGNET_AT=57.5,                  # 6 x 3 mm magnets are no longer needed to hold the face shut (MAGNET_D=6.2 brings their holes back)
     # side stack, from the centre line outwards
     RECESS_X=106.0,         # flat wall under the pod that carries the servo
     LINK_IN=0.8, LINK_THICK=3.0,        # links: gap to that wall, thickness
+    LINK_PLATE=2.8,                     # how thick the links really are; LINK_THICK stays the room kept for them
     LINK_STEP=3.4, LINK_STEP_FROM=14.5, LINK_STEP_TO=52.5,      # the servo link steps out over the guide link: how far, and between which distances from pivot A
     LINK_COVER=0.8,         # gap between the links and the pod over them
     EAR_IN=4.2, EAR_THICK=2.7,          # the face's two joint ears: gap to that wall, thickness

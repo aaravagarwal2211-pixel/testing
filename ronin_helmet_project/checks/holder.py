@@ -14,7 +14,7 @@ for yaw in range(0,181,15):
             for j in k[np.argsort(-m[k])[:3]]: out.append((round(float(m[j]),1),*C[j].round(0).astype(int).tolist(),yaw,tilt,sw))
 out.sort(key=lambda q:-q[0]); 
 import hw                                     # the drive and other parts, all opening positions
-ob=[hw.fix[k] for k in hw.fix if k not in('Side_Left','flashlight 26-32 mm')]; mv=[m for d_ in range(0,102,10) for k,m in hw.pose_all(float(min(d_,R.OPEN_DEG))).items() if k in('Crank','Push_Rod','Servo_Arm','screw rod-crank (M3x8)')]
+ob=[hw.fix[k] for k in hw.fix if k not in('Side_Left','flashlight 26-32 mm')]; mv=[m for d_ in range(0,102,10) for k,m in hw.pose_all(float(min(d_,R.OPEN_DEG))).items() if k in('Crank','Push_Rod','Servo_Arm','screw rod-crank (M3x6)')]
 def box(q):
     a,b=math.radians(q[4]),math.radians(q[5]); nn=np.array([math.sin(a)*math.cos(b),math.cos(a)*math.cos(b),math.sin(b)]); u=np.array([math.cos(a),-math.sin(a),0]); v=np.cross(nn,u); U_=[v,u] if q[6] else [u,v]; M_=np.column_stack([U_[0],U_[1],nn,np.array(q[1:4],float)]); return mf.Manifold.cube([L,Wd,T]).translate([-L/2,-Wd/2,-T]).transform(M_)
 ok=[]

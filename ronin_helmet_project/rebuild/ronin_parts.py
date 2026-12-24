@@ -10,7 +10,7 @@ import numpy as np
 import manifold3d as mf
 from scipy.ndimage import distance_transform_edt, gaussian_filter, map_coordinates
 from scipy.spatial import cKDTree
-import ronin_helmet as R
+import ronin_helmet as R, ronin_extras
 
 RND, MIT = mf.JoinType.Round, mf.JoinType.Miter
 # loose pins: joint, and a point (x, F, z) near which the pin sits; the script moves it to the right depth under the outside
@@ -175,10 +175,10 @@ def cut_parts(g, F, D, S, say):
 def link_outline(k, deg=0.0, grow=0.0):
     """outline (F, z) of a link at a crank angle: 0 = servo link, 1 = guide link"""
     _, C, E = R.pose(deg); p, q, a = (R.PIVOTS['A'], C, 10.5) if k == 0 else (R.PIVOTS['B'], E, 6.5); p, q = [tuple(float(t) for t in v) for v in (p, q)]
-    return (mf.CrossSection.batch_hull([circle(p, 5.5), circle(q, 5.5)]) + circle(p, a)).offset(1.0, RND, 2, 64).offset(-1.0 + grow, RND, 2, 64)
+    return (mf.CrossSection.batch_hull([circle(p, 5.5), circle(q, 5.5)]) + circle(p, a)).offset(5.0, RND, 2, 64).offset(-5.0 + grow, RND, 2, 64)
 def link_channel(S, gap=0.6):
     """everything the links pass through, with a gap all round"""
-    x0 = S['RECESS_X'] + S['LINK_IN']; return slab(mf.CrossSection.batch_boolean([link_outline(k, float(d), gap) for d in np.linspace(0, R.OPEN_DEG, 60) for k in (0, 1)], mf.OpType.Add), x0 - gap, x0 + S['LINK_THICK'] + gap)+ slab(mf.CrossSection.batch_boolean([step_outline(S, float(d), gap, a=4.5, b=2.5) for d in np.linspace(0, R.OPEN_DEG, 60)], mf.OpType.Add), x0, x0 + S['LINK_STEP'] + S['LINK_THICK'] + gap + 0.1)
+    x0 = S['RECESS_X'] + S['LINK_IN']; return slab(mf.CrossSection.batch_boolean([link_outline(k, float(d), gap) for d in np.linspace(0, R.OPEN_DEG, 60) for k in (0, 1)], mf.OpType.Add), S['RECESS_X'], x0 + S['LINK_THICK'] + gap)+ slab(mf.CrossSection.batch_boolean([step_outline(S, float(d), gap, a=4.5, b=2.5) for d in np.linspace(0, R.OPEN_DEG, 60)], mf.OpType.Add), x0, x0 + S['LINK_STEP'] + S['LINK_THICK'] + gap + 0.1)
 def step_outline(S, deg=0.0, grow=0.0, a=0.0, b=0.0, hw=5.5):
     """the part of the servo link that is stepped out over the guide link; a, b lengthen it towards A and C"""
     A = np.array(R.PIVOTS['A']); C = R.pose(deg)[1]; u = unit(C - A); v = np.array([-u[1], u[0]]); return mf.CrossSection([[tuple(A + u * p + v * q) for p, q in ((S['LINK_STEP_FROM'] - a, -hw), (S['LINK_STEP_TO'] + b, -hw), (S['LINK_STEP_TO'] + b, hw), (S['LINK_STEP_FROM'] - a, hw))]], mf.FillRule.EvenOdd).offset(grow, RND, 2, 32)
@@ -219,7 +219,7 @@ def no_flakes(m, n, d, h=1.3, grow=1.6):
 def finish(M, P, S, g, D):
     """holes, screw points and chamfered cut edges; then the left and right copies.  Returns name: [solid in helmet position, print direction, how many]"""
     r, L = S['PIN_D'] / 2 + S['JOINT_CLEARANCE'], S['PIN_DEEP'] + 0.3; both = lambda c, a: [cylinder(c, a, -L, L, r)] + ([cylinder(c * [-1, 1, 1], a * [-1, 1, 1], -L, L, r)] if abs(c[0]) > 1e-6 else []); wall = S['RECESS_X']; T = S['WALL']; Xp = np.array([1.0, 0, 0]); A = R.PIVOTS
-    side = lambda q, x: np.array([x, *q]); hinge = [cylinder(side(A['A'], wall), Xp, -T - 2, 0.6, S['HORN_D'] / 2 + 1.0, seg=128), cylinder(side(A['B'], wall), Xp, -T - 2, 1, 1.65), cylinder(side(A['D'], wall), Xp, -T - 2, 1, 3.8)]
+    side = lambda q, x: np.array([x, *q]); hinge = [mf.Manifold.batch_hull([cylinder(side(np.array(A['A']) + [0, q], wall), Xp, -T - 2, 0.6, S['HORN_D'] / 2 + 1.1, seg=128) for q in (0.0, -0.25)]), cylinder(side(A['B'], wall), Xp, -T - 2, 1, 1.65), cylinder(side(A['D'], wall), Xp, -T - 2, 1, 3.8)]
     hinge += [cylinder(side(on_servo(u, 0), wall), Xp, -T - 2, 0.6, r) for u in TRAY_PINS] + [cylinder(side(((GUIDE[0] + GUIDE[1]) / 2, z), wall), Xp, -T - 2, 0.6, r) for z in (GUIDE[2] + 4.5, GUIDE[3] - 4.5)]
     if S['MAGNET_D'] > 0: hinge.append(cylinder(side(np.array(A['A']) + S['MAGNET_AT'] * unit(np.array(A['C']) - np.array(A['A'])), wall), Xp, -T - 2, 1, S['MAGNET_D'] / 2))
     for q in POD_SCREWS: hinge += [cylinder(side(q, wall), Xp, -T - 2, 1.4, 3.3), cylinder(side(q, wall), Xp, 1, 6, 1.75)]
@@ -232,7 +232,7 @@ def finish(M, P, S, g, D):
         if k in ('Side', 'Pod', 'Tab'): tools.append(link_channel(S))
         if k in ('Pod', 'Tab'): c, a = tab_pin(S); tools.append(cylinder(c, a, -4.3, 4.3, 1.05))
         if k == 'Side': tools += hinge + [R.drill(R.BROW_HOLE, 1), cylinder(side(A['A'], wall), Xp, -T - 5.5, -T, 15.0, seg=128)]          # the last one gives the crank room to turn
-        if k in ('Side', 'Pod'): tools.append(cylinder(side(A['A'], wall), Xp, 0.05, 1.4, 13.2, seg=128))
+        if k in ('Side', 'Pod'): tools.append(cylinder(side(A['A'], wall), Xp, -0.2, 1.4, 13.2, seg=128))
         if k == 'Pod': tools += screws
         if k == 'Jaw': tools += pivots + [mirrored(q) for q in pivots] + [R.drill(R.CHIN_HOLE, 1), R.drill(R.CHIN_HOLE, -1)]
         if k == 'Brow': n, d = face_plane(S); tools += [mf.Manifold.cube([40, 90, 12], True).translate([x, 37, 24]) ^ mf.Manifold.cube([400, 400, 400], True) for x in (120, -120)]          # the lip under the rail belongs to the jaw
@@ -246,15 +246,21 @@ def finish(M, P, S, g, D):
     out['Mount_Left'][0] = eased(out['Mount_Left'][0], [out['Crown_Left'][0], out['Side_Left'][0]]); out['Mount_Right'][0] = mirrored(out['Mount_Left'][0]); return out
 
 # =====================================================================================================  small hardware
+def glasses_guide(S, gx):
+    """channel for a temple arm; gx = how far in it reaches"""
+    side = lambda q, x: np.array([x, *q]); r, xi, Xp = S['PIN_D'] / 2 + S['JOINT_CLEARANCE'], S['RECESS_X'] - S['WALL'], np.array([1.0, 0, 0])
+    f0, f1, z0, z1 = GUIDE; t = 2.6; pr = [(xi, z0), (xi, z1), (xi - t, z1), (xi - t, z1 - 6.5), (gx + 5 + t, z1 - 1.0), (gx, z1 + 0.6), (gx, z1 - 2.0), (gx + 5, z1 - 3.6), (gx + 5, z0 + 3.6), (gx, z0 + 2.0), (gx, z0 - 0.6), (gx + 5 + t, z0 + 1.0), (xi - t, z0 + 6.5), (xi - t, z0)]
+    cs = mf.CrossSection([pr], mf.FillRule.NonZero); cs = cs.offset(1.0, RND, 2, 32).offset(-1.8, RND, 2, 32).offset(0.8, RND, 2, 32); m = cs.extrude(f1 - f0).transform(np.array([[1, 0, 0, 0], [0, 0, 1, f0], [0, 1, 0, 0]], float)); m = m.mirror([0, 1, 0]).mirror([0, 1, 0])
+    m = m - mf.Manifold.batch_boolean([cylinder(side(((f0 + f1) / 2, z), xi), Xp, -9, 1, r) for z in (z0 + 4.5, z1 - 4.5)], mf.OpType.Add); return m.translate([-0.1, 0, 0])
 def hardware(S, g, F, parts):
     """name: [solid at its place on the left side, print direction, how many to print]"""
-    A = {k: np.array(v) for k, v in R.PIVOTS.items()}; wall, T = S['RECESS_X'], S['WALL']; x0 = wall + S['LINK_IN']; x1 = x0 + S['LINK_THICK']; Xp = np.array([1.0, 0, 0]); side = lambda q, x: np.array([x, *q]); r, out = S['PIN_D'] / 2 + S['JOINT_CLEARANCE'], {}
+    A = {k: np.array(v) for k, v in R.PIVOTS.items()}; wall, T = S['RECESS_X'], S['WALL']; x0 = wall + S['LINK_IN']; x1 = x0 + S['LINK_PLATE']; Xp = np.array([1.0, 0, 0]); side = lambda q, x: np.array([x, *q]); r, out = S['PIN_D'] / 2 + S['JOINT_CLEARANCE'], {}
     def plate(cs, a, b, c=0.4): return slab(cs, a + c, b - c) + mf.Manifold.batch_boolean([slab(cs.offset(-c + k * c / 4, RND, 2, 32), q, q + c / 4 + 0.004) for k in range(4) for q in (a + k * c / 4, b - (k + 1) * c / 4 - 0.004)], mf.OpType.Add)          # flat plate with chamfered edges
     st, flat = S['LINK_STEP'], link_outline(0); hole = step_outline(S, hw=9.0); m = plate(flat - hole, x0, x1, 0.4)          # both ends lie flat on the wall side, the middle is stepped out, with 45 degree ramps
     m = m + plate(step_outline(S), x0 + st, x1 + st) + mf.Manifold.batch_boolean([mf.Manifold.batch_hull([slab(step_outline(S, a=p0, b=p1) - step_outline(S, a=q0, b=q1, hw=9.0), x, x + 0.4) for x, p0, p1, q0, q1 in ((x0 + 0.0, *e0), (x1 - 0.4, *e0), (x0 + st, *e1), (x1 + st - 0.4, *e1))]) for e0, e1 in (((st + 1.5, -30, st - 1.0, -29), (0.5, -30, -2.0, -29)), ((-30, st + 1.5, -29, st - 1.0), (-30, 0.5, -29, -2.0)))], mf.OpType.Add)
     u = unit(A['C'] - A['A']); v = np.array([-u[1], u[0]]); h = S['HORN_CIRCLE'] / 2 / math.sqrt(2)
     if S['MAGNET_D'] > 0: m = m - cylinder(side(A['A'] + S['MAGNET_AT'] * u, x0), Xp, -1, 5, S['MAGNET_D'] / 2)
-    m = m - cylinder(side(A['A'], x1), Xp, -9, 1, 3.2) - mf.Manifold.batch_boolean([countersunk(side(A['A'] + a * h * u + b * h * v, x1), Xp, S['HORN_HEAD'] / 2, S['HORN_SCREW'] / 2) for a in (-1, 1) for b in (-1, 1)], mf.OpType.Add) - cylinder(side(A['C'], x0), Xp, -1, 9, 1.65) - nut(side(A['C'], x0), -Xp, 2.0)
+    m = m - cylinder(side(A['A'], x1), Xp, -9, 1, 3.2) - mf.Manifold.batch_boolean([countersunk(side(A['A'] + a * h * u + b * h * v, x1), Xp, S['HORN_HEAD'] / 2, S['HORN_SCREW'] / 2) for a in (-1, 1) for b in (-1, 1)], mf.OpType.Add) - cylinder(side(A['C'], x0), Xp, -1, 9, 1.65) - nut(side(A['C'], x0), -Xp, 2.1)
     out['Link_Servo'] = [m, -Xp, 2]
     m = plate(link_outline(1), x0, x1) - countersunk(side(A['B'], x1), Xp) - countersunk(side(A['D'], x0), -Xp); out['Link_Guide_Left'] = [m, Xp, 1]; out['Link_Guide_Right'] = [mirrored(m), -Xp, 1]
     # servo tray: a frame the servo's flange screws onto, glued to the inside of the flat wall
@@ -264,9 +270,7 @@ def hardware(S, g, F, parts):
     m = m - mf.Manifold.batch_boolean([cylinder(side(on_servo(mid + a * S['SERVO_HOLES_L'] / 2, b * S['SERVO_HOLES_W'] / 2), xi), Xp, -S['SERVO_DROP'] - 1, 1, 1.25) for a in (-1, 1) for b in (-1, 1)] + [cylinder(side(on_servo(p, 0), xi), Xp, -min(S['SERVO_DROP'] - 1.0, 2 * S['PIN_DEEP'] - 3.0), 1, r) for p in TRAY_PINS], mf.OpType.Add)
     m = eased(m, [parts['Side_Left'][0]], 0.08); out['Servo_Tray_Left'] = [m, Xp, 1]; out['Servo_Tray_Right'] = [mirrored(m), -Xp, 1]
     # glasses guide: a shallow channel the temple arm slides into, printed on its end
-    f0, f1, z0, z1 = GUIDE; gx = S['GUIDE_X']; t = 2.6; pr = [(xi, z0), (xi, z1), (xi - t, z1), (xi - t, z1 - 6.5), (gx + 5 + t, z1 - 1.0), (gx, z1 + 0.6), (gx, z1 - 2.0), (gx + 5, z1 - 3.6), (gx + 5, z0 + 3.6), (gx, z0 + 2.0), (gx, z0 - 0.6), (gx + 5 + t, z0 + 1.0), (xi - t, z0 + 6.5), (xi - t, z0)]
-    cs = mf.CrossSection([pr], mf.FillRule.NonZero); cs = cs.offset(1.0, RND, 2, 32).offset(-1.8, RND, 2, 32).offset(0.8, RND, 2, 32); m = cs.extrude(f1 - f0).transform(np.array([[1, 0, 0, 0], [0, 0, 1, f0], [0, 1, 0, 0]], float)); m = m.mirror([0, 1, 0]).mirror([0, 1, 0])
-    m = m - mf.Manifold.batch_boolean([cylinder(side(((f0 + f1) / 2, z), xi), Xp, -9, 1, r) for z in (z0 + 4.5, z1 - 4.5)], mf.OpType.Add); out['Glasses_Guide'] = [m.translate([-0.1, 0, 0]), np.array([0, 1.0, 0]), 2]
+    out['Glasses_Guide'] = [glasses_guide(S, S['GUIDE_X']), np.array([0, 1.0, 0]), 2]
     # fan seat: square collar whose top follows the inside of the crown
     ax, p, q = fan_axes(S); s = S['FAN_SIZE'] / 2 + 3; Q = np.stack([p, q, ax]); up = np.array([0, 0, 30.0]); ring = mf.CrossSection.square([2 * s, 2 * s], True).offset(-3).offset(3, RND, 2, 48) - circle((0, 0), min(S['FAN_BORE'] / 2 + 1.2, S['FAN_HOLES'] / math.sqrt(2) - 1.25 - 1.6), 128); h = S['FAN_HOLES'] / 2
     a = np.arange(-s - 2, s + 2.1, 0.8); t = np.arange(95, 165, 0.25); U0, V0, H0 = np.meshgrid(a, a, t, indexing='ij'); v = at(g, F['shell'], np.stack([U0, V0, H0], -1).reshape(-1, 3) @ Q + up).reshape(U0.shape) < 0; roof = t[np.argmax(v, 2)]; ok = v.any(2) & (np.hypot(U0, V0)[:, :, 0] > S['FAN_BORE'] / 2 + 0.6)          # height of the crown's inside over the collar
@@ -281,7 +285,7 @@ def hardware(S, g, F, parts):
     # loose pin, printed lying on its flat; cable clip
     def pin(L): R0 = S['PIN_D'] / 2; m = mf.Manifold.cylinder(L - 1, R0, R0, 48).translate([0, 0, 0.5]) + mf.Manifold.cylinder(0.5, R0 - 0.5, R0, 48) + mf.Manifold.cylinder(0.5, R0, R0 - 0.5, 48).translate([0, 0, L - 0.5]); return m.rotate([90, 0, 0]).trim_by_plane([0, 0, 1], -R0 * 0.72)
     out['Pin'] = [pin(2 * S['PIN_DEEP'] - 0.6), np.array([0, 0, 1.0]), sum(2 if q[0] and k not in ('centre', 'brow') else 1 for k, v in PINS.items() for q in v) + 8]
-    cs = (mf.CrossSection.square([11, 2.4], True).translate([0, 1.2]) + circle((0, 4.6), 4.6)) - circle((0, 4.6), 2.3) - mf.CrossSection.square([3.4, 6], True).translate([0, 8.6]); cs = cs.offset(-0.5, RND, 2, 32).offset(0.5, RND, 2, 32); out['Cable_Clip'] = [cs.extrude(8.0), np.array([0, 0, 1.0]), 3]
+    cs = (mf.CrossSection.square([11, 2.4], True).translate([0, 1.2]) + circle((0, 4.6), 4.6)) - circle((0, 4.6), 2.3) - mf.CrossSection.square([3.4, 6], True).translate([0, 8.6]); cs = cs.offset(-0.5, RND, 2, 32).offset(0.5, RND, 2, 32); out['Cable_Clip'] = [cs.extrude(8.0), np.array([0, 0, 1.0]), 10]
     return out
 
 # =====================================================================================================  drive for full-size servos
@@ -290,13 +294,45 @@ def drive_frame(S):
     P, A, t = np.array([S['BIG_F'], S['BIG_Z']]), np.array(R.PIVOTS['A']), math.radians(S['BIG_DEG']); U = np.array([math.cos(t), math.sin(t)]); return P, A, U, np.array([-U[1], U[0]]), math.atan2(*(P - A)[::-1])
 def drive_levels(S):
     """x of: crank arm, rod, servo arm (inner and outer face of each), then the servo's bottom"""
-    xi = S['RECESS_X'] - S['WALL']; c1 = xi - 0.45; c0 = c1 - 4.0; r1 = c0 - 0.3; r0 = r1 - 3.5; a1 = r0 - 0.3; a0 = a1 - 3.8; return c0, c1, r0, r1, a0, a1, a0 - S['BIG_HORN']
-def drive_tip(S, deg): P, A, U, W, w = drive_frame(S); q = w + math.radians(S['ARM_FROM'] + deg); return S['ARM_R'] * np.array([math.cos(q), math.sin(q)])
+    q, t = S['DRIVE_GAP'], S['DRIVE_PLATE']; c1 = S['RECESS_X'] - S['WALL'] - q; c0 = c1 - t; r1 = c0 - q; r0 = r1 - S['ROD_PLATE']; a1 = r0 - q; a0 = a1 - t; return c0, c1, r0, r1, a0, a1, a0 - S['BIG_HORN']
+def drive_tip(S, deg):
+    """the rod's joint on the crank, seen from the crank's centre, at a crank angle"""
+    P, A, U, W, w = drive_frame(S); q = w + math.radians(S['ARM_FROM'] + deg); return S['ARM_R'] * np.array([math.cos(q), math.sin(q)])
+_SOLVED = {}
+def drive_solve(S):
+    """servo arm radius, rod length and the arm's direction when shut, so that SERVO_SWING degrees at the servo give the crank's whole travel and
+    the arm stops equally far from its dead point (arm and rod in line) at both ends.  Also a table: servo degrees -> crank degrees."""
+    from scipy.optimize import fsolve
+    key = tuple(S[k] for k in ('ARM_R', 'ARM_FROM', 'SERVO_SWING', 'SERVO_TURN', 'BIG_F', 'BIG_Z', 'BIG_DEG')) + (R.OPEN_DEG,)
+    if key in _SOLVED: return _SOLVED[key]
+    P, A, _, _, w = drive_frame(S); shut, wide = [A + drive_tip(S, d) for d in (0.0, R.OPEN_DEG)]; swing, turn = math.radians(S['SERVO_SWING']), S['SERVO_TURN']
+    ray = lambda a: np.array([math.cos(a), math.sin(a)]); angle = lambda v: math.atan2(v[1], v[0]); wrap = lambda a: (a + math.pi) % (2 * math.pi) - math.pi
+    dead0, dead1 = angle(shut - P) + math.pi, angle(wide - P); margins = lambda a: (turn * wrap(a - dead0), -turn * wrap(a + turn * swing - dead1))
+    def miss(q): a, r, L = q; m = margins(a); return [np.linalg.norm(shut - P - r * ray(a)) - L, np.linalg.norm(wide - P - r * ray(a + turn * swing)) - L, 10 * (m[0] - m[1])]
+    q, _, ok, why = fsolve(miss, [dead0 + turn * 0.17, 11.5, np.linalg.norm(P - A)], full_output=True)
+    if ok != 1 or min(margins(q[0])) < math.radians(3): raise ValueError('no push rod drive for these sizes: ' + why)
+    a0, r, L = q; table = []; servo = np.arange(-14.0, S['SERVO_SWING'] + 14.01, 0.5)
+    def crank(d, k):
+        s = P + r * ray(a0 + turn * math.radians(d)) - A; n = np.linalg.norm(s); return math.degrees(wrap(angle(s) + k * math.acos(np.clip((n * n + S['ARM_R'] ** 2 - L * L) / (2 * n * S['ARM_R']), -1, 1)) - w) ) - S['ARM_FROM']
+    k = min((1, -1), key=lambda k: abs(crank(0, k)) + abs(crank(S['SERVO_SWING'], k) - R.OPEN_DEG)); table = np.array([crank(d, k) for d in servo])
+    _SOLVED[key] = dict(arm=float(r), rod=float(L), start=float(a0), margin=math.degrees(margins(a0)[0]), servo=servo, crank=table); return _SOLVED[key]
+def servo_angle(S, deg):
+    """servo angle (0 = shut) for a crank angle"""
+    d = drive_solve(S); m = (d['servo'] >= 0) & (d['servo'] <= S['SERVO_SWING']); return float(np.interp(deg, d['crank'][m], d['servo'][m]))
+def arm_tip(S, servo):
+    """the rod's joint on the servo arm, seen from the servo's shaft, at a servo angle"""
+    d = drive_solve(S); q = d['start'] + S['SERVO_TURN'] * math.radians(servo); return d['arm'] * np.array([math.cos(q), math.sin(q)])
 def bar(p, q, r): return mf.CrossSection.batch_hull([circle(tuple(float(t) for t in p), r), circle(tuple(float(t) for t in q), r)])
-def drive_shapes(S, deg=0.0):
-    """outlines (F, z) of the crank, rod and servo arm at a crank angle"""
-    P, A, *_ = drive_frame(S); t = drive_tip(S, deg); f = lambda c: circle(tuple(float(v) for v in c), 14.0)
-    return mf.CrossSection.batch_hull([f(A), circle(tuple(float(v) for v in A + t), 5.6)]), bar(A + t, P + t, 5.0), mf.CrossSection.batch_hull([f(P), circle(tuple(float(v) for v in P + t), 5.6)])
+def drive_shapes(S, servo=0.0):
+    """outlines (F, z) of the crank, rod and servo arm at a servo angle"""
+    P, A, *_ = drive_frame(S); d = drive_solve(S); t = drive_tip(S, float(np.interp(servo, d['servo'], d['crank']))); k = arm_tip(S, servo); f = lambda c: circle(tuple(float(v) for v in c), 14.0)
+    return mf.CrossSection.batch_hull([f(A), circle(tuple(float(v) for v in A + t), 5.6)]), bar(A + t, P + k, 5.0), mf.CrossSection.batch_hull([circle(tuple(float(v) for v in P), 13.2), circle(tuple(float(v) for v in P + k), 5.6)])
+def insert_pose(S):
+    """how the arm and the rod point while the servo, with both screwed on, is pushed into the frame: joint and rod end in the servo's own directions"""
+    d = drive_solve(S); q = unit([0.3, -1.0]); return q * d['arm'], q * d['arm'] + unit([0.17, -1.0]) * d['rod']
+def insert_outline(S, gap=0.8):
+    P, A, U, W, _ = drive_frame(S); t, e = [P + q[0] * U + q[1] * W for q in insert_pose(S)]; f = lambda q, r: circle(tuple(float(v) for v in q), r + gap)
+    return mf.CrossSection.batch_hull([f(P, 13.2), f(t, 5.6)]) + mf.CrossSection.batch_hull([f(t, 5.0), f(e, 5.0)])
 def big_servo(S):
     """a full-size servo with its horn, for checks"""
     P, A, U, W, _ = drive_frame(S); x = drive_levels(S)[-1]; box = lambda a, b, c: mf.CrossSection([[tuple(P + u * U + v * W) for u, v in ((a, -c), (b, -c), (b, c), (a, c))]], mf.FillRule.EvenOdd); s, l, w = S['BIG_SHAFT'], S['BIG_L'], S['BIG_W'] / 2; m = (54.0 - l) / 2
@@ -310,30 +346,33 @@ def no_slivers(m, thin=1.2, h=0.25):
     r = m - mf.Manifold.batch_boolean(cut, mf.OpType.Add) if cut else m; return max(r.decompose(), key=lambda k: k.volume())
 def drive(S, parts):
     """crank, push rod, servo arm, servo plate and the frame glued into the shell.  name: [solid on the left side, print direction, how many]"""
-    P, A, U, W, _ = drive_frame(S); c0, c1, r0, r1, a0, a1, xb = drive_levels(S); Xp = np.array([1.0, 0, 0]); wall, xi = S['RECESS_X'], S['RECESS_X'] - S['WALL']; side = lambda q, x: np.array([x, *q]); t = drive_tip(S, 0.0); at2 = lambda u, v: P + u * U + v * W; out = {}
+    P, A, U, W, _ = drive_frame(S); c0, c1, r0, r1, a0, a1, xb = drive_levels(S); Xp = np.array([1.0, 0, 0]); wall, xi = S['RECESS_X'], S['RECESS_X'] - S['WALL']; side = lambda q, x: np.array([x, *q]); t = drive_tip(S, 0.0); ta = arm_tip(S, 0.0); at2 = lambda u, v: P + u * U + v * W; out = {}
     def plate(cs, a, b, c=0.4): return slab(cs, a + c, b - c) + mf.Manifold.batch_boolean([slab(cs.offset(-c + k * c / 4, RND, 2, 32), q, q + c / 4 + 0.004) for k in range(4) for q in (a + k * c / 4, b - (k + 1) * c / 4 - 0.004)], mf.OpType.Add)
     cs_c, cs_r, cs_a = drive_shapes(S); both = lambda m, up, k: out.update({k + '_Left': [m, up, 1], k + '_Right': [mirrored(m), up * [-1, 1, 1], 1]}); C = np.array(R.PIVOTS['C']); u = unit(C - A); v = np.array([-u[1], u[0]]); h = S['HORN_CIRCLE'] / 2 / math.sqrt(2)
     # crank: turns in the round hole of the side wall; the servo link is screwed on from outside
     hub = S['HORN_D'] / 2 + 0.7; top = wall + 0.2; m = plate(cs_c, c0, c1) + cylinder(side(A, top), Xp, c1 - top - 0.5, -0.4, hub, seg=128) + cylinder(side(A, top), Xp, -0.4, 0, hub, hub - 0.4, seg=128)
-    m = m - mf.Manifold.batch_boolean([cylinder(side(A + a * h * u + b * h * v, wall), Xp, -20, 3, 1.25) for a in (-1, 1) for b in (-1, 1)] + [cylinder(side(A + t, c0), Xp, -1, 9, 1.65), nut(side(A + t, c1), Xp, 2.5)], mf.OpType.Add); both(m, Xp, 'Crank')
+    m = m - mf.Manifold.batch_boolean([cylinder(side(A + a * h * u + b * h * v, wall), Xp, -20, 3, 1.25) for a in (-1, 1) for b in (-1, 1)] + [cylinder(side(A + t, c0), Xp, -1, 9, 1.65), nut(side(A + t, c1), Xp, 2.45)], mf.OpType.Add); both(m, Xp, 'Crank')
     ring = circle(tuple(A), 12.6, 128) - circle(tuple(A), 4.0, 64) - mf.CrossSection.batch_boolean([circle(tuple(A + a * h * u + b * h * v), 1.8, 32) for a in (-1, 1) for b in (-1, 1)], mf.OpType.Add); out['Crank_Cap'] = [slab(ring, top, wall + S['LINK_IN']), Xp, 2]          # thin disc between crank and servo link: keeps the crank from slipping inwards
     # push rod: countersunk from inside at the crank, from outside at the servo arm
-    m = plate(bar(A + t, P + t, 5.0), r0, r1) - countersunk(side(A + t, r0), -Xp) - countersunk(side(P + t, r1), Xp); out['Push_Rod'] = [m, Xp, 2]
+    rod = bar(A + t, P + ta, 5.0); k = 1.2; m = plate(rod, r0, r1) ^ (slab(rod, r0, r1 - k) + mf.Manifold.batch_boolean([slab(rod.offset(-(q + 0.5) * k / 8, RND, 2, 32), r1 - k + q * k / 8, r1 - k + (q + 1) * k / 8 + 0.004) for q in range(8)], mf.OpType.Add))          # the outer edge is cut back: it passes close to the shell
+    m = m - countersunk(side(A + t, r0), -Xp) - countersunk(side(P + ta, r1), Xp); out['Push_Rod'] = [m, Xp, 2]
     # servo arm: sits on whatever horn came with the servo; long countersunk slots take screw circles from 13 to 18 mm
-    m = plate(cs_a, a0, a1); w = unit(t); k = np.array([-w[1], w[0]])
+    m = plate(cs_a, a0, a1); w = unit(ta); k = np.array([-w[1], w[0]])
     slots = [mf.Manifold.batch_hull([cylinder(side(P + r * e, a1), Xp, -9, 0.02, 1.65) for r in (6.5, 9.0)]) + mf.Manifold.batch_hull([cylinder(side(P + r * e, a1), Xp, -1.5, 0.01, 1.65, 3.15) for r in (6.5, 9.0)]) for e in ((w + k) / math.sqrt(2), (w - k) / math.sqrt(2), (-w + k) / math.sqrt(2), (-w - k) / math.sqrt(2))]
-    m = m - mf.Manifold.batch_boolean(slots + [cylinder(side(P, a1), Xp, -9, 1, 3.25), cylinder(side(P + t, a0), Xp, -1, 9, 1.65), nut(side(P + t, a0), -Xp, 2.4)], mf.OpType.Add); both(m, Xp, 'Servo_Arm')
+    m = m - mf.Manifold.batch_boolean(slots + [cylinder(side(P, a1), Xp, -9, 1, 3.25), cylinder(side(P + ta, a0), Xp, -1, 9, 1.65), nut(side(P + ta, a0), -Xp, 2.4)], mf.OpType.Add); both(m, Xp, 'Servo_Arm')
     # servo plate (screwed to the frame, can be taken out) and the frame (glued to the shell)
     x0 = xb + S['BIG_EARS'] + S['BIG_EAR_T']; x1 = x0 + 4.0; s, l, wd = S['BIG_SHAFT'], S['BIG_L'], S['BIG_W'] / 2; box = lambda a, b, c, d, rr: mf.CrossSection([[tuple(at2(p, q)) for p, q in ((a + rr, c + rr), (b - rr, c + rr), (b - rr, d - rr), (a + rr, d - rr))]], mf.FillRule.EvenOdd).offset(rr, RND, 2, 48)
-    low = mf.CrossSection([[(0, 60), (140, 60), (140, S['CROWN_CUT'] - 2.0), (0, S['CROWN_CUT'] - 2.0)]], mf.FillRule.EvenOdd); outer = box(-s - 11, l - s + 11, -18.5, 18.5, 5.0) ^ low; holes = [(2.0, -14.8), (l - s - 3, -14.8), (2.0, 14.8), (l - s - 3, 14.8)]; mid = l / 2 - s; ears = [at2(mid + a * S['SERVO_HOLES_L'] / 2, b * S['SERVO_HOLES_W'] / 2) for a in (-1, 1) for b in (-1, 1)]
+    low = mf.CrossSection([[(0, 60), (140, 60), (140, S['CROWN_CUT'] + 7.0), (0, S['CROWN_CUT'] + 7.0)]], mf.FillRule.EvenOdd); outer = box(-s - 11, l - s + 11, -18.5, 18.5, 5.0) ^ low; holes = [(-12.0, -14.8), (l - s - 3, -14.8), (9.0, 14.8), (l - s - 3, 14.8)]; mid = l / 2 - s; ears = [at2(mid + a * S['SERVO_HOLES_L'] / 2, b * S['SERVO_HOLES_W'] / 2) for a in (-1, 1) for b in (-1, 1)]
     m = plate(outer.offset(-0.2, RND, 2, 32) - box(-s - 0.35, l - s + 0.35, -wd - 0.3, wd + 0.3, 0.6), x0, x1) + mf.Manifold.batch_boolean([slab(circle(tuple(q), 3.7, 48), x1 - 0.5, x1 + 4.0) for q in ears], mf.OpType.Add)
     m = m - mf.Manifold.batch_boolean([cylinder(side(q, x0), Xp, -1, 12, 1.25) for q in ears] + [countersunk(side(at2(*q), x0), -Xp, depth=9) for q in holes], mf.OpType.Add); m = max(m.decompose(), key=lambda q: q.volume()); both(m, Xp, 'Servo_Plate')
     pin = on_servo(TRAY_PINS[1], 0); leg = mf.CrossSection([[(24.5, 91), (33, 91), (33, 124), (24.5, 124)]], mf.FillRule.EvenOdd).offset(-1.5, RND, 2, 32).offset(1.5, RND, 2, 32); inner = outer.offset(-3.0, RND, 2, 32)
     body = slab((outer + leg) - (inner.offset(-3.0, RND, 2, 32) - leg.offset(1.0, RND, 2, 32)), x1, x1 + 3.0) + slab((outer - inner) + leg, x1, 125.0) + slab(circle(tuple(pin), 4.6, 64), c1 - 3.0, 125.0) + mf.Manifold.batch_boolean([slab(circle(tuple(at2(*q)), 4.2, 48) ^ outer, x1, x1 + 10.5) for q in holes], mf.OpType.Add)
-    sweep = mf.CrossSection.batch_boolean([c.offset(1.3, RND, 2, 32) for d in np.linspace(-6, R.OPEN_DEG + 6, 30) for c in drive_shapes(S, float(d))[1:]], mf.OpType.Add); turn = mf.CrossSection.batch_boolean([drive_shapes(S, float(d))[0].offset(1.0, RND, 2, 32) for d in np.linspace(-6, R.OPEN_DEG + 6, 30)], mf.OpType.Add)
+    sweep = mf.CrossSection.batch_boolean([c.offset(1.3, RND, 2, 32) for d in np.linspace(-12, S['SERVO_SWING'] + 12, 40) for c in drive_shapes(S, float(d))[1:]], mf.OpType.Add); turn = mf.CrossSection.batch_boolean([drive_shapes(S, float(d))[0].offset(1.0, RND, 2, 32) for d in np.linspace(-12, S['SERVO_SWING'] + 12, 40)], mf.OpType.Add)
     clear = slab(sweep, a0 - 3.0, r1 + 1.2) + slab(turn, r0 - 3.0, 125.0) + slab(circle(tuple(P), 15.5), x1 + 3.4, a1 + 1.0) + mf.Manifold.batch_boolean([slab(circle(tuple(q), 4.3, 48), x1 - 1, x1 + 5.0) for q in ears] + [cylinder(side(at2(*q), x1), Xp, -1, 9.5, 1.25) for q in holes] + [cylinder(side(pin, xi), Xp, -min(5.0, xi - c1 + 2.4), 3, S['PIN_D'] / 2 + S['JOINT_CLEARANCE'])], mf.OpType.Add)
     clear = clear + slab(box(-s - 0.8, l - s + 0.8, -wd - 0.7, wd + 0.7, 0.6), x1 - 1, x1 + 4.5)          # the servo's body
+    clear = clear + slab(insert_outline(S), x1 - 1, 125.0)          # the servo goes in with its arm and rod already on: their way through the frame
     body = body - clear; shell = parts['Side_Left'][0]; b = body.bounding_box(); near = shell ^ mf.Manifold.cube([b[3] - b[0] + 4, b[4] - b[1] + 4, b[5] - b[2] + 4]).translate([b[0] - 2, b[1] - 2, b[2] - 2]); body = body - mf.Manifold.batch_boolean([near.translate([0.12 * q for q in d]) for d in ((0, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))], mf.OpType.Add)
+    crown = parts['Crown_Left'][0] ^ mf.Manifold.cube([b[3] - b[0] + 4, b[4] - b[1] + 4, 30]).translate([b[0] - 2, b[1] - 2, S['CROWN_CUT'] - 6]); body = body - mf.Manifold.batch_boolean([crown.translate([0.6 * q for q in d]) for d in ((0, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, -1))], mf.OpType.Add)          # the crown comes down over it later
     m = max((q for q in body.decompose() if q.bounding_box()[0] < x1 + 0.5), key=lambda q: q.volume()); m = no_slivers(m); m = edge_chamfer(m, (1, 0, 0), x1, S['BED_CHAMFER']); both(m, Xp, 'Servo_Frame'); return out
 
 # =====================================================================================================  files
@@ -347,8 +386,18 @@ def test_piece(O, P):
 def write_stl(path, m):
     V, T = R.arrays(m); t = V[T].astype(np.float32); n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]); n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-20); d = np.zeros(len(t), np.dtype([('n', '<f4', 3), ('v', '<f4', (3, 3)), ('a', '<u2')])); d['n'], d['v'] = n, t
     with open(path, 'wb') as f: f.write(b'Ronin helmet part, mm, CC-BY Just/SDA'.ljust(80)); f.write(np.uint32(len(t)).tobytes()); f.write(d.tobytes())
+def shape(S, grid):
+    """R.build, kept in a file when RONIN_CACHE names a folder, so that a change to the small parts does not wait for the big shapes again"""
+    folder = os.environ.get('RONIN_CACHE')
+    if not folder: return R.build(S, grid)
+    import hashlib, json, inspect
+    used = {k: v for k, v in S.items() if ("S['%s']" % k) in inspect.getsource(R)}          # only sizes the big shapes depend on
+    code = open(R.__file__).read(); a, b = code.index('SIZES = dict('), code.index('# which original pieces make up'); key = hashlib.sha256((code[:a] + code[b:] + json.dumps(used, sort_keys=True) + str(grid)).encode()).hexdigest()[:16]
+    p = os.path.join(folder, 'shape_%s.pkl' % key)
+    if not os.path.exists(p): os.makedirs(folder, exist_ok=True); out = R.build(S, grid); pickle.dump(out, open(p + '.tmp', 'wb'), 4); os.replace(p + '.tmp', p); return out
+    return pickle.load(open(p, 'rb'))
 def make(S, grid, say):
-    g, F, D = R.build(S, grid); say('shape done'); M, P = cut_parts(g, F, D, S, say); O = finish(M, P, S, g, D); O.update(hardware(S, g, F, O)); O.update(drive(S, O)); say('parts done'); return g, F, D, P, O
+    g, F, D = shape(S, grid); say('shape done'); M, P = cut_parts(g, F, D, S, say); O = finish(M, P, S, g, D); O.update(hardware(S, g, F, O)); O.update(drive(S, O)); O.update(ronin_extras.extras(sys.modules[__name__], R, S, g, F, O)); say('parts done'); return g, F, D, P, O
 if __name__ == '__main__':
     out = 'print_parts'
     if '--out' in sys.argv: i = sys.argv.index('--out'); out = sys.argv[i + 1]; del sys.argv[i:i + 2]

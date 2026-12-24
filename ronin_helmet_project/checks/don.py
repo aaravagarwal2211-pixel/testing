@@ -6,8 +6,8 @@ d=fields.load(); x,f,z=d['x'],d['f'],d['z']; sh=d['shell'].astype(np.float32); o
 def val(Fd,P,far=20.): i=np.rint((np.column_stack([abs(P[:,0]),P[:,1],P[:,2]])-o)/h).astype(int); n=np.array(Fd.shape); bad=((i<0)|(i>=n)).any(1); v=Fd[tuple(np.clip(i,0,n-1).T)].copy(); v[bad]=far; return v
 S=R.SIZES
 def boxd(P,b): q=np.column_stack([abs(P[:,0]),P[:,1],P[:,2]]); return np.maximum(np.maximum(b[0]-q[:,0],q[:,0]-b[1]),np.maximum(np.maximum(b[2]-q[:,1],q[:,1]-b[3]),np.maximum(b[4]-q[:,2],q[:,2]-b[5])))
-A,U,W=np.array([S['BIG_F'],S['BIG_Z']]),*[np.array(v) for v in ((math.cos(math.radians(330)),math.sin(math.radians(330))),(.5,math.cos(math.radians(330))))]
-def servo(P): a=(P[:,1]-A[0])*U[0]+(P[:,2]-A[1])*U[1]; b=(P[:,1]-A[0])*W[0]+(P[:,2]-A[1])*W[1]; xx=abs(P[:,0]); return np.maximum(np.maximum(np.maximum(-18-a,a-38),abs(b)-15),np.maximum(43.8-xx,xx-95))
+A,U,W=np.array([S['BIG_F'],S['BIG_Z']]),*[np.array(v) for v in ((math.cos(math.radians(S['BIG_DEG'])),math.sin(math.radians(S['BIG_DEG']))),(-math.sin(math.radians(S['BIG_DEG'])),math.cos(math.radians(S['BIG_DEG']))))]
+def servo(P): a=(P[:,1]-A[0])*U[0]+(P[:,2]-A[1])*U[1]; b=(P[:,1]-A[0])*W[0]+(P[:,2]-A[1])*W[1]; xx=abs(P[:,0]); return np.maximum(np.maximum(np.maximum(-18-a,a-38),abs(b)-15),np.maximum(Q.drive_levels(S)[-1]-xx,xx-95))
 gz=Q.GUIDE; guide=lambda P: boxd(P,(S['GUIDE_X'],104,*gz))
 for hc in (56,58,60):
     B,L,H=Q.HEADS[hc]; t=np.linspace(0,math.pi,19); p=np.linspace(0,2*math.pi,37)[:-1]; T,Ph=[a.ravel() for a in np.meshgrid(t,p)]; un=np.stack([np.sin(T)*np.cos(Ph),np.sin(T)*np.sin(Ph),np.cos(T)],1)

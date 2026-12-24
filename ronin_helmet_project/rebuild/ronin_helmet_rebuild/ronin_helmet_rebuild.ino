@@ -1,45 +1,57 @@
 // Ronin HUD helmet: one button, two servos (push, then lift) and two crown fans.
 // Board: Arduino Nano. Button between D2 and GND. Fans switched by a logic-level MOSFET on D5.
-//   short press           open or close the faceplate (a press while it moves turns it round)
-//   hold 0.8 s or longer  fans on / off
+//   short press             open or close the faceplate (a press while it moves turns it round)
+//   hold 0.8 seconds        fans on / off
+//   keep holding, 3 seconds next opening style; the fans then pulse once, twice, three or four times to tell which
 //
-// THE FACEPLATE DOES NOT MOVE UNTIL BOTH SERVOS ARE SET UP. Do this first with the push rods NOT
-// screwed to the cranks, then check it once more with them on: USB cable in, servo power on, Serial Monitor at 115200, then type
+// THE FACEPLATE DOES NOT MOVE UNTIL BOTH SERVOS ARE SET UP. Do this first with the push rods NOT screwed on, then once more with
+// them on.  First pull the wire off the Nano's 5V pin, so that USB feeds the Nano and the battery feeds only the servos (GND stays on).
+// Then USB in, battery on, Serial Monitor at 115200, and type
 //   k          start setting up (both servos go to "closed")
 //   r or l     pick the right or the left servo (the wearer's right / left)
-//   c m o      go to closed / end of push (33 degrees) / open (101 degrees)
+//   c m o      go to closed / end of push / open: the servo stands at 0, 44 and 125 degrees, the crank at 0, 33 and 101
 //   + - > <    turn the picked servo a little (+ - : half a degree) or more (> < : 2 degrees)
 //   s          save     x  leave without saving     ?  show the numbers
-// Match both sides at c, m AND o: 3 degrees of difference twists the face by almost 20 mm when open.
+// and at any time, without k:
+//   h          rest when shut: on / off. On = the servos are switched off a second after closing. Turn it on only if the face stays
+//              shut by itself with the battery off when you shake the helmet; then the servos stay cool and silent
 #include <Servo.h>
 #include <EEPROM.h>
 
 const byte PIN_RIGHT = 9, PIN_LEFT = 10, PIN_BUTTON = 2, PIN_FANS = 5;
 
 // ---- things you may want to change ----
-const bool HOLD_CLOSED = true;             // false only if you fitted the 6 x 3 mm magnets: servos then rest when closed
 const unsigned long OPEN_LIMIT_S = 300;    // held open this long: the face closes itself, so the servos do not
 const unsigned long WARN_S = 30;           //   overheat the plastic. The fans pulse during the last WARN_S. 0 = never
-const float SPEED = 90, SLOW = 25;         // degrees per second: normal, and while setting up
-const float ACCEL = 350;                   // degrees per second, per second
-const unsigned long PAUSE_MS = 250, LONG_PRESS_MS = 800, DEBOUNCE_MS = 30, SOFT_MS = 1500;
+const float SLOW = 30;                     // servo degrees per second while setting up
+const float ACCEL = 500;                   // servo degrees per second, per second
+const unsigned long LONG_PRESS_MS = 800, STYLE_PRESS_MS = 3000, DEBOUNCE_MS = 30, SOFT_MS = 1500;
+const byte STYLES = 4;
+struct Style { float speed; unsigned int pause; float stop[3]; };   // servo degrees per second; ms at each stop; where it stops on the way open
+const Style STYLE[STYLES] = {
+  {120, 250, {43.8, 0, 0}},                  // 1  two steps: push, a short stop, lift
+  {55, 900, {43.8, 0, 0}},                   // 2  slow and heavy
+  {150, 140, {43.8, 70, 97}},               // 3  mechanical: lifts in notches
+  {150, 0, {0, 0, 0}},                     // 4  one quick sweep
+};                                         // closing always stops once, at the end of the push, at the style's speed
 // ---------------------------------------
 
-const float ANGLE[3] = {0, 33, 101};       // closed, end of push, open. Fixed by the printed parts
-const int US_MIN = 600, US_MAX = 2400;
-const int START_US[2][3] = {{939, 1306, 2061}, {2061, 1694, 939}};   // right, left (mirrored)
+const float ANGLE[3] = {0, 43.8, 125};       // servo degrees: closed, end of push, open. Fixed by the printed parts (SERVO_SWING)
+const int US_MIN = 500, US_MAX = 2500;
+const int START_US[2][3] = {{806, 1293, 2194}, {2194, 1707, 806}};   // right, left (mirrored); 11.1 microseconds a degree
 
 const byte CLOSED = 0, OPENED = 1, MOVING = 2;
-const int ADDR_FACE = 0, ADDR_FANS = 1, ADDR_SETUP = 16;
+const int ADDR_FACE = 0, ADDR_FANS = 1, ADDR_STYLE = 2, ADDR_REST = 3, ADDR_SETUP = 16;
 struct Setup { byte mark; int us[2][3]; byte check; };
 
 Servo servo[2];
 int us[2][3];
-bool ready = false, powered = false, fansOn = true, setupMode = false, wantOpen = false, atEnd = true;
+bool restShut = false, ready = false, powered = false, fansOn = true, setupMode = false, wantOpen = false, atEnd = true;
 float pos = 0, vel = 0, goal = 0;
 unsigned long lastStep = 0, pauseFrom = 0, endSince = 0, softFrom = 0;
 bool pausing = false, soft = false;
-byte picked = 0, point = 0;
+byte picked = 0, point = 0, style = 0, blinks = 0;
+unsigned long blinkFrom = 0;
 
 int pulse(byte s, float deg) {                               // straight lines through the three saved points
   byte k = deg > ANGLE[1] ? 1 : 0;
@@ -57,21 +69,21 @@ void on() {
 void off() { servo[0].detach(); servo[1].detach(); powered = false; }
 
 byte sum(const Setup &d) { byte c = 0x5A; for (byte s = 0; s < 2; s++) for (byte k = 0; k < 3; k++) c = c * 31 + (d.us[s][k] & 255) + (d.us[s][k] >> 8); return c; }
-bool sane() {                                                // both servos: in range, in order, about 101 degrees apart
+bool sane() {                                                // both servos: in range, in order, about 125 degrees apart
   for (byte s = 0; s < 2; s++) {
     for (byte k = 0; k < 3; k++) if (us[s][k] < US_MIN || us[s][k] > US_MAX) return false;
     int a = us[s][1] - us[s][0], b = us[s][2] - us[s][1];
-    if ((a > 0) != (b > 0) || abs(a) < 200 || abs(b) < 450 || abs(a + b) < 850 || abs(a + b) > 1400) return false;
+    if ((a > 0) != (b > 0) || abs(a) < 280 || abs(b) < 550 || abs(a + b) < 1000 || abs(a + b) > 1750) return false;
   }
   return (us[0][2] > us[0][0]) != (us[1][2] > us[1][0]);     // the two servos must turn opposite ways
 }
 bool load() {
   Setup d; EEPROM.get(ADDR_SETUP, d);
-  bool ok = d.mark == 0xA7 && d.check == sum(d);
+  bool ok = d.mark == 0xB4 && d.check == sum(d);
   for (byte s = 0; s < 2; s++) for (byte k = 0; k < 3; k++) us[s][k] = ok ? d.us[s][k] : START_US[s][k];
   return ok && sane();
 }
-void store() { Setup d; d.mark = 0xA7; memcpy(d.us, us, sizeof us); d.check = sum(d); EEPROM.put(ADDR_SETUP, d); }
+void store() { Setup d; d.mark = 0xB4; memcpy(d.us, us, sizeof us); d.check = sum(d); EEPROM.put(ADDR_SETUP, d); }
 
 void fans(bool v) { digitalWrite(PIN_FANS, v ? HIGH : LOW); }
 void setFans(bool v) { fansOn = v; fans(v); EEPROM.update(ADDR_FANS, v ? 1 : 0); }
@@ -82,14 +94,14 @@ void go(bool open) {
   if (!powered) on();
 }
 
-// one step of the motion: speeds up, slows down, stops at the end of the push, goes on
+// one step of the motion: speeds up, slows down, stops where the style says, goes on
 void step(float dt) {
   float target = goal;
   if (!setupMode) {
-    if (wantOpen && pos < ANGLE[1] - 0.05) target = ANGLE[1];
-    if (!wantOpen && pos > ANGLE[1] + 0.05) target = ANGLE[1];
+    if (wantOpen) { for (byte k = 3; k > 0; k--) { float p = STYLE[style].stop[k - 1]; if (p > 0 && pos < p - 0.05) target = p; } }
+    else if (pos > ANGLE[1] + 0.05) target = ANGLE[1];
   }
-  float left = target - pos, top = setupMode ? SLOW : SPEED;
+  float left = target - pos, top = setupMode ? SLOW : STYLE[style].speed;
   float want = left > 0 ? 1 : -1;
   want *= min(top, (float)sqrt(2 * ACCEL * 0.8 * fabs(left)));
   vel += constrain(want - vel, -ACCEL * dt, ACCEL * dt);
@@ -115,7 +127,7 @@ void moveFace() {
     return;
   }
   if (atEnd || !powered) return;
-  if (pausing) { if (now - pauseFrom < PAUSE_MS) return; pausing = false; }
+  if (pausing) { if (now - pauseFrom < STYLE[style].pause) return; pausing = false; }
   step(dt);
   if (pos == goal && vel == 0 && !setupMode) {
     atEnd = true; endSince = now;
@@ -126,7 +138,7 @@ void moveFace() {
 void atRest() {
   if (!atEnd || setupMode || soft || !ready) return;
   unsigned long t = millis() - endSince;
-  if (!wantOpen) { if (!HOLD_CLOSED && powered && t > 700) off(); return; }
+  if (!wantOpen) { if (restShut && powered && t > 1000) off(); return; }
   if (OPEN_LIMIT_S == 0 || !powered) return;
   if (t > OPEN_LIMIT_S * 1000) { fans(fansOn); go(false); }
   else if (t > (OPEN_LIMIT_S - WARN_S) * 1000) fans((t / 400) % 2);
@@ -141,7 +153,7 @@ void shortPress() {
 }
 
 void button() {
-  static bool down = true, used = true;                      // a button already held at switch-on is ignored
+  static bool down = true, used = true, held = false;                      // a button already held at switch-on is ignored
   static unsigned long changed = 0, since = 0;
   static bool raw = true;
   unsigned long now = millis(); bool r = digitalRead(PIN_BUTTON) == LOW;
@@ -150,7 +162,16 @@ void button() {
     down = raw;
     if (down) { since = now; used = false; } else if (!used) shortPress();
   }
-  if (down && !used && now - since >= LONG_PRESS_MS) { used = true; if (!setupMode) setFans(!fansOn); }
+  if (down && !used && now - since >= LONG_PRESS_MS) { used = true; held = !setupMode; if (held) setFans(!fansOn); }
+  if (!down) held = false;
+  if (held && now - since >= STYLE_PRESS_MS) {               // held on: the fans go back to what they were, the style changes
+    held = false; setFans(!fansOn); style = (style + 1) % STYLES; EEPROM.update(ADDR_STYLE, style); blinks = 2 * (style + 1); blinkFrom = now;
+  }
+}
+
+void blink() {                                               // tells the style: the fans pulse, without stopping anything else
+  if (!blinks || millis() - blinkFrom < 260) return;
+  blinkFrom = millis(); blinks--; fans(blinks % 2 ? !fansOn : fansOn); if (!blinks) fans(fansOn);
 }
 
 void show() {
@@ -162,6 +183,7 @@ void serial() {
   char c = Serial.read();
   if (c == '?') { show(); return; }
   if (!setupMode) {
+    if (c == 'h') { restShut = !restShut; EEPROM.update(ADDR_REST, restShut ? 1 : 0); if (!restShut && ready && atEnd && !wantOpen && !powered && EEPROM.read(ADDR_FACE) == CLOSED) on(); Serial.println(restShut ? F("servos rest when shut: on") : F("servos rest when shut: off, they hold the face")); return; }
     if (c == 'k') { setupMode = true; soft = false; pos = 0; vel = 0; goal = 0; point = 0; atEnd = false; pausing = false; on(); Serial.println(F("setting up: both servos at closed. r l, c m o, + - > <, s, x")); }
     return;
   }
@@ -185,6 +207,7 @@ void setup() {
   pinMode(PIN_FANS, OUTPUT);
   Serial.begin(115200);
   fansOn = EEPROM.read(ADDR_FANS) != 0; fans(fansOn);
+  restShut = EEPROM.read(ADDR_REST) == 1; style = EEPROM.read(ADDR_STYLE); if (style >= STYLES) style = 0;
   ready = load();
   if (!ready) { Serial.println(F("Servos not set up yet. Type k to start.")); return; }
   byte face = EEPROM.read(ADDR_FACE);
@@ -192,4 +215,4 @@ void setup() {
   else atEnd = false;                                                                  // was open or moving: wait for a press, then open
   lastStep = millis();
 }
-void loop() { button(); serial(); moveFace(); atRest(); }
+void loop() { button(); serial(); moveFace(); atRest(); blink(); }

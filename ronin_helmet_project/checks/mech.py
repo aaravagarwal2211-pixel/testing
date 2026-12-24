@@ -42,3 +42,8 @@ for _ in range(400):
     e=rng.uniform(-.4,.4,(4,2)); s=rng.uniform(-3,3); r=path(A+e[0],B+e[1],C0+e[2],D0+e[3],np.clip(dg[::8],0,200)+s*(dg[::8]>0)); dv.append([[np.linalg.norm(P0(x[0],x[3],p)-P0(C[8*i],ph[8*i],p)) for p in probe] for i,x in enumerate(r)])
 dv=np.array(dv); print('position error of the face with 0.4 mm pivot error and 3 deg servo error: closed 95%% %.1f mm, during travel 95%% %.1f mm, at open %.1f mm'%(np.percentile(dv[:,0].max(1),95),np.percentile(dv[:,1:-1].max((1,2)),95),np.percentile(dv[:,-1].max(1),95)))
 one=path(A,B,C0,D0,dg+3); print('one servo 3 deg ahead of the other: sides differ by up to %.1f mm (twist of the face)'%max(np.linalg.norm(P0(x[0],x[3],p)-P0(C[i],ph[i],p)) for i,x in enumerate(one) for p in probe))
+
+# the servo's side of the push rod drive
+dr=Q.drive_solve(R.SIZES); sv,ck=dr['servo'],dr['crank']; gr_=np.gradient(ck,sv); se=(sv>=0)&(sv<=R.SIZES['SERVO_SWING']); lv=np.interp(dg,ck[se],gr_[se]); print('drive: servo turns %.0f deg, arm %.2f mm, rod %.2f mm, crank at 33 deg = servo at %.1f; %.0f deg from the dead point at both ends'%(R.SIZES['SERVO_SWING'],dr['arm'],dr['rod'],Q.servo_angle(R.SIZES,33.),dr['margin']))
+q=torque(0); print('torque at EACH servo, head upright: shut %+.2f, open %+.2f, most %+.2f kgf.cm (stall about 10 at 5 V); direct drive would be %+.2f, %+.2f, %+.2f'%((q*lv/2)[1],(q*lv/2)[-2],max((q*lv/2)[1:-1],key=abs),q[1]/2,q[-2]/2,max(q[1:-1]/2,key=abs)))
+q3=[max(abs((torque(t)*lv/2)[1]) for t in (-60,-30,0,30,60,90))]; print('to stay shut with the servos off, each servo must resist %.2f kgf.cm when turned by hand, in any head position (measure yours: a 100 g weight on a 1 cm arm = 0.1)'%q3[0])

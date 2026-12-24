@@ -28,7 +28,7 @@ def load_parts(low_profile=False):
         out = {}
         for k, d in ix.items(): V, T = read_stl(os.path.join(PRINT, d['file'])); out[k] = ((V - d['shift']) @ Q.frame(d['up']), T, np.array(d['up'], float), d['count'])
         os.makedirs(CACHE, exist_ok=True); t = c + '.%d' % os.getpid(); pickle.dump(out, open(t, 'wb'), 4); os.replace(t, c)
-    return out if low_profile else {k: v for k, v in out.items() if not k.startswith('Servo_Tray')}          # trays: only for flat servos, never fitted together with the big-servo drive
+    return out if low_profile else {k: v for k, v in out.items() if not k.startswith(('Servo_Tray', 'Pocket_Box', 'Glasses_Guide_Wide'))}          # trays: only for flat servos; wide guides: instead of the normal ones; the box is not on the helmet
 
 # ------------------------------------------------------------------ helpers from the splitting work
 def turn(u):

@@ -19,7 +19,7 @@ for k, (V, T, up, n) in P.items():
     if k.startswith('Servo_Tray'): os.replace(os.path.join(tmp, f), os.path.join(low, f)); f = 'only_for_low_profile_servos/' + f
     ix[k] = dict(file=f, count=n, up=[float(q) for q in up], shift=[-float(lo[0] + hi[0]) / 2, -float(lo[1] + hi[1]) / 2, -float(lo[2])], sha256=sha(os.path.join(tmp, *f.split('/'))))
 old = {os.path.relpath(f, dest): sha(f) for f in glob.glob(dest + '/**/*.stl', recursive=True)}; new = {os.path.relpath(f, tmp): sha(f) for f in glob.glob(tmp + '/**/*.stl', recursive=True)}
-json.dump(dict(sizes=sizes, parts=ix), open(os.path.join(tmp, 'parts_index.json'), 'w'), indent=1); back = dest + '_before'
+json.dump(dict(sizes={**Q.R.SIZES, **sizes}, parts=ix), open(os.path.join(tmp, 'parts_index.json'), 'w'), indent=1); back = dest + '_before'
 if os.path.isdir(back): shutil.rmtree(back)
 if os.path.isdir(dest): os.replace(dest, back)          # the previous set is kept beside it
 os.replace(tmp, dest); same = [f for f in new if old.get(f) == new[f]]
