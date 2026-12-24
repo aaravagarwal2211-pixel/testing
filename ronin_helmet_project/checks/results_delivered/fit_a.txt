@@ -1,0 +1,4 @@
+closed, 414 pairs, overlaps over 0.05 mm3: none
+head 58 cm: nearest [('Glasses_Guide_Left', 2.2, 0), ('Nape', 4.3, 0)] servo gap 4.3 overlap 0 mm3
+head 56 cm: nearest [('Glasses_Guide_Left', 5.2, 0)] servo gap 6.9 overlap 0 mm3
+head 54 cm: nearest [] servo gap 9.6 overlap 0 mm3

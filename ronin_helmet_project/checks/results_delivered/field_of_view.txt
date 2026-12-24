@@ -1,0 +1,4 @@
+39696 triangles
+eye height 12 mm over ear canal: straight ahead BLOCKED; both eyes sideways 0 to 0 deg; one eye down 0 up 0 deg; open share of a +-30 x +-20 deg field 54 %
+eye height 25 mm over ear canal: straight ahead clear; both eyes sideways -72 to 72 deg; one eye down -8 up 18 deg; open share of a +-30 x +-20 deg field 81 %
+eye height 33 mm over ear canal: straight ahead clear; both eyes sideways -72 to 72 deg; one eye down -15 up 10 deg; open share of a +-30 x +-20 deg field 74 %

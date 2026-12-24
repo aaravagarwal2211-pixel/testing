@@ -1,0 +1,15 @@
+face: 249 g printed, solid 275 g, centre of mass F 112.5 z -36.3
+dead point margin: smallest triangle height 14.7 mm at 0 deg; angle between guide link and face bar: min 50 deg
+face turns 65 deg; centre of mass goes from F 112 z -36 to F 198 z 113
+head nod  -60: total torque closed -1.84  most +4.95 (at 101) least -1.84 (at   0) open +4.91 kgf.cm
+head nod  -30: total torque closed -1.96  most +5.94 (at 101) least -1.97 (at   0) open +5.93 kgf.cm
+head nod    0: total torque closed -1.55  most +5.51 (at  95) least -1.58 (at   0) open +5.36 kgf.cm
+head nod   30: total torque closed -0.73  most +4.45 (at  84) least -0.76 (at   0) open +3.35 kgf.cm
+head nod   60: total torque closed +0.28  most +3.15 (at  70) least +0.26 (at   0) open +0.45 kgf.cm
+head nod   90: total torque closed +1.23  most +2.08 (at  45) least -2.62 (at 101) open -2.58 kgf.cm
+servo speed: most 107 deg/s (MG995 at 5 V about 300 deg/s no load)
+inertia adds at most 1.40 kgf.cm
+forces in the joints, both sides together, no servo stall: C most 11.9 N, D/B most 13.2 N
+crank radius 70.8 mm: one servo stalled at 11 kgf.cm pushes 15 N at joint C
+position error of the face with 0.4 mm pivot error and 3 deg servo error: closed 95% 0.5 mm, during travel 95% 19.9 mm, at open 20.4 mm
+one servo 3 deg ahead of the other: sides differ by up to 18.3 mm (twist of the face)

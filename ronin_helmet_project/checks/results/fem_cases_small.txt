@@ -1,0 +1,6 @@
+servo link, lifting (4.2 N)        peak stress   6.8 MPa (99.9%   5.4) at F 51 z 56 x 110; pull across layers   2.1 (99.9%  1.3); moves 0.58 mm  [23810 bricks, 2379 steps, 106s] 
+servo link, one servo stalled 14 N peak stress  22.7 MPa (99.9%  17.9) at F 51 z 56 x 110; pull across layers   7.2 (99.9%  4.4); moves 1.94 mm  [23810 bricks, 2379 steps, 87s] 
+servo link, 10 N sideways knock    peak stress  35.0 MPa (99.9%  29.9) at F 47 z 58 x 107; pull across layers  18.7 (99.9% 11.7); moves 12.04 mm  [23810 bricks, 2396 steps, 45s] 
+crank, stalled, rod force 116 N    peak stress  16.1 MPa (99.9%  12.6) at F 46 z 81 x 99; pull across layers   1.8 (99.9%  1.0); moves 0.06 mm  [30347 bricks, 620 steps, 11s] 
+push rod, stalled                  peak stress  23.1 MPa (99.9%  12.3) at F 46 z 82 x 96; pull across layers   3.5 (99.9%  1.4); moves 1.24 mm  [15234 bricks, 1741 steps, 10s] 
+servo arm, stalled                 peak stress  16.5 MPa (99.9%  13.8) at F 50 z 131 x 95; pull across layers   3.8 (99.9%  2.0); moves 0.06 mm  [17540 bricks, 569 steps, 8s] 

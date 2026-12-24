@@ -1,0 +1,1 @@
+face twisted by 10 N at one joint: 39.33 mm there, peak 24.7 MPa -> 0.3 N per degree of servo mismatch (1.24 mm), torque 0.23 kgf.cm  [27562 bricks 18230 steps 38s]

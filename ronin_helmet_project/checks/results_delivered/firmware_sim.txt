@@ -1,0 +1,13 @@
+1 new board, never set up
+2 setting up over USB
+   bad numbers must be refused
+3 open and close
+   opens in 1.60 s
+   closes in 1.60 s
+4 press while it moves turns it round
+5 long press: fans only
+6 left open: warns, then closes itself
+7 power cut at 400 random moments
+8 clock roll-over after 49 days
+9 button held at switch-on, damaged memory
+1322194 checks, 0 failed; top speed 94 deg/s; largest left-right difference 0.10 deg; most writes to one memory cell 2019

@@ -1,0 +1,2 @@
+face ear, servo stalled 14 N at C  peak stress   1.1 MPa (99.9%   0.6) at F 15 z 8 x 111; pull across layers   0.4 (99.9%  0.2); moves 0.04 mm  [17699 bricks, 2044 steps, 67s] 
+face ear, 10 N sideways at C       peak stress   3.9 MPa (99.9%   3.2) at F 36 z 13 x 113; pull across layers   3.9 (99.9%  2.0); moves 0.44 mm  [17699 bricks, 2104 steps, 88s] 

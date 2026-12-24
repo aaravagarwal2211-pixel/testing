@@ -1,0 +1,2 @@
+opening, 13 positions: overlaps none
+  tightest gaps (mm at degrees): Link_Guide_Left-Jaw 0.30@24  Link_Servo_Left-Jaw 0.35@0  Link_Servo_Left-Side_Left 0.59@0  Link_Servo_Left-Pod_Left 0.59@0  Link_Servo_Left-Tab_Left 0.70@0  Link_Guide_Left-Side_Left 0.77@0  Link_Guide_Left-Brow 0.90@0  Jaw-Side_Left 1.13@0  Brow-Side_Left 1.28@0  Jaw-Tab_Left 1.36@0  Brow-Pod_Left 1.59@0  Jaw-Rail_Left 1.99@0  Jaw-Pod_Left 2.57@0  Jaw-Crown_Left 3.00@0

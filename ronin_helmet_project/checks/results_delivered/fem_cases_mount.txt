@@ -1,0 +1,1 @@
+servo plate + frame, stalled       peak stress   3.3 MPa (99.9%   2.0) at F 33 z 108 x 79; pull across layers   3.3 (99.9%  1.5); moves 0.03 mm  [32425 bricks, 1292 steps, 5s] 
