@@ -7,19 +7,22 @@ export const productKey = code => {
   return /^\d{8}$|^\d{12,14}$/.test(c) ? c.padStart(14, '0') : c;
 };
 
-// YYMMDD; day 00 means the last day of that month.
+// YYMMDD; day 00 means the last day of that month. A date that does not exist gives nothing, so it has to be typed from the box.
 const gs1Date = v => {
+  if (!/^\d{6}$/.test(v)) return '';
   const year = 2000 + Number(v.slice(0, 2)), month = Number(v.slice(2, 4)), day = Number(v.slice(4, 6));
   const date = new Date(Date.UTC(year, day ? month - 1 : month, day));
-  return month >= 1 && month <= 12 ? date.toISOString().slice(0, 10) : '';
+  return month >= 1 && month <= 12 && date.getUTCMonth() === month - 1 ? date.toISOString().slice(0, 10) : '';
 };
 
 /** A GS1 square code carries the product, expiry and batch; any other code is just the product number. */
 export function readBarcode(raw) {
-  let rest = String(raw ?? '').replace(/^\](d2|C1|Q3)/, '').replace(/^\x1d/, '').replace(/^\((01)\)/, '01').trim();
+  let rest = String(raw ?? '').replace(/^\](d2|C1|Q3)/, '').replace(/^\x1d/, '').trim();
+  // The same code as printed under the bars, with its field numbers in brackets.
+  if (rest.startsWith('(01)')) rest = rest.replace(/\((\d{2})\)/g, (_, id, at) => (at ? GS : '') + id);
   if (!/^01\d{14}/.test(rest) || rest.length === 14) return { code: productKey(rest) };
   const out = { code: rest.slice(2, 16) };
-  rest = rest.slice(16);
+  rest = rest.slice(16).replace(/^\x1d/, '');
   while (rest) {
     const id = rest.slice(0, 2);
     if (id === '17' || id === '11') {

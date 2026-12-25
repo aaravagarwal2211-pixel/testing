@@ -39,36 +39,45 @@ async function askClaude(name) {
       tools: [{ type: 'web_search_20260318', name: 'web_search', max_uses: 4 }, tool],
       messages,
     });
-    if (res.stop_reason === 'refusal') break;
-    const call = res.content.find(b => b.type === 'tool_use' && b.name === 'record_composition');
-    if (call) return call.input.found ? { ...call.input, via: 'AI web search' } : null;
+    if (res.stop_reason === 'tool_use') { // any other ending can leave a half-written answer
+      const { found, composition = '', sources, ...rest } = res.content.find(b => b.type === 'tool_use' && b.name === 'record_composition')?.input ?? {};
+      return found && composition.trim() && sources?.length ? [{ composition, sources, ...rest, via: 'AI web search' }] : [];
+    }
     if (res.stop_reason !== 'pause_turn') break;
     messages.push({ role: 'assistant', content: res.content });
   }
-  return null;
+  return [];
 }
+
+const plain = text => String(text ?? '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
 // Free public fallback. It lists US products, so many UAE brands are missing.
 async function askOpenFda(name) {
-  const clean = name.replace(/[^\p{L}\p{N} -]/gu, ' ').replace(/\s*\d.*$/, '').trim();
-  if (!clean) return null;
-  const url = `https://api.fda.gov/drug/ndc.json?search=brand_name:"${encodeURIComponent(clean)}"&limit=1`;
+  // "Lipitor 20 mg": the brand is what comes before the number, and the number has to match the strength.
+  const [, brand, amount] = /^(.*?)(?:\s+(\d+(?:[.,]\d+)?).*)?$/.exec(name.trim());
+  const clean = plain(brand);
+  if (!clean) return [];
+  const url = `https://api.fda.gov/drug/ndc.json?search=brand_name:"${encodeURIComponent(clean)}"&limit=100`;
   const res = await fetch(url, { signal: AbortSignal.timeout(10_000) });
-  if (!res.ok) return null;
-  const hit = (await res.json()).results?.[0];
-  if (!hit?.active_ingredients) return null;
-  return {
-    composition: hit.active_ingredients.map(i => `${i.name} ${i.strength}`).join(' + '),
-    strength: '', form: (hit.dosage_form ?? '').toLowerCase(), manufacturer: hit.labeler_name ?? '',
-    sources: [url], via: 'openFDA (US listing, check it matches your product)',
-  };
+  if (!res.ok) return [];
+  const found = new Map();
+  for (const hit of (await res.json()).results ?? []) {
+    // A search for "Tylenol" also returns "Tylenol Cold and Flu", which is another medicine.
+    if (!hit.active_ingredients?.length || plain(hit.brand_name) !== clean) continue;
+    if (amount && !hit.active_ingredients.some(i => parseFloat(i.strength) === Number(amount.replace(',', '.')))) continue;
+    const composition = hit.active_ingredients.map(i => `${i.name} ${i.strength}`).join(' + '), form = (hit.dosage_form ?? '').toLowerCase();
+    const key = `${composition}|${form}`;
+    if (!found.has(key)) found.set(key, { composition, strength: '', form, manufacturer: hit.labeler_name ?? '', sources: [url], via: 'openFDA (US listing, check it matches your product)' });
+  }
+  return [...found.values()].slice(0, 12);
 }
 
+/** Possible compositions, for a person to choose from and check. Empty when nothing reliable was found. */
 export async function lookup(name) {
   if (process.env.ANTHROPIC_API_KEY) {
     try {
       const found = await askClaude(name);
-      if (found) return found;
+      if (found.length) return found;
     } catch (e) {
       console.error('AI lookup failed:', e.message);
     }
@@ -77,6 +86,6 @@ export async function lookup(name) {
     return await askOpenFda(name);
   } catch (e) {
     console.error('openFDA lookup failed:', e.message);
-    return null;
+    return [];
   }
 }

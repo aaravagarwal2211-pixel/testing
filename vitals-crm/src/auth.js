@@ -29,18 +29,23 @@ export const sessionUser = (db, token) => token && get(db,
 export const endOtherSessions = (db, userId, token) => run(db, 'DELETE FROM sessions WHERE user_id=? AND token<>?', userId, sha(token));
 export const endSession = (db, token) => token && run(db, 'DELETE FROM sessions WHERE token=?', sha(token));
 
-/** Allows `max` hits per key in each window. Kept in memory: one server process. */
+/** Counts hits per key in each window. Kept in memory: one server process. */
 export function limiter(max, windowMs) {
   const hits = new Map();
-  return key => {
-    const now = Date.now();
-    // Make room by dropping old entries, never all of them: a flood of keys must not reset everyone's count.
-    if (hits.size > 10_000) {
-      for (const [k, v] of hits) if (v.reset < now) hits.delete(k);
-      for (const k of hits.keys()) { if (hits.size <= 9_000) break; hits.delete(k); }
-    }
-    const h = hits.get(key);
-    if (!h || h.reset < now) { hits.set(key, { n: 1, reset: now + windowMs }); return true; }
-    return ++h.n <= max;
+  const current = key => { const h = hits.get(key); return h && h.reset >= Date.now() ? h : null; };
+  return {
+    full: key => (current(key)?.n ?? 0) >= max,
+    /** Counts one, and says whether it was still within the limit. */
+    hit(key) {
+      const now = Date.now();
+      // Make room by dropping old entries, never all of them: a flood of keys must not reset everyone's count.
+      if (hits.size > 10_000) {
+        for (const [k, v] of hits) if (v.reset < now) hits.delete(k);
+        for (const k of hits.keys()) { if (hits.size <= 9_000) break; hits.delete(k); }
+      }
+      const h = current(key) ?? { n: 0, reset: now + windowMs };
+      hits.set(key, h);
+      return ++h.n <= max;
+    },
   };
 }

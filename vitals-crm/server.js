@@ -1,13 +1,15 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { mkdirSync, existsSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { dirname, join } from 'node:path';
 import QRCode from 'qrcode';
-import { open, get, insert } from './src/db.js';
+import { open, get, insert, tx } from './src/db.js';
+import { scheduleBackups } from './src/backup.js';
 import * as d from './src/domain.js';
 import { routes } from './src/api.js';
 import * as auth from './src/auth.js';
 import * as account from './src/account.js';
+import { isEmail } from './src/records.js';
 
 if (existsSync('.env')) process.loadEnvFile('.env');
 const PORT = Number(process.env.PORT || 3000);
@@ -28,15 +30,19 @@ if (!get(db, 'SELECT 1 FROM users')) {
   } else console.warn('No users yet. Set ADMIN_EMAIL and ADMIN_PASSWORD (10+ characters) and restart.');
 }
 
+const backups = scheduleBackups(db, process.env.BACKUP_DIR || join(dirname(DB_PATH), 'backups'), Math.max(1, Number(process.env.BACKUP_KEEP) || 14));
+
+// Only wrong tries count, so people who sign in often are never locked out by it.
 const loginLimit = auth.limiter(8, 15 * 60e3);
 const addressLimit = auth.limiter(30, 15 * 60e3); // one address trying many accounts
 const codeLimit = auth.limiter(10, 15 * 60e3); // guesses at one account's codes or current password
 const joinLimit = auth.limiter(10, 60 * 60e3);
 const botLimit = auth.limiter(300, 60e3);
+const botKeyLimit = auth.limiter(30, 60e3); // wrong keys, counted apart so they cannot use up the bot's own limit
 const FILES = {
   '/': ['index.html', 'text/html'], '/join': ['join.html', 'text/html'], '/app.js': ['app.js', 'text/javascript'],
   '/join.js': ['join.js', 'text/javascript'], '/app.css': ['app.css', 'text/css'], '/favicon.svg': ['favicon.svg', 'image/svg+xml'],
-  '/barcode.js': ['barcode.js', 'text/javascript'], '/manifest.webmanifest': ['manifest.webmanifest', 'application/manifest+json'],
+  '/barcode.js': ['barcode.js', 'text/javascript'], '/settings.js': ['settings.js', 'text/javascript'], '/manifest.webmanifest': ['manifest.webmanifest', 'application/manifest+json'],
   '/icon-192.png': ['icon-192.png', 'image/png'], '/icon-512.png': ['icon-512.png', 'image/png'],
   '/og.png': ['og.png', 'image/png'],
 };
@@ -77,26 +83,30 @@ const setCookie = (value, maxAge) => ({ 'set-cookie': `sid=${value}; HttpOnly; S
 // The WhatsApp bot talks to these. It reads stock and records enquiries; it never changes stock.
 async function bot(req, res, path, query) {
   const key = process.env.BOT_API_KEY;
-  if (!key || !auth.safeEqual(req.headers.authorization ?? '', `Bearer ${key}`)) return json(res, 401, { error: 'Not allowed' });
-  if (!botLimit(clientIp(req))) return json(res, 429, { error: 'Too many requests' });
+  if (!key || !auth.safeEqual(req.headers.authorization ?? '', `Bearer ${key}`)) {
+    return botKeyLimit.hit(clientIp(req)) ? json(res, 401, { error: 'Not allowed' }) : json(res, 429, { error: 'Too many requests' });
+  }
+  if (!botLimit.hit(clientIp(req))) return json(res, 429, { error: 'Too many requests' });
   if (req.method === 'GET' && path === 'products') {
-    return json(res, 200, d.stock(db, query.get('q') ?? '').map(m => ({
+    const usualVat = d.settings(db).vat_pct;
+    return json(res, 200, d.stock(db, query.get('q') ?? '').filter(m => !m.archived).map(m => ({
       id: m.id, name: m.name, composition: m.composition, strength: m.strength, form: m.form, pack: m.pack,
-      price_aed: m.price / 100, available_units: m.available,
+      // No price yet means "ask us", never "free". Prices are before VAT.
+      price_aed: m.price ? m.price / 100 : null, vat_pct: m.vat_pct ?? usualVat, available_units: Math.max(m.available, 0),
     })));
   }
   if (req.method === 'POST' && path === 'enquiry') {
     const body = await readBody(req);
     const phone = d.normalizePhone(body.phone);
     const message = String(body.message ?? '').trim().slice(0, 2000);
-    if (!phone || !message) return json(res, 400, { error: 'phone and message are required' });
-    const id = get(db, 'SELECT id FROM customers WHERE phone=?', phone)?.id
-      ?? d.createCustomer(db, { name: String(body.name || phone).slice(0, 120), phone });
-    insert(db, 'interactions', { customer_id: id, kind: 'whatsapp', body: message });
-    if (body.order_request) {
-      const rep = get(db, 'SELECT rep_id FROM customers WHERE id=?', id).rep_id;
-      insert(db, 'tasks', { customer_id: id, rep_id: rep, title: `WhatsApp order request: ${message.slice(0, 80)}`, due: d.today() });
-    }
+    if (!/^\+?\d{7,15}$/.test(phone ?? '') || !message) return json(res, 400, { error: 'A valid phone and a message are required' });
+    const id = tx(db, () => {
+      const customer = get(db, 'SELECT id, rep_id FROM customers WHERE phone=?', phone)
+        ?? { id: d.addCustomer(db, { name: String(body.name ?? '').trim().slice(0, 120) || phone, phone }), rep_id: null };
+      insert(db, 'interactions', { customer_id: customer.id, kind: 'whatsapp', body: message });
+      if (body.order_request) insert(db, 'tasks', { customer_id: customer.id, rep_id: customer.rep_id, title: `WhatsApp order request: ${message.slice(0, 80)}`, due: d.today() });
+      return customer.id;
+    });
     return json(res, 200, { customer_id: id, points: d.balance(db, id) });
   }
   json(res, 404, { error: 'Not found' });
@@ -111,26 +121,30 @@ async function api(req, res, url) {
 
   if (path === 'login' && req.method === 'POST') {
     const { email = '', password = '', code = '' } = await readBody(req);
-    if (!addressLimit(clientIp(req)) || !loginLimit(`${clientIp(req)}|${String(email).toLowerCase()}`)) return json(res, 429, { error: 'Too many tries. Wait 15 minutes.' });
-    const u = get(db, 'SELECT * FROM users WHERE email=? AND active=1', String(email));
-    if (!auth.verifyLogin(u, String(password))) return json(res, 401, { error: 'Email or password is wrong' });
+    const from = clientIp(req), tries = `${from}|${String(email).toLowerCase()}`;
+    if (addressLimit.full(from) || loginLimit.full(tries)) return json(res, 429, { error: 'Too many tries. Wait 15 minutes.' });
+    const u = get(db, 'SELECT * FROM users WHERE email=? AND active=1', String(email).trim());
+    if (!auth.verifyLogin(u, String(password))) {
+      addressLimit.hit(from); loginLimit.hit(tries);
+      return json(res, 401, { error: 'Email or password is wrong' });
+    }
     // Asked only after the password is right, so this does not show who uses two-step sign-in.
     if (u.totp_secret) {
       if (!code) return json(res, 401, { needCode: true, error: 'Enter the code from your authenticator app' });
-      if (!codeLimit(u.id)) return json(res, 429, { error: 'Too many tries. Wait 15 minutes.' });
-      if (!account.secondFactor(db, u, code)) return json(res, 401, { needCode: true, error: 'That code is not right' });
+      if (codeLimit.full(u.id)) return json(res, 429, { error: 'Too many tries. Wait 15 minutes.' });
+      if (!account.secondFactor(db, u, code)) { codeLimit.hit(u.id); return json(res, 401, { needCode: true, error: 'That code is not right' }); }
     }
     return json(res, 200, { name: u.name, role: u.role }, setCookie(auth.startSession(db, u.id), 43200));
   }
   if (path === 'join' && req.method === 'POST') {
-    if (!joinLimit(clientIp(req))) return json(res, 429, { error: 'Too many sign-ups. Try again later.' });
+    if (!joinLimit.hit(clientIp(req))) return json(res, 429, { error: 'Too many sign-ups. Try again later.' });
     const b = await readBody(req);
     const phone = d.normalizePhone(b.phone);
-    if (!String(b.name ?? '').trim() || !phone || phone.replace(/\D/g, '').length < 9) return json(res, 400, { error: 'Enter your business name and phone number' });
+    if (!String(b.name ?? '').trim() || !phone || !/^\+?\d{9,15}$/.test(phone)) return json(res, 400, { error: 'Enter your business name and phone number' });
     // Same answer for a known number, so the form cannot be used to check who is a customer.
     if (!get(db, 'SELECT 1 FROM customers WHERE phone=?', phone)) {
       const ref = get(db, 'SELECT id FROM customers WHERE id=?', Number(b.ref) || 0)?.id ?? null;
-      d.createCustomer(db, { name: String(b.name).slice(0, 120), phone, email: String(b.email ?? '').slice(0, 120) || null, consent: b.consent ? 1 : 0, referred_by: ref });
+      d.createCustomer(db, { name: String(b.name).trim().slice(0, 120), phone, email: isEmail(String(b.email ?? '').trim()) ? String(b.email).trim().slice(0, 120) : null, consent: b.consent ? 1 : 0, referred_by: ref });
     }
     return json(res, 200);
   }
@@ -142,7 +156,7 @@ async function api(req, res, url) {
   if (path.startsWith('account/') && req.method === 'POST') {
     const name = path.slice(8);
     if (!Object.hasOwn(account.actions, name)) return json(res, 404, { error: 'Not found' });
-    if (!codeLimit(`own|${user.id}`)) return json(res, 429, { error: 'Too many tries. Wait 15 minutes.' });
+    if (!codeLimit.hit(`own|${user.id}`)) return json(res, 429, { error: 'Too many tries. Wait 15 minutes.' });
     const out = account.actions[name](db, user.id, await readBody(req), cookie(req));
     if (out?.uri) out.image = await QRCode.toDataURL(out.uri, { margin: 1, width: 480 });
     return json(res, 200, out);
@@ -165,23 +179,29 @@ async function api(req, res, url) {
     })) continue;
     if (!roles.includes(user.role)) return json(res, 403, { error: 'Your role does not allow this' });
     const body = req.method === 'GET' ? {} : await readBody(req);
-    return json(res, 200, await handler({ db, user, body, query: url.searchParams, ...params }));
+    const out = await handler({ db, user, body, backups, query: url.searchParams, ...params });
+    if (out?.download) return send(res, 200, out.file, 'application/vnd.sqlite3', { 'content-disposition': `attachment; filename="${out.download}"` });
+    return json(res, 200, out);
   }
   json(res, 404, { error: 'Not found' });
 }
 
 const server = createServer(async (req, res) => {
   try {
-    const url = new URL(req.url, 'http://localhost');
+    const url = URL.parse(req.url, 'http://localhost');
+    if (!url) return send(res, 400, 'Bad request', 'text/plain');
+    if (url.pathname === '/healthz') return send(res, get(db, 'SELECT 1 ok') ? 200 : 503, 'ok', 'text/plain');
     if (url.pathname.startsWith('/api/')) return await api(req, res, url);
     const file = Object.hasOwn(FILES, url.pathname) && FILES[url.pathname];
-    if (!file || req.method !== 'GET') return send(res, 404, 'Not found', 'text/plain');
+    if (!file || !['GET', 'HEAD'].includes(req.method)) return send(res, 404, 'Not found', 'text/plain');
     let body = await readFile(new URL(`./public/${file[0]}`, import.meta.url));
     if (file[1] === 'text/html') body = body.toString().replaceAll('__PUBLIC_URL__', PUBLIC_URL);
     send(res, 200, body, file[1], file[1] === 'image/png' ? { 'cache-control': 'public, max-age=86400' } : {});
   } catch (e) {
+    if (e instanceof d.NotFound) return json(res, 404, { error: e.message });
     if (e instanceof d.UserError) return json(res, 400, { error: e.message });
     if (String(e.message).includes('UNIQUE constraint')) return json(res, 400, { error: 'That already exists' });
+    if (e.code === 'ERR_INVALID_ARG_TYPE' && /SQLite/.test(e.message)) return json(res, 400, { error: 'Some of those details are not valid' });
     if (String(e.message).includes('constraint')) return json(res, 400, { error: 'Some fields are missing or not valid' });
     console.error(e);
     json(res, 500, { error: 'Something went wrong on the server' });
@@ -189,3 +209,13 @@ const server = createServer(async (req, res) => {
 });
 server.requestTimeout = 30_000; // drops clients that trickle a request to tie up connections
 server.listen(PORT, () => console.log(`Vitals CRM on ${PUBLIC_URL}`));
+
+// A host stops the app before every update. Requests in progress finish and the database is closed properly.
+for (const signal of ['SIGTERM', 'SIGINT']) {
+  process.once(signal, () => {
+    const close = () => { db.close(); process.exit(0); };
+    server.close(close);
+    server.closeIdleConnections();
+    setTimeout(close, 8000).unref();
+  });
+}

@@ -1,3 +1,4 @@
+/** The column names, and each row as an object. */
 export function parse(text) {
   const rows = [[]];
   let cell = '', quoted = false;
@@ -15,9 +16,11 @@ export function parse(text) {
   }
   rows.at(-1).push(cell);
   const [head, ...body] = rows.filter(r => r.some(v => v.trim()));
-  if (!head) return [];
+  if (!head) return { keys: [], rows: [] };
   const keys = head.map(k => k.trim().toLowerCase().replace(/\s+/g, '_'));
-  return body.map(r => Object.fromEntries(keys.map((k, i) => [k, (r[i] ?? '').trim()])));
+  while (keys.at(-1) === '') keys.pop(); // spreadsheets often leave empty columns at the end
+  const records = body.map(r => Object.fromEntries(keys.map((k, i) => [k, (r[i] ?? '').trim()])));
+  return { keys, rows: records };
 }
 
 export function toCsv(rows) {
