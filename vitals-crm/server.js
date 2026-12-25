@@ -42,7 +42,8 @@ const botKeyLimit = auth.limiter(30, 60e3); // wrong keys, counted apart so they
 const FILES = {
   '/': ['index.html', 'text/html'], '/join': ['join.html', 'text/html'], '/app.js': ['app.js', 'text/javascript'],
   '/join.js': ['join.js', 'text/javascript'], '/app.css': ['app.css', 'text/css'], '/favicon.svg': ['favicon.svg', 'image/svg+xml'],
-  '/barcode.js': ['barcode.js', 'text/javascript'], '/settings.js': ['settings.js', 'text/javascript'], '/manifest.webmanifest': ['manifest.webmanifest', 'application/manifest+json'],
+  '/barcode.js': ['barcode.js', 'text/javascript'], 
+  ...Object.fromEntries(['settings', 'money', 'ui', 'stock', 'sales', 'customers', 'office'].map(f => [`/${f}.js`, [`${f}.js`, 'text/javascript']])), '/manifest.webmanifest': ['manifest.webmanifest', 'application/manifest+json'],
   '/icon-192.png': ['icon-192.png', 'image/png'], '/icon-512.png': ['icon-512.png', 'image/png'],
   '/og.png': ['og.png', 'image/png'],
 };

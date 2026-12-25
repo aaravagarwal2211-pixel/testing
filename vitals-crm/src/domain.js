@@ -1,5 +1,6 @@
-import { all, get, run, insert, tx, spread, DEFAULTS } from './db.js';
-import { batchKey } from './batchkey.js';
+import { all, get, run, insert, tx, DEFAULTS } from './db.js';
+import { batchKey } from '../public/barcode.js';
+import { invoiceSums } from '../public/money.js';
 
 export class UserError extends Error {}
 export class NotFound extends UserError {}
@@ -176,7 +177,7 @@ export const setShipmentStatus = (db, id, status, received = [], userId) => tx(d
   const allowed = { ordered: ['shipped', 'received', 'cancelled'], shipped: ['received', 'cancelled'] };
   need(allowed[s.status]?.includes(status), `A ${s.status} shipment cannot be marked ${status}`);
   if (status === 'received') {
-    for (const item of all(db, 'SELECT * FROM shipment_items WHERE shipment_id=?', id)) {
+    for (const { medicine, ...item } of all(db, 'SELECT i.*, m.name medicine FROM shipment_items i JOIN medicines m ON m.id=i.medicine_id WHERE shipment_id=?', id)) {
       const lots = received.filter(r => Number(r.id) === item.id);
       if (!lots.length) lots.push({});
       let got = 0;
@@ -184,8 +185,9 @@ export const setShipmentStatus = (db, id, status, received = [], userId) => tx(d
         const qty = lot.qty ?? item.qty;
         if (String(qty).trim() !== '' && Number(qty) === 0) continue;
         const batch_no = lot.batch_no || item.batch_no, expiry = lot.expiry || item.expiry;
-        need(!isDate(expiry) || expiry > today(), `Batch ${batch_no} has already expired. Do not take it into stock: enter 0 units and send it back`);
-        putBatch(db, { ...item, qty, batch_no, expiry }, `Shipment #${id} received`, userId);
+        need(!isDate(expiry) || expiry > today(), `${medicine}: batch ${batch_no} has already expired. Do not take it into stock: enter 0 units and send it back`);
+        try { putBatch(db, { ...item, qty, batch_no, expiry }, `Shipment #${id} received`, userId); }
+        catch (e) { throw e instanceof UserError ? new UserError(`${medicine}: ${e.message}`) : e; }
         got += Number(qty);
         run(db, 'UPDATE shipment_items SET batch_no=?, expiry=? WHERE id=?', batch_no, expiry, item.id);
       }
@@ -431,16 +433,10 @@ function buildOrder(db, { customer_id, items, redeem = 0, rep_id }) {
     insert(db, 'points', { customer_id, delta: -pts, reason: `Used on order #${orderId}`, order_id: orderId });
   }
   const discount = Math.round(pts * s.point_value_fils);
-  // VAT is worked out line by line, because medicines can have different rates, and the invoice is the sum of its lines.
-  const shares = spread(discount, lines.map(l => l.amount));
-  let vat = 0;
-  lines.forEach((l, n) => {
-    const tax = Math.round((l.amount - shares[n]) * l.vat_pct / 100);
-    vat += tax;
-    run(db, 'UPDATE order_items SET discount=?, vat=? WHERE id=?', shares[n], tax, l.id);
-  });
+  const sums = invoiceSums(lines, discount);
+  sums.lines.forEach((l, n) => run(db, 'UPDATE order_items SET discount=?, vat=? WHERE id=?', l.discount, l.vat, lines[n].id));
   run(db, 'UPDATE orders SET subtotal=?, discount=?, vat=?, total=?, redeemed=?, redeemed_lots=? WHERE id=?',
-    subtotal, discount, vat, subtotal - discount + vat, pts, JSON.stringify(lots), orderId);
+    subtotal, discount, sums.vat, sums.total, pts, JSON.stringify(lots), orderId);
   needCredit(db, customer_id);
   return orderId;
 }

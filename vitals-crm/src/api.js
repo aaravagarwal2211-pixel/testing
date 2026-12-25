@@ -206,7 +206,7 @@ export const routes = [
     d.setOrderStatus(db, id, body.status, user.id);
   }],
   ['POST', 'orders/:id/reallocate', ANY, ({ db, id }) => d.reallocate(db, id)],
-  ['POST', 'orders/:id/returns', ANY, ({ db, user, body, id }) => ({ id: d.returnItems(db, id, { reason: body.reason, items: objects(body.items ?? [], 'Enter how many units came back') }, user.id) })],
+  ['POST', 'orders/:id/returns', STORE, ({ db, user, body, id }) => ({ id: d.returnItems(db, id, { reason: body.reason, items: objects(body.items ?? [], 'Enter how many units came back') }, user.id) })],
   ['POST', 'orders/:id/payment', SALES, ({ db, user, body, id }) => {
     need(body.kind !== 'correction' || isAdmin(user), 'Only an administrator can correct a payment');
     d.recordPayment(db, id, { ...body, amount: d.toFils(body.amount) }, user.id);

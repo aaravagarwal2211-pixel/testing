@@ -7,6 +7,9 @@ export const productKey = code => {
   return /^\d{8}$|^\d{12,14}$/.test(c) ? c.padStart(14, '0') : c;
 };
 
+/** Batch numbers are the same whatever the case, spaces or dashes they were typed with. */
+export const batchKey = text => String(text ?? '').normalize('NFKC').toUpperCase().replace(/[^\p{L}\p{N}]/gu, '');
+
 // YYMMDD; day 00 means the last day of that month. A date that does not exist gives nothing, so it has to be typed from the box.
 const gs1Date = v => {
   if (!/^\d{6}$/.test(v)) return '';

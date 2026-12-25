@@ -8,7 +8,7 @@
   },
   "scripts": {
     "start": "node server.js",
-    "demo": "node scripts/demo.js && DB_PATH=data/demo.db node server.js",
+    "demo": "node scripts/demo.js --serve",
     "test": "node --test \"test/*.test.js\""
   },
   "dependencies": {

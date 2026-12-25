@@ -1,7 +1,7 @@
 // Bringing in a CSV file. Nothing is saved unless every row is right, so a corrected file can simply be sent again.
 import { get, insert, tx } from './db.js';
 import * as d from './domain.js';
-import { batchKey } from './batchkey.js';
+import { batchKey } from '../public/barcode.js';
 import { parse } from './csv.js';
 import { need, record } from './records.js';
 

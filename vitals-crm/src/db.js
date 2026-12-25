@@ -1,6 +1,7 @@
 import { DatabaseSync } from 'node:sqlite';
 import { existsSync } from 'node:fs';
-import { batchKey } from './batchkey.js';
+import { batchKey } from '../public/barcode.js';
+import { spread } from '../public/money.js';
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE COLLATE NOCASE,
@@ -104,18 +105,6 @@ const ADDED = {
 
 /** Raise this, and add a step to `upgrade`, whenever stored data has to change. */
 const VERSION = 2;
-
-/** Splits a whole amount over parts by weight, so the shares always add up to it. */
-export function spread(amount, weights) {
-  const sum = weights.reduce((a, b) => a + b, 0);
-  let seen = 0, given = 0;
-  return weights.map(w => {
-    seen += w;
-    const upTo = sum ? Math.round(amount * seen / sum) : 0, share = upTo - given;
-    given = upTo;
-    return share;
-  });
-}
 
 function upgrade(db, from) {
   if (from >= 2) return;
