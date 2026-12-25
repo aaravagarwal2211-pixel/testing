@@ -40,12 +40,10 @@ const joinLimit = auth.limiter(10, 60 * 60e3);
 const botLimit = auth.limiter(300, 60e3);
 const botKeyLimit = auth.limiter(30, 60e3); // wrong keys, counted apart so they cannot use up the bot's own limit
 const FILES = {
-  '/': ['index.html', 'text/html'], '/join': ['join.html', 'text/html'], '/app.js': ['app.js', 'text/javascript'],
-  '/join.js': ['join.js', 'text/javascript'], '/app.css': ['app.css', 'text/css'], '/favicon.svg': ['favicon.svg', 'image/svg+xml'],
-  '/barcode.js': ['barcode.js', 'text/javascript'], 
-  ...Object.fromEntries(['settings', 'money', 'ui', 'stock', 'sales', 'customers', 'office'].map(f => [`/${f}.js`, [`${f}.js`, 'text/javascript']])), '/manifest.webmanifest': ['manifest.webmanifest', 'application/manifest+json'],
-  '/icon-192.png': ['icon-192.png', 'image/png'], '/icon-512.png': ['icon-512.png', 'image/png'],
-  '/og.png': ['og.png', 'image/png'],
+  '/': ['index.html', 'text/html'], '/join': ['join.html', 'text/html'], '/app.css': ['app.css', 'text/css'],
+  ...Object.fromEntries(['app', 'ui', 'stock', 'sales', 'customers', 'office', 'money', 'settings', 'barcode', 'join'].map(f => [`/${f}.js`, [`${f}.js`, 'text/javascript']])),
+  '/manifest.webmanifest': ['manifest.webmanifest', 'application/manifest+json'], '/favicon.svg': ['favicon.svg', 'image/svg+xml'],
+  ...Object.fromEntries(['icon-192', 'icon-512', 'og'].map(f => [`/${f}.png`, [`${f}.png`, 'image/png']])),
 };
 
 function send(res, status, body, type = 'application/json', extra = {}) {

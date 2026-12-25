@@ -68,7 +68,7 @@ export function table(heads, rows, empty = 'Nothing here yet.', first = 100) {
     more.replaceChildren(...(shown < rows.length ? [button(`Show more (${(rows.length - shown).toLocaleString('en-AE')} left)`, () => grow(Math.max(first, 100)), true)] : []));
   };
   grow(first);
-  return h('div', { class: 'table' }, h('table', {}, h('thead', {}, h('tr', {}, heads.map(x => h('th', { scope: 'col' }, x)))), body), more);
+  return h('div', { class: 'table' }, h('table', {}, h('thead', {}, h('tr', {}, heads.map(x => h('th', { scope: 'col' }, x || h('span', { class: 'unseen' }, 'Actions'))))), body), more);
 }
 export const section = (title, ...kids) => h('section', {}, h('h2', {}, title), ...kids);
 export const page = (title, actions, ...kids) => [h('header', { class: 'page' }, h('h1', { tabindex: '-1' }, title), h('div', { class: 'actions' }, actions)), ...kids];
@@ -126,7 +126,8 @@ export const values = root => {
   return out;
 };
 export const closeDialog = () => { if ($('#dialog').open) $('#dialog').close(); };
-/** `stay` leaves the window open afterwards: the next step decides what happens to it. */
+/** `onSubmit` gets every value, then only the ones that were changed here. Edits send just those, so a window left open
+    cannot undo what a colleague saved meanwhile. `stay` leaves the window open afterwards: the next step decides what happens to it. */
 export function dialog(title, body, submitText, onSubmit, stay) {
   const error = h('p', { class: 'error', role: 'alert' });
   const submit = h('button', { type: 'submit' }, submitText);
@@ -137,7 +138,8 @@ export function dialog(title, body, submitText, onSubmit, stay) {
       submit.disabled = true;
       error.textContent = '';
       try {
-        await onSubmit(values(form), form);
+        const now = values(form);
+        await onSubmit(now, Object.fromEntries(Object.entries(now).filter(([k, v]) => v !== before[k])));
         if (!stay) {
           closeDialog();
           await app.redraw();
@@ -150,6 +152,7 @@ export function dialog(title, body, submitText, onSubmit, stay) {
     },
   }, h('h2', { id: 'dialog-title' }, title), body, error, h('div', { class: 'actions' }, submit, button('Close', closeDialog, true)));
   $('#dialog').replaceChildren(form);
+  const before = values(form);
   if (!$('#dialog').open) $('#dialog').showModal();
   $('#dialog').scrollTop = 0;
 }

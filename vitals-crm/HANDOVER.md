@@ -1,6 +1,6 @@
 # Vitals CRM: project handover
 
-State as of 2026-12-23. Written for an AI model starting with no memory of this project.
+State as of 2026-12-25, after a full audit, fixes and new screens. Written for an AI model starting with no memory of this project.
 You should have two files: this one, and `vitals-crm-code.zip` (all source, tests, video scripts, the vendor proposal and the design image). The zip also holds a copy of this file.
 
 ---
@@ -11,14 +11,14 @@ The owner will most likely send only: *"continue the project here, find every si
 
 1. Unzip the code into a **permanent folder** (suggestion: `~/Documents/vitals-crm`; if that exists, use a new name, do not overwrite). If you cannot run code, say so and review by reading.
 2. `git init` and commit what you received, so every change can be seen and undone.
-3. Run `npm install` and `npm test`. Expected: **13 of 13 pass** on Node 24.
-4. Audit everything yourself: correctness, money and stock integrity, patient safety, security, usability, phone layout, accessibility, code quality, and fit against the vendor proposal. Section 9 lists what is already known. **It is a starting point, not the full list.** Look for what the previous model missed.
-5. Fix confirmed mistakes (section 9.1 first), each with a test that fails before the fix.
+3. Run `npm install` and `npm test`. Expected: **63 of 63 pass** on Node 24.
+4. Audit everything yourself: correctness, money and stock integrity, patient safety, security, usability, phone layout, accessibility, code quality, and fit against the vendor proposal. `docs/AUDIT.md` lists what was found and fixed on 2026-12-25; section 9 lists what is still open. **It is a starting point, not the full list.** Look for what the previous model missed.
+5. Fix confirmed mistakes, each with a test that fails before the fix.
 6. Then improve the product. Keep it neat and simple. Do not rewrite the stack without a clear reason.
-7. Check the result in a real browser at desktop and phone width.
+7. Check the result in a real browser at desktop and phone width (`test/browser/walk.cjs`).
 8. Finish with a plain-language report: what was wrong, what changed, what is still not verified.
 
-You should not need to ask the owner anything to start. Where a business rule is unknown (section 9.6), pick a sensible default, keep it editable, and list it in your report.
+You should not need to ask the owner anything to start. Where a business rule is unknown (section 9.4), pick a sensible default, keep it editable, and list it in your report.
 
 **Constraints the owner has set or that follow from their requests**
 - **Do not spend money.** The owner said: "i dont want to pay for anything". Hosting and API keys cost money, so ask before anything paid.
@@ -52,7 +52,8 @@ The family member had asked an agency (Waassta) for a proposal. It is in the zip
 | 7 | 12-12 | "Now act like a Profesional ethical hacker, figure out how this website can be compromised and find fixes for those issues, also add smooth animations for everything but dont do too much" | Done. |
 | 8 | 12-13 | "ad the other features that u asked" | Password change, two-step sign-in, credit limits, overdue payments, reorder suggestions, quotations. |
 | 9 | 12-20 | "Make a new video explaining every feature like a pro video editor, add voice again and just make it like last time but better" | Video 2 made (8:40). |
-| 10 | 12-23 | This handover. | |
+| 10 | 12-23 | The first handover. | |
+| 11 | 12-25 | "Continue the Vitals CRM project from the two attached files. Find every mistake and every worthwhile opportunity to improve it, then give me a clearly better product." With rules: no spending, ask before anything goes online, existing data must survive, invent no legal rules, claim nothing that was not run. | Audit (34 findings), all fixed with tests, new screens, this update. |
 
 ---
 
@@ -62,16 +63,17 @@ The family member had asked an agency (Waassta) for a proposal. It is in the zip
   `/Users/akaashmudapaka/Library/Application Support/Claude/scratch-workspaces/e7dcf8c5-404e-4e1b-bad9-c2e570c0f521/2aff93f1-bf69-4ad3-b3dd-bf32ef4e3b56/scratch-2026-12-12-c9bea0`
   It is a **temporary folder made by the Claude desktop app for one chat session** and is deleted when that session is deleted. **Treat the zip as the master copy** and do not build new work inside that folder.
 - The handover files are in its `handover/` subfolder (the owner may have saved copies elsewhere, for example `~/Downloads`).
-- **No git repository. Not deployed anywhere.** No domain, no hosting account, no real company data: only made-up sample data.
+- **Git history:** `e2b1791` is the code exactly as received; everything after it is the audit work. The history is in `vitals-crm.bundle`, delivered beside the zip (`git clone vitals-crm.bundle`). It was **not pushed**: the connected GitHub repository is public, and the project holds the agency's proposal.
+- **Not deployed anywhere.** No domain, no hosting account, no real company data: only made-up sample data.
 - Proposal on the Mac: `~/Downloads/CRM Proposal - Waassta x Vitals Drug Store LLC .pdf` (note the space before `.pdf`).
-- Demo videos are **not** in the zip (about 45 MB), in the original folder under `demo-video/out/`: `vitals-crm-demo.mp4` (first, 2:56, outdated) and `vitals-crm-demo-2.mp4` (current, 8:40, 1280x720). They can be re-recorded (section 8).
+- Demo videos are **not** in the zip (about 45 MB), in the original folder under `demo-video/out/`: `vitals-crm-demo.mp4` (first, 2:56, outdated) and `vitals-crm-demo-2.mp4` (8:40, 1280x720). **Both show the old screens now.** They can be re-recorded (section 8).
 - Also left out of the zip: `node_modules/`, `data/` (sample database, recreated by `npm run demo`), video logs.
 
 ---
 
 ## 4. Running it
 
-Needs **Node 24** or newer (uses built-in `node:sqlite`). Built and tested with Node 24.21.0 on macOS. Run from the project folder.
+Needs **Node 24** or newer (uses built-in `node:sqlite`). Built on macOS with Node 24.21.0; audited on Linux with 24.24.0. Run from the project folder.
 
 ```bash
 npm install
@@ -85,7 +87,7 @@ npm test
 npm run demo
 ```
 
-Then open http://localhost:3000. The demo sign-in (email and password) is written in `scripts/demo.js`. `npm run demo` uses Unix-style variables, so it will not work in plain Windows shells. A past problem: running it from the home folder fails with "ENOENT package.json".
+Then open http://localhost:3000. The three demo sign-ins are in README.md and are printed when it starts. A past problem: running it from the home folder fails with "ENOENT package.json".
 
 For a real installation, the first start on an empty database creates the administrator from `ADMIN_EMAIL` and `ADMIN_PASSWORD` (10+ characters). `npm start` runs it.
 
@@ -97,10 +99,11 @@ For a real installation, the first start on an empty database creates the admini
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | First administrator only | none |
 | `TRUST_PROXY` | Set to 1 behind a host's proxy, else all users share one rate limit | off |
 | `ANTHROPIC_API_KEY` | AI web search for compositions | off (openFDA fallback) |
+| `BACKUP_DIR`, `BACKUP_KEEP` | Daily copies: folder, and how many | `backups` beside the database, 14 |
 | `BOT_API_KEY` | Enables the WhatsApp bot endpoints | off |
 | `NODE_ENV=production` | Refuses to start unless `PUBLIC_URL` is https (localhost excepted) | set by Dockerfile |
 
-A `.env` file is loaded if present (see `.env.example`). **Hosting** needs a persistent disk (mounted at `/data`) and exactly **one instance**: the database is one SQLite file in WAL mode. Back up the whole data folder with the app stopped. No automatic backup exists.
+A `.env` file is loaded if present (see `.env.example`). **Hosting** needs a persistent disk (mounted at `/data`) and exactly **one instance**: the database is one SQLite file in WAL mode. A copy is made daily on the same disk; Settings downloads one. Restoring is described in README.md. A database from an older version is upgraded on start, after a copy is kept beside it.
 
 ---
 
@@ -144,37 +147,40 @@ Vanilla stack, no build step, no framework.
 | File | Contents |
 |---|---|
 | `server.js` | HTTP server, static file allowlist (`FILES`: **add new public files here**), security headers, sign-in, QR sign-up, account actions, bot API, router |
-| `src/api.js` | Route table `[method, pattern, roles, handler]`, input cleaning, admin-only field rules, reports, CSV import/export |
-| `src/domain.js` | Business rules: stock, recall, shipments, loyalty, licences, credit, overdue, quotations, reorder, orders |
-| `src/db.js` | Schema, default settings, adds newer columns to older databases on start, `tx()` helper |
-| `src/auth.js` | scrypt passwords, hashed session tokens, in-memory rate limiter |
-| `src/account.js` | Password change, two-step sign-in (TOTP, RFC 6238), backup codes |
-| `src/lookup.js` | Composition search: Claude with web search, else openFDA |
-| `src/csv.js` | CSV parse and export (guards against spreadsheet formulas) |
-| `public/app.js`, `app.css`, `index.html` | The staff app |
+| `src/api.js` | Route table `[method, pattern, roles, handler]`, who sees and changes what, exports, settings, change log |
+| `src/domain.js` | Business rules: stock, count, recall, shipments, loyalty, licences, credit, payments, quotations, reorder, orders, returns |
+| `src/records.js` | Checks and cleans every field staff can type |
+| `src/reports.js`, `src/import.js`, `src/backup.js` | Dashboard figures by role; CSV import, all or nothing; daily copies |
+| `src/db.js` | Schema, default settings, upgrade from version 1 to 2, `tx()` helper |
+| `src/auth.js`, `src/account.js` | Passwords, sessions, limits; password change, two-step sign-in, backup codes |
+| `src/lookup.js`, `src/csv.js` | Composition search (Claude with web search, else openFDA); CSV |
+| `public/app.js` | Sign-in, menu, moving between screens |
+| `public/ui.js` | Shared pieces: `h()`, `api()`, tables, forms, dialogs, type-to-search, printing |
+| `public/stock.js`, `sales.js`, `customers.js`, `office.js` | The screens, by area (`office.js`: dashboard, settings, account) |
+| `public/money.js`, `settings.js`, `barcode.js` | Shared by server and browser: invoice sums; setting names and limits; barcodes and batch-number matching |
 | `public/join.html`, `join.js` | Public sign-up form (`/join?ref=<customer id>`) |
-| `public/barcode.js` | GTIN and GS1 parsing; also imported by the server |
-| `public/manifest.webmanifest`, `icon-*.png`, `favicon.svg`, `og.png` | Install and preview assets |
-| `scripts/demo.js` | Sample data (refuses to run in production) |
-| `test/` | `domain.test.js`, `server.test.js` (uses port 3999), `barcode.test.js` |
-| `demo-video/` | Video recorders (section 8) |
-| `docs/design.md`, `README.md` | Early notes; they **do not describe the later features** (recall, licences, scanning, credit, quotations, reorder). Update them. |
-| `.claude/launch.json` | Preview server `vitals-demo`, port 3000 |
+| `scripts/demo.js` | Sample data (refuses to run in production); `--serve` also starts the app |
+| `test/` | 63 tests. `fixtures/received-version.db` was written by the code as received. `invariants.test.js` runs random actions and checks the books. `browser/walk.cjs` walks the screens |
+| `docs/AUDIT.md`, `docs/design.md` | Findings, sources and outcome; design choices |
 
 ### 6.2 Data model (`src/db.js`)
 
-`users` (role admin, sales, warehouse; active; TOTP fields; recovery) · `sessions` · `customers` (type, status, contact, phone unique, email, address, emirate, trn, rep_id, consent, referred_by, licence_no, licence_expiry, credit_limit, payment_days) · `interactions` · `tasks` · `deals` (new, qualified, proposal, won, lost) · `medicines` (name unique ignoring case, composition, strength, form, manufacturer, pack, price, reorder_level, source, barcode unique) · `batches` (medicine, batch_no unique per medicine, expiry, qty, cost, recalled_at, recall_reason) · `movements` (stock audit trail) · `suppliers` · `shipments` + `shipment_items` · `orders` (reserved, dispatched, delivered, cancelled; subtotal, discount, vat, total, paid, redeemed, redeemed_lots, earned, delivered_at, due_date) + `order_items` + `allocations` (which batch supplies which line) · `points` (lots with expiry) · `messages` (queued, sent, withdrawn) · `quotes` (open, ordered, cancelled) + `quote_items` · `settings`.
+`users` (role admin, sales, warehouse; active; TOTP fields; recovery) · `sessions` · `customers` (type, status, contact, phone unique, email, address, emirate, trn, rep_id, consent, referred_by, licence_no, licence_expiry, credit_limit, payment_days) · `interactions` · `tasks` · `deals` (new, qualified, proposal, won, lost) · `medicines` (name unique ignoring case, composition, strength, form, manufacturer, pack, price, reorder_level, source, barcode unique) · `batches` (medicine, batch_no, `code_key` for matching spellings, expiry, qty, average cost, recalled_at, recall_reason) · `movements` (stock audit trail) · `suppliers` · `shipments` + `shipment_items` · `orders` (reserved, dispatched, delivered, cancelled; subtotal, discount, vat, total, paid, redeemed, redeemed_lots, earned, delivered_at, due_date) + `order_items` + `allocations` (which batch supplies which line) · `points` (lots with expiry) · `messages` (queued, sent, withdrawn) · `quotes` (open, ordered, cancelled) + `quote_items` · `settings` · `company` · `payments` (payment, refund, correction; `orders.paid` is their sum) · `credit_notes` + `credit_note_items` · `changes` (who changed what). Medicines also have `vat_pct` (blank = usual rate) and `archived`; order lines keep their own discount, VAT rate and VAT.
 
 ### 6.3 Business rules
 
 - **Stock:** placing an order reserves units, earliest expiry first. Delivery removes them. Cancelling frees them. Receiving a shipment adds them. Expired or recalled stock is never available. A batch expiring today counts as expired.
-- **Orders:** reserved → dispatched → delivered, or cancelled before delivery.
-- **Invoice:** VAT (default 5%) on subtotal minus points discount.
+- **Orders:** reserved → dispatched → delivered, or cancelled before delivery. A dispatched order can come back to the warehouse. An order with a recalled or expired batch cannot leave until other batches are picked.
+- **Batch numbers** match by letters and digits only, so `lot 9`, `LOT-9` and `Lot9` are one batch. A recall covers all of them.
+- **Counting** sets a batch to what is on the shelf, allowing for units out for delivery.
+- **Money:** every payment, refund and correction is its own entry. Money held on a cancelled or returned order is listed as due back.
+- **Returns:** delivered orders only, by batch. Credit note at the price paid; points taken back in proportion, as far as unspent; not put back in stock unless ticked.
+- **Invoice:** VAT per line at the medicine's rate (usual rate 5%), after the points discount is shared over the lines. Dated on dispatch. Headed "Tax invoice" only when the company's tax number is filled in.
 - **Loyalty:** earned on delivery only when the net order is at least AED 5,000; 1 point per AED 10, times a tier multiplier (Silver from AED 50,000 yearly spend x1.25, Gold from AED 150,000 x1.5). 1 point = AED 0.10. Points last 365 days, oldest spent first, at most 20% of an order. Referrer gets 100 points on the referred customer's first delivery. Cancelling returns used points.
 - **Segments:** delivered within 60 days Active, within 180 At risk, older Lapsed.
 - **Licence:** after `licence_expiry`, no new order, dispatch or delivery; cancelling works. **No date on file does not block** (deliberate, so existing and QR sign-ups are not stuck).
 - **Credit:** total unpaid on all non-cancelled orders may not exceed `credit_limit`; blank means no limit. Overdue payments are **flagged, not blocked**.
-- **Recall:** batch stops selling; waiting orders holding it cannot move; customers it was sent to get a queued notice and a task. An administrator can cancel a recall.
+- **Recall:** batch stops selling; waiting orders holding it cannot move; customers who still have some get a queued notice and a task. An administrator can cancel a recall; those already told get a correction.
 - **Quotations:** hold prices for 14 days, reserve nothing, convert to one order with all checks.
 - **Reorder:** average daily delivered units over 30 to 90 days x (14 lead days + 60 cover days) + warning level, minus available and incoming.
 - **Dates:** "today" is the UAE date (UTC+4).
@@ -184,27 +190,28 @@ Vanilla stack, no build step, no framework.
 
 | Action | Admin | Sales | Warehouse |
 |---|---|---|---|
-| View stock, orders, customers, shipments, suppliers, tasks, deals, reports | yes | yes | yes |
-| View or make quotations; view messages | yes | yes | no |
-| Create or edit customers, orders, payments, pipeline, tasks, contact log, campaigns | yes | yes | no |
-| Stock, medicines, shipments, suppliers, scan, recall, composition lookup | yes | no | yes |
-| Dispatch and deliver | yes | no | yes |
-| Cancel an order | yes | yes | yes |
-| Change an existing price or licence date, credit terms, custom price on an order or quote | yes | no | no |
-| Cancel a recall, staff logins, settings, import, export | yes | no | no |
+| View stock, orders, shipments | yes | yes, without purchase cost | yes |
+| View customers | all | all | delivery and licence details only |
+| Follow-ups, pipeline, quotations, messages, campaigns, contact log | yes | yes (own notes only can be edited) | no |
+| Create or edit customers and orders; record payments and due refunds | yes | yes | no |
+| Stock, medicines, shipments, suppliers, scan, count, recall, composition lookup | yes | no | yes |
+| Dispatch, deliver, bring back, goods returned | yes | no | yes |
+| Cancel an order, pick other batches | yes | yes | yes |
+| Change an existing price, VAT rate, licence date, credit terms, referrer; custom price; stop selling a medicine; correct a payment | yes | no | no |
+| Cancel a recall, staff, settings, company details, import, export, backup, change log | yes | no | no |
 
 ### 6.5 WhatsApp bot feed
 
 Header `Authorization: Bearer <BOT_API_KEY>`, 300 requests a minute per address.
 
-- `GET /api/bot/products?q=` returns id, name, composition, strength, form, pack, price_aed, available_units.
+- `GET /api/bot/products?q=` returns id, name, composition, strength, form, pack, price_aed (before VAT; **null** when no price is set, never 0), vat_pct, available_units. Medicines no longer sold are left out.
 - `POST /api/bot/enquiry` `{phone, name, message, order_request}` logs the message, creates a lead for an unknown number and a task for an order request. Returns customer_id and points. Never changes stock.
 
 ---
 
 ## 7. Features that exist today
 
-Dashboard (needs-attention lists: low stock, overdue payments, licences, expiring batches; four charts: sales by month, stock available, top medicines, pipeline; business totals; sales reps) · Stock with search, batches, history, corrections with a reason · Add medicine with composition lookup and a compulsory "I have checked" tick · Scan stock by camera or typed number · Batch trace and recall · Incoming shipments, suppliers, reorder suggestions · Orders, tax invoice printing, payments · Customers with segments, tiers, points, licence, credit, contact log, referral and sign-up QR codes · Quotations with WhatsApp link and print · Sales pipeline · Follow-ups (some created automatically) · Message queue and consent-only campaigns (**nothing sends by itself**) · Settings, staff logins, sign-in reset, CSV import and export · My account: password, two-step sign-in, backup codes · Installable on a phone.
+**Dashboard by role** (orders to send, recalled units, own follow-ups, refunds due, overdue payments with a WhatsApp reminder, low and expiring stock, shipments due, licences; charts; business totals) · **Stock** with search, filters, batches, count, corrections, history, "no longer sold", VAT rate · Add medicine with composition lookup and a compulsory "I have checked" tick · **Scan stock** by camera or typed number, adding or counting · Batch trace and recall · **Shipments** received as they really came (short, or in several batches), suppliers, reorder suggestions · **Orders** with type-to-search, live total, stock and credit shown while typing; tax invoice, delivery note and credit note printing; payment history, refunds, corrections, returns · Customers with segments, tiers, points, licence, credit, contact log, QR codes · Quotations with WhatsApp link · Pipeline · Follow-ups · Message queue and consent-only campaigns (**nothing sends by itself**) · Settings: company details, rules, staff, daily backup and download, import with a list of errors, eight exports, who changed what · My account: password, two-step sign-in, backup codes · Installable on a phone.
 
 **Security already done:** scrypt; hashed session tokens; HttpOnly, SameSite=Strict cookies (12 hours); origin and JSON content-type checks; strict CSP and headers; static allowlist; rate limits on sign-in, codes, sign-up and bot; equal-time sign-in for unknown emails; public sign-up gives the same answer for known numbers; CSV formula guard. `npm audit --omit=dev` showed 0 vulnerabilities on 2026-12-12. This was a self-review by the model that wrote the code, **not an independent penetration test**.
 
@@ -226,61 +233,57 @@ FAST=1 node record-v2.mjs
 node record-v2.mjs
 ```
 
-`FAST=1` is a quick rehearsal; the full take needs about 9 minutes. Output: `demo-video/out/vitals-crm-demo-2.mp4` (a rehearsal may overwrite it, so do the full take afterwards). `record.mjs` is the old recorder and will probably fail now (the menu name "Stock" also matches "Scan stock"). If features or screens change, the video is out of date. Its sound was checked by level only, never listened to. The script types "Lipitor" for the composition lookup and fills the fields itself if nothing comes back.
+`FAST=1` is a quick rehearsal; the full take needs about 9 minutes. Output: `demo-video/out/vitals-crm-demo-2.mp4` (a rehearsal may overwrite it, so do the full take afterwards). `record.mjs` is the old recorder and will probably fail now (the menu name "Stock" also matches "Scan stock"). **The screens changed on 2026-12-25, so both videos are out of date and the recorder's script will need new button names.** Its sound was checked by level only, never listened to. The script types "Lipitor" for the composition lookup and fills the fields itself if nothing comes back.
 
 ---
 
-## 9. Known problems and gaps
+## 9. What is still open
 
-### 9.1 Confirmed bugs (reproduced on 2026-12-23, **not fixed**)
+Everything in the old lists 9.1 and 9.2 that was a mistake is fixed; see `docs/AUDIT.md`.
 
-1. **A recalled batch can be re-added under different capitals.** Recall batch `B`, then add stock as batch `b`: it becomes a new batch and is sellable. Batch numbers are compared case-sensitively (check spaces and other variants too). **Patient safety: fix first.**
-2. **A paid order can be cancelled.** `setOrderStatus` ignores `paid`. The order keeps `paid`, leaves all totals, and there is no refund or credit record, so received money vanishes from the books.
+### 9.1 Never tested
 
-### 9.2 Seen by reading the code (confirm with a test before fixing)
+- Camera scanning on a real phone (typed barcodes only), and a real authenticator app (generated codes only).
+- AI composition lookup with a real key (paid), and the free US lookup against the live service: both were tested with made-up answers. The call to `claude-opus-5-5` matches the current documentation.
+- Printing on paper (checked as PDF), installing on Android, building the Dockerfile (no Docker on the audit machine), any real host.
+- Several people using it hard at the same moment.
+- Restoring an old real database: the upgrade was tested on a database the old code made, not on company data, because none exists.
 
-- CSV import of medicines is not atomic per row: if adding the stock fails, the new medicine stays but the row is reported as failed. Existing medicines are not updated (price, composition).
-- Timestamps are stored in UTC and shown raw: order dates, invoice date and history are 4 hours behind UAE time and can show the previous day. Some SQL date windows use UTC.
-- The tax invoice has no supplier TRN or address. Check UAE tax invoice rules, including wording and numbering.
-- Payments are only a running total: no date, method, receipt, history or reversal.
-- No returns, credit notes or partial deliveries, so recalled units coming back cannot be recorded against an order.
-- Adding units to an existing batch keeps the first cost. "Stock value at cost" includes expired and recalled units.
-- A shipment with an already-expired date can be received. A dispatched order can still be delivered after its batch expires (expiry is checked only from "reserved").
-- Dashboard "unpaid" counts delivered orders only; credit limits count all non-cancelled orders. Sales figures include VAT; "top medicines" values ignore discounts.
-- Sales staff can set `referred_by` on an existing customer (even to itself) through the API, which affects referral points; can set `rep_id` on a new order to another person; and can edit anyone's contact log entry.
-- Customer `type` and `status` are not checked against a list.
-- The sign-in limit counts successful sign-ins too (8 per email and address, 30 per address, per 15 minutes). An office sharing one address could lock itself out. Limits reset on restart.
-- Two-step secrets are stored unencrypted; backups are not encrypted.
-- Every role, including warehouse, can read all customer details.
-- Anyone can register another business's phone number on the public form. No number verification, programme-terms acceptance or opt-out handling.
-- `customerRows()` runs several queries per customer and is rebuilt even to show one customer. No pagination anywhere.
-- Nothing can be deleted or archived. Suppliers, tasks and staff names or roles cannot be edited on screen.
-- No automatic tests of the browser screens.
+### 9.2 Known limits
 
-### 9.3 Never tested
+- Daily backups are on the same disk as the database and are not encrypted. Two-step secrets are not encrypted either.
+- Sign-in limits are kept in memory and reset on restart.
+- Anyone can register another business's phone number on the public sign-up form; numbers are not verified, and there is no page of programme terms.
+- Invoice numbers are the order numbers, so cancelled orders leave gaps. Cancelling a dispatched order makes no credit note.
+- No partial deliveries: one order leaves whole. Existing medicines cannot be updated by import.
+- Points already spent are not recovered when goods come back. A referral bonus is not taken back.
+- An order's lines cannot be edited: cancel it and make a new one.
+- Orders delivered before the upgrade keep their old invoice date, taken from what the old version stored.
 
-- Camera scanning on a real phone (only a typed barcode).
-- Two-step sign-in with a real authenticator app (tested with generated codes).
-- AI composition lookup with a real API key. `src/lookup.js` calls `claude-opus-5-5` with web search; check current API documentation before relying on it.
-- Installing on Android, printing invoices on paper, building the Dockerfile, any real host.
-- Large amounts of data or several users at once.
-
-### 9.4 Proposal items missing or partial
+### 9.3 Proposal items missing or partial
 
 | Proposal item | State |
 |---|---|
-| WhatsApp Business/API setup; automated WhatsApp, SMS, email, push; automated replies, sales handover, journeys, re-engagement | Missing. Messages are queued for staff to send. |
-| Catalogue sharing, conversation history | Partial: a product feed and an inbound enquiry log only. |
-| Integration and data synchronisation with an existing ERP | Missing. No ERP was named; the app covers stock and purchasing itself. |
-| Cashback, offers and discounts beyond points | Missing. |
-| Reports: B2B customers, acquisition trend, customer frequency, average customer value, engagement | Missing. |
-| Data migration | CSV import of medicines and customers only; no orders or balances. |
-| Staff training and system documentation | Videos and a short README only. |
+| WhatsApp Business/API; automated WhatsApp, SMS, email, push; automated replies, journeys, re-engagement | Missing: needs paid or registered accounts. Messages are queued for staff to send. |
+| Catalogue sharing, conversation history | Partial: a product feed and an enquiry log. |
+| Integration with an existing ERP | Missing. None was named. |
+| Cashback, offers beyond points | Missing. |
+| Reports | New customers by month, repeat customers, orders and value per customer, loyalty activity are there. Campaign engagement is not. |
+| Data migration | Medicines and customers by CSV; no old orders or balances. |
+| Staff training | Videos (outdated) and README only. |
 
-### 9.5 Ideas not yet built
+Ideas not built: margins · purchase orders from suggestions · statements of account · Arabic screens · offline scanning.
 
-Supplier purchase prices and margins · purchase orders from reorder suggestions · expiry discounting and write-off · delivery notes and pick lists · statements of account · Arabic and right-to-left screens · offline scanning · automatic backups · an audit log of who changed records (only stock movements are logged now).
+### 9.4 Questions only the company can answer
 
-### 9.6 Questions only the company can answer
+1. Which medicines are zero-rated for VAT? The usual 5% is applied to all until someone sets it. UAE Cabinet Decision 56 of 2017 zero-rates medicines registered with the health ministry. **Ask the accountant before the first invoice.**
+2. Is the company's yearly revenue under AED 50 million? If so, UAE e-invoicing starts 1 July 2027, with a provider chosen by 31 March 2027. If not, it is earlier.
+3. Does the accountant accept these invoice and credit note layouts and the numbering?
+4. The real loyalty rules, payment terms, credit limits, and the tax number, address and bank details.
+5. The selling unit (box, strip, carton), and whether there is more than one warehouse.
+6. May buyers without a licence on file order? Should overdue customers be blocked? Now both are only flagged.
+7. May returned medicine ever be sold again? Now it is not, unless someone ticks that it was checked.
+8. Who may record refunds, and who may recall? Now sales record due refunds, and the warehouse can recall.
+9. Which accounts software or ERP do they use, where should this be hosted, and who pays?
 
-Real loyalty rules, VAT and payment terms · selling units (box, strip, carton) · more than one warehouse · whether buyers without a licence on file may order · whether overdue customers should be blocked · UAE rules for drug wholesalers, recalls, licence records, invoices and data protection (**none of these were checked**) · which ERP or accounts software they use · where to host and who pays.
+Legal texts were found by search only, because government sites could not be opened from the audit machine. Sources are in `docs/AUDIT.md`.

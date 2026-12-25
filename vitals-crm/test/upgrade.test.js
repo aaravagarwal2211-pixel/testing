@@ -17,7 +17,7 @@ const copy = t => {
 
 test('every row and column of an older database survives the upgrade', t => {
   const { path } = copy(t);
-  const old = new DatabaseSync(new URL('./fixtures/received-version.db', import.meta.url).pathname, { readOnly: true });
+  const old = new DatabaseSync(new URL('./fixtures/received-version.db', import.meta.url), { readOnly: true });
   const db = open(path);
   for (const { name } of all(old, "SELECT name FROM sqlite_master WHERE type='table'")) {
     const cols = all(old, `PRAGMA table_info(${name})`).map(c => c.name).filter(c => name !== 'batches' || !c.startsWith('recall'));
@@ -67,4 +67,19 @@ test('a copy is kept before upgrading, and a database from a newer version is re
   run(db, 'PRAGMA user_version=99');
   db.close();
   assert.throws(() => open(path), /newer version/);
+});
+
+test('buyers of a recalled batch that was sold under another spelling are warned by the upgrade', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'vitals-'));
+  try {
+    const path = join(dir, 'v.db');
+    copyFileSync(new URL('./fixtures/received-version.db', import.meta.url), path);
+    const old = new DatabaseSync(path); // order 1 was filled from the batch that slipped past the recall
+    old.exec("UPDATE allocations SET batch_id=(SELECT id FROM batches WHERE batch_no='lot-9') WHERE item_id IN(SELECT id FROM order_items WHERE order_id=1); DELETE FROM messages WHERE kind='Recall'");
+    old.close();
+    const db = open(path);
+    assert.match(get(db, "SELECT body FROM messages WHERE kind='Recall' AND status='queued' AND customer_id=1")?.body ?? '', /recall.*Alpha, batch lot-9/i);
+    assert.ok(get(db, "SELECT 1 FROM tasks WHERE customer_id=1 AND done=0 AND title LIKE 'Recall%lot-9'"));
+    db.close();
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });

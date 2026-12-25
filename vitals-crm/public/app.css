@@ -97,6 +97,7 @@ textarea { min-height: 96px; resize: vertical; }
 .row.top { align-items: start; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: var(--gap); gap: var(--gap); }
 .panel .row { grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* for screen readers */
 .wrap-any { overflow-wrap: anywhere; }
 .more:not(:empty) { padding: 12px var(--gap); }
 .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; align-items: end; }
@@ -161,6 +162,7 @@ input:hover, select:hover, textarea:hover { border-color: var(--brand); }
   .side .menu { display: block; border: 1px solid oklch(100% 0 var(--h) / .4); min-height: 44px; }
   .tiles { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
   .tile { padding: 12px; }
+  #toast { bottom: auto; top: 72px; right: var(--pad); max-width: calc(100vw - 32px); } /* clear of the buttons being pressed */
   nav { display: none; padding-bottom: 8px; }
   nav.open { display: grid; grid-template-columns: 1fr 1fr; animation: fade .2s ease-out; }
   nav .end { margin-top: 0; }

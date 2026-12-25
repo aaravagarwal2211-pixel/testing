@@ -90,7 +90,7 @@ const FIELD_NAMES = { added: 'Added', price: 'Price', vat_pct: 'VAT rate', compo
 export async function medicinePage(id) {
   const { medicine: m, batches, movements, changes } = await api(`medicines/${id}`);
   const edit = () => formDialog('Edit medicine', [{ name: 'name', label: 'Medicine name', value: m.name, required: true }, ...medicineFields(m)], 'Save changes',
-    v => api(`medicines/${id}`, v, 'PATCH'));
+    (_, changed) => api(`medicines/${id}`, changed, 'PATCH'));
   const add = () => formDialog(`Add stock: ${m.name}`, [
     { name: 'qty', label: 'Quantity (units)', type: 'number', min: 1, required: true },
     { name: 'batch_no', label: 'Batch number', required: true },
@@ -292,7 +292,7 @@ function receive(s) {
 const supplierForm = (s = {}) => formDialog(s.id ? 'Edit supplier' : 'Add supplier', [
   { name: 'name', label: 'Supplier name', required: true, value: s.name }, { name: 'contact', label: 'Contact person', value: s.contact },
   { name: 'phone', label: 'Phone', type: 'tel', value: s.phone }, { name: 'email', label: 'Email', type: 'email', value: s.email },
-], 'Save supplier', v => (s.id ? api(`suppliers/${s.id}`, v, 'PATCH') : api('suppliers', v)));
+], 'Save supplier', (v, changed) => (s.id ? api(`suppliers/${s.id}`, changed, 'PATCH') : api('suppliers', v)));
 
 export async function shipmentsPage() {
   const store = can('warehouse');

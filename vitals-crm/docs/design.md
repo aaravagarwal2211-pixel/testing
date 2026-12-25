@@ -22,3 +22,15 @@ with points; VAT 5%.
 
 **Stock rules:** an order reserves units (earliest expiry first); delivery removes them;
 cancelling frees them; receiving a shipment adds them; expired stock is never available.
+
+## Added since (2026-12-25)
+
+Recall, licences, scanning, credit limits, quotations and reorder suggestions came later in December; HANDOVER.md describes them.
+Choices made in the audit:
+
+- **Dashboard by job.** Only lists with something in them are shown, most urgent first. Everything else is one "All clear" line.
+- **Type to search** instead of long drop-downs. One match is taken as the choice; anything else must be picked.
+- **Papers follow the goods:** order confirmation, then invoice on dispatch, then credit note on return. The delivery note has no prices.
+- **Safe defaults:** returned goods do not go back on sale unless someone ticks that they were checked. A scan must say "adding" or "counting".
+- **On a phone** the menu folds away, buttons are at least 44 px high, and tables become cards.
+- Money sums live in `public/money.js`, used by both the server and the live total, so the two cannot differ.

@@ -69,7 +69,7 @@ export const taskTable = (tasks, withCustomer, first) => table(['Task', ...(with
   return [t.title, ...(withCustomer ? [t.customer_id ? link(`#/customers/${t.customer_id}`, t.customer) : ''] : []),
     h('span', {}, code(t.due ?? 'no date'), ' ', !t.done && t.due && t.due < app.meta.today ? tag('Overdue', true) : !t.done && t.due === app.meta.today ? tag('Due today', true) : null),
     t.rep ?? 'Not assigned',
-    h('div', { class: 'actions' }, t.done ? button('Reopen', set(0), true) : [button('Mark done', set(1), true), button('Edit', () => formDialog('Edit task', taskFields(t), 'Save task', v => api(`tasks/${t.id}`, v, 'PATCH')), true)])];
+    h('div', { class: 'actions' }, t.done ? button('Reopen', set(0), true) : [button('Mark done', set(1), true), button('Edit', () => formDialog('Edit task', taskFields(t), 'Save task', (_, changed) => api(`tasks/${t.id}`, changed, 'PATCH')), true)])];
 }), 'No tasks.', first);
 
 let whose = 'mine';
@@ -98,7 +98,7 @@ export async function customerPage(id) {
   return page(c.name, [
     button('New order', () => newOrder(id)), button('New quotation', () => newQuote(id), true), button('Log contact', () => contact(), true),
     button('Add task', () => formDialog('Add task', taskFields(), 'Save task', v => api('tasks', { ...v, customer_id: id })), true),
-    button('Edit', () => formDialog('Edit customer', customerFields(c), 'Save changes', v => api(`customers/${id}`, v, 'PATCH')), true),
+    button('Edit', () => formDialog('Edit customer', customerFields(c), 'Save changes', (_, changed) => api(`customers/${id}`, changed, 'PATCH')), true),
     button('Referral QR', () => showQr(id, c.name), true),
   ], lead,
   tiles([['Unpaid', aed(c.owing)], ['Credit limit', c.credit_limit == null ? 'No limit' : aed(c.credit_limit)], ['Orders', num(c.orders)],
@@ -120,7 +120,7 @@ export async function pipelinePage() {
     { name: 'title', label: 'Opportunity', required: true, value: x.title },
     { name: 'value', label: 'Expected value (AED)', type: 'number', min: 0, step: '0.01', value: x.id ? x.value / 100 : '' },
     { name: 'rep_id', label: 'Sales representative', type: 'select', value: x.id ? x.rep_id : app.me.id, options: repOptions() },
-  ], 'Save', v => (x.id ? api(`deals/${x.id}`, v, 'PATCH') : api('deals', v)));
+  ], 'Save', (v, changed) => (x.id ? api(`deals/${x.id}`, changed, 'PATCH') : api('deals', v)));
   return page('Sales pipeline', button('New opportunity', () => edit()),
     tiles(stages.slice(0, 4).map(s => { const at = deals.filter(x => x.stage === s); return [`${capital(s)} (${at.length})`, aed(at.reduce((n, x) => n + x.value, 0))]; })),
     table(['Opportunity', 'Customer', 'Value', 'Representative', 'Stage', ''], deals.map(x => () => [

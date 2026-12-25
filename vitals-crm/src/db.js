@@ -111,11 +111,17 @@ function upgrade(db, from) {
   // Batch numbers are compared without case, spaces or dashes.
   for (const b of all(db, 'SELECT id, batch_no FROM batches')) run(db, 'UPDATE batches SET code_key=? WHERE id=?', batchKey(b.batch_no), b.id);
   // A recalled batch that was added again under another spelling is the same goods: stop it too.
-  for (const b of all(db, `SELECT DISTINCT b.id, r.batch_no FROM batches b JOIN batches r ON r.medicine_id=b.medicine_id AND r.code_key=b.code_key
+  for (const b of all(db, `SELECT DISTINCT b.id, b.batch_no own, m.name medicine, r.batch_no FROM batches b JOIN medicines m ON m.id=b.medicine_id JOIN batches r ON r.medicine_id=b.medicine_id AND r.code_key=b.code_key
       AND r.recalled_at IS NOT NULL WHERE b.recalled_at IS NULL`)) {
     const why = `Same batch number as recalled batch ${b.batch_no}`;
     run(db, "UPDATE batches SET recalled_at=datetime('now'), recall_reason=? WHERE id=?", why, b.id);
     insert(db, 'movements', { batch_id: b.id, delta: 0, reason: `Recalled: ${why}` });
+    // Its buyers were never told, because only the other spelling was traced.
+    for (const c of all(db, `SELECT DISTINCT c.id, c.rep_id FROM allocations a JOIN order_items i ON i.id=a.item_id JOIN orders o ON o.id=i.order_id
+        JOIN customers c ON c.id=o.customer_id WHERE a.batch_id=? AND o.status IN('dispatched','delivered')`, b.id)) {
+      insert(db, 'messages', { customer_id: c.id, kind: 'Recall', batch_id: b.id, body: `Urgent recall from Vitals Drug Store: ${b.medicine}, batch ${b.own}. Please stop selling or using it and contact us to return it.` });
+      insert(db, 'tasks', { customer_id: c.id, rep_id: c.rep_id, title: `Recall: confirm return of ${b.medicine} batch ${b.own}`, due: new Date(Date.now() + 4 * 3600e3).toISOString().slice(0, 10), batch_id: b.id });
+    }
   }
   // Only a running total was kept before, so its date and method are not known.
   db.exec(`INSERT INTO payments(order_id, amount, kind, method, reference, paid_on, at)

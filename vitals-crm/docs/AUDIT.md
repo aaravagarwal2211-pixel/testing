@@ -55,6 +55,22 @@ Set-up matched the handover: 13 of 13 tests passed (Node 24.24.0), `npm audit` c
 | 33 | H | Suppliers, tasks and staff cannot be edited; discontinued medicines cannot be hidden | read | Added |
 | 34 | N | `npm run demo` fails on Windows; no health check or clean shutdown for a host | read | Fixed |
 
+## Outcome (same day)
+
+All 34 are fixed in the code. (3, the medicine lookup, was tested with made-up answers only: the real US database could not be reached from here.) The new tests for stock, money, upgrade, routes and lookup were run against the received code first: 44 of 46 failed there
+(the 2 that passed check that old data survives). Findings marked only "read" or "run" were checked in the browser instead.
+
+A second, sceptical review of the changes found and fixed these:
+
+- An edit window left open could undo what a colleague saved meanwhile. Edits now send only the fields that were changed.
+- Buyers of a batch that had slipped past an older recall under another spelling were never told. The upgrade now queues their notice and follow-up.
+- On a phone, the confirmation message covered the Save button.
+- Choosing the current page in the menu did not refresh it.
+
+Checked afterwards: 2,500 random actions on each of 4 databases, after which stock, payments, invoices, returns and points still add up (`test/invariants.test.js`);
+44 browser steps at each of two widths with no errors (`test/browser/walk.cjs`); an automated accessibility scan (axe) of 19 screens and the order form at both widths with nothing
+left to fix; a downloaded backup opened as a working system; 2,000 medicines, 3,000 customers and 10,000 orders open in under 0.1 s per screen.
+
 ## Proposal gaps left open on purpose
 
 Automatic WhatsApp, SMS, email and push sending need paid or registered accounts. Links to another ERP need its name and access.

@@ -177,3 +177,24 @@ test('dates in exports and lists are UAE dates', async t => {
   db.close();
   assert.match((await admin('export/orders')).data.csv, /2026-12-02 01:30/);
 });
+
+test('returns are for those who can check the goods, and receiving errors name the medicine', async t => {
+  const { signIn } = await start(t, 3995);
+  const [sales, store] = await Promise.all(['sales', 'store'].map(signIn));
+  const { returnable: [lot] } = (await store('orders/1')).data, body = { reason: 'Damaged', items: [{ ...lot, qty: 1 }] };
+  assert.equal((await sales('orders/1/returns', body)).status, 403);
+  assert.equal((await store('orders/1/returns', body)).status, 200);
+  const [shipment] = (await store('shipments')).data;
+  assert.match((await store(`shipments/${shipment.id}/status`, { status: 'received', items: [{ id: shipment.items[0].id, qty: 5 }] })).data.error, /^Alpha: Batch number/);
+});
+
+test('every script the screens load is served', async t => {
+  const { raw } = await start(t, 3996);
+  const todo = ['/app.js', '/join.js'], seen = new Set(todo);
+  for (const path of todo) {
+    const res = await raw(path);
+    assert.equal(res.status, 200, path);
+    for (const [, name] of (await res.text()).matchAll(/from '\.(\/[\w-]+\.js)'/g)) if (!seen.has(name)) { seen.add(name); todo.push(name); }
+  }
+  assert.ok(seen.size > 7);
+});

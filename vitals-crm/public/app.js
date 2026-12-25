@@ -38,7 +38,7 @@ function menu(allowed, current) {
   const nav = h('nav', { 'aria-label': 'Main', id: 'menu' }, allowed.filter(p => p[1]).map(([k, label]) => h('a', { href: `#/${k}`, 'aria-current': k === current && 'page', onclick: () => { if (location.hash === `#/${k}`) render(); } }, label)),
     h('button', { type: 'button', class: 'end', onclick: () => attempt(async () => { await api('logout', {}); app.me = null; render(); }) }, 'Sign out'));
   const toggle = h('button', { type: 'button', class: 'menu', 'aria-expanded': 'false', 'aria-controls': 'menu', onclick: () => toggle.setAttribute('aria-expanded', nav.classList.toggle('open')) }, 'Menu');
-  return h('div', { class: 'side' }, h('div', { class: 'brand' }, h('strong', {}, 'Vitals CRM'), toggle), nav);
+  return h('div', { class: 'side' }, h('header', { class: 'brand' }, h('strong', {}, 'Vitals CRM'), toggle), nav);
 }
 
 let drawing = 0, shown;
