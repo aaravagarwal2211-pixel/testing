@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join Vitals rewards</title>
+  <meta name="description" content="Register your pharmacy or clinic and earn points on bulk orders.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Join Vitals rewards">
+  <meta property="og:description" content="Register your pharmacy or clinic and earn points on bulk orders.">
+  <meta property="og:url" content="__PUBLIC_URL__/join">
+  <meta property="og:image" content="__PUBLIC_URL__/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <main class="centre">
+    <form class="card" id="join">
+      <h1>Join Vitals rewards</h1>
+      <p>Earn points on bulk orders from Vitals Drug Store and use them on later orders.</p>
+      <label>Business name<input name="name" required maxlength="120" autocomplete="organization"></label>
+      <label>WhatsApp number<input name="phone" type="tel" required autocomplete="tel"></label>
+      <label>Email (optional)<input name="email" type="email" maxlength="120" autocomplete="email"></label>
+      <label class="check"><input name="consent" type="checkbox">Send me offers on WhatsApp or email</label>
+      <p class="hint">We keep these details to manage your account and points. Ask us any time to remove them.</p>
+      <p class="error" role="alert" id="error"></p>
+      <button type="submit">Register</button>
+    </form>
+  </main>
+  <script type="module" src="/join.js"></script>
+</body>
+</html>
