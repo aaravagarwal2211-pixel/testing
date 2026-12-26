@@ -1,0 +1,102 @@
+== motion
+shut, front parts overlapping each other:                  none
+shut, door parts overlapping each other:                   none
+shut, catch levers against the rest:                       none
+shut, buttons against levers:                              none
+button pressed as far as it goes: lever turns 7.8 degrees, button moves 1.7 mm, tooth moves 3.6 mm (it reaches 3.3 mm into the window)
+shut, buttons pressed, catch still caught:                 none
+swing checked at [0, 0.5, 1, 2, 3, 4, 6, 8, 11, 15, 20, 30, 45, 60, 75, 90, 105, 113, 115]
+buttons NOT pressed, door pulled open 1 degrees: catch holds {'Striker_Left x Latch_Lever': 38.7, 'Striker_Right x Latch_Lever_Right': 38.7}
+buttons NOT pressed, door pulled open 2 degrees: catch holds {'Striker_Left x Latch_Lever': 83.2, 'Striker_Right x Latch_Lever_Right': 83.2}
+buttons NOT pressed, door pulled open 3 degrees: catch holds {'Striker_Left x Latch_Lever': 92.8, 'Striker_Right x Latch_Lever_Right': 92.8}
+end stop at -3 degrees: free
+end stop at 116 degrees: touches {'Hinge_Door x Hinge_Front': 2.4}
+end stop at 118 degrees: touches {'Hinge_Door x Hinge_Front': 7.1}
+end stop at 121 degrees: touches {'Hinge_Door x Hinge_Front': 14.2}
+smallest gap shut, hinge: 0.19 mm
+smallest gap tongue to lever and frame: 0.60 mm
+lever to frame: 0.35 mm, button to wall: 0.46 mm
+PROBLEMS: 0
+== head
+points on the parts: {'open': 65356, 'shut': 65356, 'foam': 68412}
+door OPEN                    head 54 cm: in place  10.8 mm free; best way out   10.8 mm at its tightest (head moved F -5, z +5, tilt +0; touches the helmet at x -79 F 27 z 33)
+door OPEN                    head 56 cm: in place   8.0 mm free; best way out    8.0 mm at its tightest (head moved F -5, z +5, tilt +0; touches the helmet at x -80 F 27 z 31)
+door OPEN                    head 58 cm: in place   4.9 mm free; best way out    4.9 mm at its tightest (head moved F -5, z +5, tilt +0; touches the helmet at x -79 F 27 z 33)
+door OPEN                    head 60 cm: in place   2.0 mm free; best way out    2.0 mm at its tightest (head moved F -5, z +5, tilt +0; touches the helmet at x -79 F 27 z 33)
+door SHUT, hard parts only   head 54 cm: in place  10.0 mm free; best way out  -20.9 mm at its tightest (head moved F -5, z -95, tilt +0; touches the helmet at x -2 F -78 z -38)
+door SHUT, hard parts only   head 56 cm: in place   6.3 mm free; best way out  -24.7 mm at its tightest (head moved F -5, z -95, tilt +0; touches the helmet at x -2 F -78 z -38)
+door SHUT, hard parts only   head 58 cm: in place   4.0 mm free; best way out  -28.6 mm at its tightest (head moved F -5, z -95, tilt +0; touches the helmet at x -2 F -78 z -38)
+door SHUT, hard parts only   head 60 cm: in place   2.0 mm free; best way out  -31.9 mm at its tightest (head moved F -5, z -95, tilt +0; touches the helmet at x -2 F -78 z -38)
+door SHUT, 8 mm foam         head 54 cm: in place   4.0 mm free; best way out  -26.3 mm at its tightest (head moved F -30, z -105, tilt -20; touches the helmet at x 13 F -69 z -38)
+door SHUT, 8 mm foam         head 56 cm: in place  -2.0 mm free; best way out  -30.1 mm at its tightest (head moved F -30, z -105, tilt -20; touches the helmet at x 13 F -69 z -38)
+door SHUT, 8 mm foam         head 58 cm: in place  -4.0 mm free; best way out  -33.3 mm at its tightest (head moved F +0, z -95, tilt +0; touches the helmet at x -1 F 63 z -84)
+door SHUT, 8 mm foam         head 60 cm: in place  -8.0 mm free; best way out  -36.1 mm at its tightest (head moved F +0, z -95, tilt +0; touches the helmet at x -4 F 63 z -84)
+Positive = passes with that much room.  Negative = the head would have to give by that much, so it stays in.
+== strength
+Load: somebody pulls the closed helmet with 100 N (about 10 kg) against the shelf at the back.  PLA is taken as 25 MPa in the layers, 12 MPa across them.
+each catch carries (N)                       84.04 
+tongue beside its window, pull                3.54 MPa, limit 25: 7.1 times spare
+tooth, pressure on its face                   3.11 MPa, limit 25: 8.0 times spare
+tooth, shear                                  1.71 MPa, limit 12: 7.0 times spare
+lever, bending beside the tooth               6.67 MPa, limit 25: 3.7 times spare
+frame glue on the side wall, 300 mm2          0.28 MPa, limit 3: 10.7 times spare
+hinge carries (N)                            68.09 
+hinge middle knuckle round the bolt           0.36 MPa, limit 25: 68.7 times spare
+hinge leaf glue, 700 mm2                      0.10 MPa, limit 3: 30.8 times spare
+chin cradle, bending in the middle            9.18 MPa, limit 25: 2.7 times spare
+chin cradle sags (mm)                         1.80 
+door: about 270 g printed solid; weight arm shut -39 mm
+  open   0 degrees: its weight turns it shut with 0.10 Nm
+  open  45 degrees: its weight turns it shut with 0.29 Nm
+  open  90 degrees: its weight turns it shut with 0.31 Nm
+  open 115 degrees: its weight turns it shut with 0.24 Nm
+== face
+Jaw, Brow, Tabs, Mounts: 0.00 % of surface points moved.  Pods: only inside, where they no longer make room for the old mechanism.
+Front view: 0.34 % of the helmet looks different (the hinge on top, the two side buttons).
+Outside size: old 261.3 x 299.6 x 315.6, new 261.3 x 299.6 x 315.7 mm
+== part sizes
+    1s shape
+   13s front shell and door cut
+   23s hinge
+   23s lip
+   29s catches
+   80s supports
+Crown_Left           x1   149.3 x   44.4 x  108.2     52.2 cm3  pieces 1 
+Crown_Right          x1   149.3 x   44.4 x  108.2     52.2 cm3  pieces 1 
+Side_Left            x1   126.8 x  184.2 x  204.8    113.2 cm3  pieces 1 
+Side_Right           x1   126.8 x  184.2 x  204.8    113.2 cm3  pieces 1 
+Door_Top             x1   165.7 x   37.5 x   53.4     24.9 cm3  pieces 1 
+Door_Back            x1   227.0 x   90.7 x  144.3    124.4 cm3  pieces 1 
+Door_Nape            x1   216.0 x   77.2 x   48.8     41.4 cm3  pieces 1 
+Jaw                  x1   241.2 x  170.9 x  169.6    193.2 cm3  pieces 1 
+Brow                 x1   232.8 x   78.2 x   46.2     28.3 cm3  pieces 1 
+Pod_Left             x1    19.2 x   62.6 x   51.8     10.1 cm3  pieces 1 
+Pod_Right            x1    19.2 x   62.6 x   51.8     10.1 cm3  pieces 1 
+Tab_Left             x1    12.2 x   19.4 x   21.5      1.2 cm3  pieces 1 
+Tab_Right            x1    12.2 x   19.4 x   21.5      1.2 cm3  pieces 1 
+Mount_Left           x1    59.8 x   89.5 x   60.5     18.3 cm3  pieces 1 
+Mount_Right          x1    59.8 x   89.5 x   60.5     18.3 cm3  pieces 1 
+Glasses_Guide        x2    24.3 x   20.8 x   15.0      4.4 cm3  pieces 1 
+Fan_Seat_Left        x1    36.9 x   36.9 x   10.1      5.2 cm3  pieces 1 
+Fan_Seat_Right       x1    36.9 x   36.9 x   10.1      5.2 cm3  pieces 1 
+Rail                 x2    75.9 x   25.6 x    7.6      7.4 cm3  pieces 1 
+Pin                  x26    4.0 x    9.4 x    3.4      0.1 cm3  pieces 1 
+Cable_Clip           x10   11.0 x    8.6 x    8.0      0.4 cm3  pieces 1 
+Hinge_Front          x1    38.0 x   17.8 x   44.0      8.8 cm3  pieces 1 
+Hinge_Door           x1    38.5 x   24.4 x   38.0      7.3 cm3  pieces 1 
+Striker_Left         x1    20.4 x   44.5 x   30.0      3.1 cm3  pieces 1 
+Striker_Right        x1    20.4 x   44.5 x   30.0      3.1 cm3  pieces 1 
+Latch_Button         x2    14.6 x   14.6 x   20.9      2.1 cm3  pieces 1 
+Latch_Lever          x2    17.0 x   40.4 x   13.0      3.1 cm3  pieces 1 
+Latch_Frame_Left     x1    37.3 x   24.0 x   31.3      7.6 cm3  pieces 1 
+Latch_Frame_Right    x1    37.3 x   24.0 x   31.3      7.6 cm3  pieces 1 
+Face_Spacer          x2    35.5 x   11.5 x    4.0      1.2 cm3  pieces 1 
+Face_Splice_Left     x1    12.8 x   25.4 x   34.0      2.3 cm3  pieces 1 
+Face_Splice_Right    x1    12.8 x   25.4 x   34.0      2.3 cm3  pieces 1 
+Chin_Cradle          x1   171.2 x   37.0 x   28.0     38.4 cm3  pieces 1 
+Chin_Mount_Left      x1    24.0 x   38.0 x   17.6      9.5 cm3  pieces 1 
+Chin_Mount_Right     x1    24.0 x   38.0 x   17.6      9.5 cm3  pieces 1 
+Nape_Shelf           x1    88.0 x   52.5 x   58.0     13.4 cm3  pieces 1 
+Test_Side            x1    16.4 x   45.0 x   38.0      4.7 cm3  pieces 1 
+Test_Door            x1    28.2 x   38.0 x   38.0      4.8 cm3  pieces 1 
+   84s written
