@@ -19,6 +19,13 @@ The cradle moves 10 mm up or down and is set once with two screws. It belongs un
 ![catch](pictures/catch_and_section.png)
 ![parts](pictures/exploded.png)
 
+## Videos
+- [How it opens and closes](videos/1_how_it_opens_and_closes.mp4), 1 min 3 s
+- [Old and new side by side](videos/2_old_and_new_side_by_side.mp4), 47 s
+- [Old and new: what is inside](videos/3_old_and_new_inside.mp4), 51 s
+
+Made from the print files by `videos/prepare.py` and `videos/make_videos.py` (also needs `opencv-python-headless` and ffmpeg). No sound.
+
 ## Print this first
 `Hinge_Front`, `Hinge_Door`, `Latch_Lever`, `Latch_Button`, `Latch_Frame_Left`, `Striker_Left`, `Test_Side`, `Test_Door`: about 53 g, 5 hours.
 `Test_Side` and `Test_Door` are small pieces of the real walls. Glue the frame into one and the striker into the other. Print the big parts only once it clicks, holds and lets go cleanly.

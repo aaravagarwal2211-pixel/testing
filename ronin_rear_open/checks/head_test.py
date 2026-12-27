@@ -17,8 +17,9 @@ def skin(ms):
     for m in ms:
         V, T = tris(m.refine_to_length(3.0)); out.append(V[:, [0, 1, 2]])
     p = np.concatenate(out); p = p[np.unique(np.floor(p / 3).astype(int), axis=0, return_index=True)[1]]; return p
-def run(a):
-    name, cm, key = a; S = head(cm); O = SETS[key]; Zs, Fs, As = np.arange(-160, 41, 5.), np.arange(-260, 31, 5.), np.arange(-30, 31, 10.); G = {}; R = {}; piv = np.array([0, 0, -20.]); far = 30.0
+def search(S, O):
+    """best way out, as a list of (F, z, tilt) from in place to off; room in place; room at the tightest; where that is"""
+    Zs, Fs, As = np.arange(-160, 41, 5.), np.arange(-260, 31, 5.), np.arange(-30, 31, 10.); G = {}; R = {}; piv = np.array([0, 0, -20.]); far = 30.0
     for k, t in enumerate(np.radians(As)): R[k] = np.array([[1, 0, 0], [0, math.cos(t), math.sin(t)], [0, -math.sin(t), math.cos(t)]])
     def val(n):
         """smallest distance from any part to the skin, with the head at this place"""
@@ -37,7 +38,10 @@ def run(a):
     path = [n]
     while path[-1] in par: path.append(par[path[-1]])
     t = min(path[::-1], key=val); q = (O - piv - [0, Fs[t[1]], Zs[t[0]]]) @ R[t[2]].T + piv; i = np.rint((q - lo) / H).astype(int); ok = ((i >= 0) & (i < N)).all(1); hit = O[ok][np.argmin(S[tuple(i[ok].T)])]
-    return '%-28s head %d cm: in place %5.1f mm free; best way out %6.1f mm at its tightest (head moved F %+.0f, z %+.0f, tilt %+.0f; touches the helmet at x %.0f F %.0f z %.0f)' % (name, cm, val(st), w, Fs[t[1]], Zs[t[0]], As[t[2]], *hit)
+    return [(Fs[f], Zs[z], As[a]) for z, f, a in path[::-1]], val(st), w, (Fs[t[1]], Zs[t[0]], As[t[2]], *hit)
+def run(a):
+    name, cm, key = a; _, inside, w, at = search(head(cm), SETS[key])
+    return '%-28s head %d cm: in place %5.1f mm free; best way out %6.1f mm at its tightest (head moved F %+.0f, z %+.0f, tilt %+.0f; touches the helmet at x %.0f F %.0f z %.0f)' % (name, cm, inside, w, *at)
 if __name__ == '__main__':
     P = load(); skip = ('Rail', 'Fan', 'Mount', 'Pod', 'Tab', 'Face_Sp'); use = {k: m.simplify(.1) for k, m in P.items() if not k.startswith(skip)}; front = [m for k, m in use.items() if not swings(k)]; door = [m for k, m in use.items() if swings(k)]
     foam = [P['Chin_Cradle'].translate([0, 0, 8.0]), P['Nape_Shelf'].translate([0, 8.0, 0])]; f, d = skin(front), skin(door); od = d - [0, *W.AX]; t = math.radians(-W.DOOR['OPEN']); od = np.stack([od[:, 0], od[:, 1] * math.cos(t) - od[:, 2] * math.sin(t), od[:, 1] * math.sin(t) + od[:, 2] * math.cos(t)], 1) + [0, *W.AX]
