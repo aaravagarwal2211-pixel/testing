@@ -1,0 +1,16 @@
+100 N (10 kg) on the shut door:                rear link   front pair   both locks
+  pulled back at the nape shelf                  -163 N      109 N      166 N
+  pushed back in the middle of the door           -17 N       12 N      107 N
+  lifted by the lower edge                         80 N     -199 N       74 N
+  shelf pressed down by the skull                 -80 N      199 N      -74 N
+door 288 g if solid.  Its weight pulls it shut with (Nm): {2: 0.22, 20: 0.24, 45: 0.27, 70: 0.29, 83: 0.28}
+  so the two adjustable joints must hold about 0.29 Nm by friction: nuts done up to about 121 N (friction 0.2, washer radius 3 mm, 2 screws, 2 faces each)
+stress at the highest of these loads (PLA gives way at about 45 MPa along, 20 across the layers):
+  rear link, 163 N                                21.5 MPa along the layers,  3.1 across them, moves 0.79 mm
+  front link, one of the pair, 100 N              21.0 MPa along the layers,  2.9 across them, moves 0.55 mm
+  front bracket, screwed to the crown                3.3 MPa along the layers,  0.4 across them, moves 0.02 mm
+  door bracket, glued to the door                  3.9 MPa along the layers,  1.5 across them, moves 0.04 mm
+one lock carries 83 N; worst case one tooth takes all of it:
+  lever and tooth                                  0.6 MPa along the layers,  0.2 across them, moves 0.01 mm
+  striker tongue                                   6.6 MPa along the layers,  4.7 across them, moves 0.03 mm
+  frame, glued to the side wall                    1.8 MPa along the layers,  1.0 across them, moves 0.01 mm

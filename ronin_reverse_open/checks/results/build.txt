@@ -1,0 +1,49 @@
+    2s base
+   17s hinge
+   21s lip
+   29s locks
+   89s face, chin and nape supports
+Brow                 x1   232.8 x   78.2 x   46.2     28.2 cm3  pieces 1 
+Crown_Left           x1   149.3 x   44.4 x  108.2     52.8 cm3  pieces 1 
+Crown_Right          x1   149.3 x   44.4 x  108.2     52.8 cm3  pieces 1 
+Door_Back            x1   227.0 x   90.7 x  144.3    123.6 cm3  pieces 1 
+Door_Nape            x1   216.0 x   77.2 x   48.8     41.4 cm3  pieces 1 
+Door_Top             x1   165.7 x   38.9 x   53.3     25.9 cm3  pieces 1 
+Jaw                  x1   241.2 x  170.9 x  169.6    193.2 cm3  pieces 1 
+Mount_Left           x1    59.8 x   89.5 x   60.5     18.3 cm3  pieces 1 
+Mount_Right          x1    59.8 x   89.5 x   60.5     18.3 cm3  pieces 1 
+Pod_Left             x1    19.2 x   62.6 x   51.8     10.1 cm3  pieces 1 
+Pod_Right            x1    19.2 x   62.6 x   51.8     10.1 cm3  pieces 1 
+Side_Left            x1   126.8 x  184.2 x  204.8    113.1 cm3  pieces 1 
+Side_Right           x1   126.8 x  184.2 x  204.8    113.1 cm3  pieces 1 
+Tab_Left             x1    12.2 x   19.4 x   21.5      1.2 cm3  pieces 1 
+Tab_Right            x1    12.2 x   19.4 x   21.5      1.2 cm3  pieces 1 
+Hinge_Front          x1    64.6 x   16.8 x   35.0     14.7 cm3  pieces 1 
+Hinge_Door           x1    41.5 x   37.6 x   43.0     16.2 cm3  pieces 1 
+Link_Rear            x1    54.9 x   33.4 x    7.0      5.6 cm3  pieces 1 
+Link_Front_Left      x1    43.7 x   41.6 x    6.0      4.1 cm3  pieces 1 
+Link_Front_Right     x1    43.7 x   41.6 x    6.0      4.1 cm3  pieces 1 
+Striker_Left         x1    20.6 x   44.5 x   49.0      6.0 cm3  pieces 1 
+Striker_Right        x1    20.6 x   44.5 x   49.0      6.0 cm3  pieces 1 
+Latch_Lever          x2    17.0 x   40.4 x   40.0      9.3 cm3  pieces 1 
+Latch_Button         x2    15.6 x   15.6 x   20.6      1.9 cm3  pieces 1 
+Latch_Frame_Left     x1    37.3 x   47.5 x   31.3      8.4 cm3  pieces 1 
+Latch_Frame_Right    x1    37.3 x   47.5 x   31.3      8.4 cm3  pieces 1 
+Face_Spacer          x2    35.5 x   11.5 x    4.0      1.2 cm3  pieces 1 
+Face_Splice_Left     x1    12.8 x   25.4 x   34.0      2.3 cm3  pieces 1 
+Face_Splice_Right    x1    12.8 x   25.4 x   34.0      2.3 cm3  pieces 1 
+Chin_Cradle          x1   171.2 x   37.0 x   28.0     38.4 cm3  pieces 1 
+Chin_Mount_Left      x1    24.0 x   38.0 x   17.6      9.5 cm3  pieces 1 
+Chin_Mount_Right     x1    24.0 x   38.0 x   17.6      9.5 cm3  pieces 1 
+Nape_Shelf           x1    88.0 x   52.5 x   58.0     13.4 cm3  pieces 1 
+Glasses_Guide        x2    24.3 x   20.8 x   15.0      4.4 cm3  pieces 1 
+Fan_Seat_Left        x1    36.9 x   36.9 x   10.1      5.2 cm3  pieces 1 
+Fan_Seat_Right       x1    36.9 x   36.9 x   10.1      5.2 cm3  pieces 1 
+Rail                 x2    75.9 x   25.6 x    7.6      7.4 cm3  pieces 1 
+Pin                  x26    4.0 x    9.4 x    3.4      0.1 cm3  pieces 1 
+Cable_Clip           x10   11.0 x    8.6 x    8.0      0.4 cm3  pieces 1 
+Test_Side            x1    21.8 x   45.0 x   64.0      8.1 cm3  pieces 1 
+Test_Door            x1    29.5 x   38.0 x   64.0      8.0 cm3  pieces 1 
+Test_Crown           x1    48.0 x   68.0 x   13.2      9.3 cm3  pieces 1 
+Test_Top             x1    52.0 x   53.0 x   37.9     11.8 cm3  pieces 1 
+   94s written

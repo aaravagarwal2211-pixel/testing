@@ -1,0 +1,35 @@
+shut, parts overlapping each other:                              none
+button pressed as far as it goes: lever turns 7.8 degrees, button moves 1.7 mm, teeth move 3.6 mm (they reach 3.3 mm into the windows)
+door path checked at [0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 18, 22, 26, 30, 36, 42, 48, 54, 60, 66, 72, 78, 81, 84.0]
+buttons not pressed, door pulled open 0.3 degrees: held {'Striker_Left x Latch_Lever': 3.6, 'Striker_Right x Latch_Lever_Right': 3.6}
+buttons not pressed, door pulled open 0.5 degrees: held {'Striker_Left x Latch_Lever': 27.0, 'Striker_Right x Latch_Lever_Right': 27.0}
+buttons not pressed, door pulled open 1.0 degrees: held {'Striker_Left x Latch_Lever': 87.1, 'Striker_Right x Latch_Lever_Right': 87.1}
+buttons not pressed, door pulled open 2.0 degrees: held {'Striker_Left x Latch_Lever': 175.9, 'Striker_Right x Latch_Lever_Right': 175.9}
+  each tooth alone, pulled 1 degree: lower 49.5, upper 37.5 mm3
+button turned to safe and pushed all the way in, touches lever:  none
+button turned to safe, at rest, touches anything:                none
+past the end,  -1.0 degrees: touches {'Crown_Left x Door_Top': 7.4, 'Crown_Right x Door_Top': 7.0}
+past the end,  -2.0 degrees: touches {'Crown_Left x Door_Top': 35.9, 'Crown_Right x Door_Top': 35.3, 'Hinge_Door x Link_Rear': 7.2}
+past the end,  84.5 degrees: free
+past the end,  85.0 degrees: free
+past the end,  86.0 degrees: touches {'Crown_Left x Door_Top': 0.7, 'Crown_Right x Door_Top': 0.7}
+past the end,  87.0 degrees: touches {'Crown_Left x Door_Top': 4.8, 'Crown_Right x Door_Top': 4.9, 'Hinge_Front x Link_Front_Left': 0.3, 'Hinge_Front x Link_Front_Right': 0.3}
+smallest gap Link_Rear          Hinge_Front        0.38 mm
+smallest gap Link_Rear          Hinge_Door         0.33 mm
+smallest gap Link_Front_Left    Hinge_Front        0.31 mm
+smallest gap Link_Front_Left    Hinge_Door         0.40 mm
+smallest gap Hinge_Front        Hinge_Door         5.00 mm
+smallest gap Link_Rear          Crown_Left         0.88 mm
+smallest gap Link_Front_Left    Crown_Left         0.60 mm
+smallest gap Link_Rear          Door_Top           2.15 mm
+smallest gap Link_Front_Left    Door_Top           5.00 mm
+smallest gap Door_Top           Crown_Left         0.36 mm
+smallest gap Link_Front_Left    Fan_Seat_Left      5.00 mm
+smallest gap Hinge_Door         Crown_Left         2.81 mm
+smallest gap Striker_Left       Latch_Lever        0.58 mm (shut)
+smallest gap Striker_Left       Latch_Frame_Left   0.69 mm (shut)
+smallest gap Latch_Lever        Latch_Frame_Left   0.35 mm (shut)
+smallest gap Latch_Button       Side_Left          0.43 mm (shut)
+smallest gap Latch_Button       Latch_Frame_Left   5.00 mm (shut)
+smallest gap Door_Back          Side_Left          0.18 mm (shut)
+PROBLEMS: 0

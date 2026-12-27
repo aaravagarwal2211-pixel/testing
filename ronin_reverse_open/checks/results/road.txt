@@ -1,0 +1,9 @@
+room between a head and the hard inside of the shell (mm), head sitting 5 mm up, foam and mechanism left out:
+  to stop a head from 7.5 m/s below 275 g: 10 mm at the very best, about 30 mm of liner with a real foam (mean force half the peak, 70 % of the foam usable)
+  to stop a head from 8.2 m/s below 275 g: 12 mm at the very best, about 36 mm of liner with a real foam (mean force half the peak, 70 % of the foam usable)
+  head 54 cm: top 41 (median 51), back 19 (median 24), side 32 (median 39), forehead 41 (median 51)
+  head 56 cm: top 39 (median 48), back 15 (median 21), side 29 (median 36), forehead 37 (median 47)
+  head 58 cm: top 37 (median 46), back 11 (median 17), side 26 (median 33), forehead 34 (median 44)
+  head 60 cm: top 34 (median 43), back 8 (median 14), side 24 (median 31), forehead 30 (median 41)
+  for 36 mm of liner plus 6 mm of comfort foam round a 58 cm head the whole shell would have to grow about 26 % in length and 15 % in width
+retention: a 10 kg mass falling 0.75 m carries 74 J; stopped within 35 mm that is 2200 N on average, against the 100 N these parts were checked for: about 22 times more, before any peak

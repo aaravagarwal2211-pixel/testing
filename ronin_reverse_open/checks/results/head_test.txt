@@ -1,0 +1,15 @@
+points on the parts: {'open': 67294, 'shut': 67059, 'foam': 70102}
+door OPEN                    head 54 cm: in place  10.0 mm free; best way out   10.0 mm at its tightest (head moved F -5, z +0, tilt +0; touches the helmet at x -4 F 63 z -92)
+door OPEN                    head 56 cm: in place   6.6 mm free; best way out    6.6 mm at its tightest (head moved F -5, z +5, tilt +0; touches the helmet at x 91 F -24 z 36)
+door OPEN                    head 58 cm: in place   4.0 mm free; best way out    4.0 mm at its tightest (head moved F -5, z +5, tilt +0; touches the helmet at x -91 F -20 z 38)
+door OPEN                    head 60 cm: in place   2.0 mm free; best way out    2.0 mm at its tightest (head moved F -5, z +5, tilt +0; touches the helmet at x -91 F -20 z 38)
+door SHUT, hard parts only   head 54 cm: in place   8.5 mm free; best way out  -20.9 mm at its tightest (head moved F -5, z -95, tilt +0; touches the helmet at x -2 F -78 z -38)
+door SHUT, hard parts only   head 56 cm: in place   6.0 mm free; best way out  -24.7 mm at its tightest (head moved F -5, z -95, tilt +0; touches the helmet at x -2 F -78 z -38)
+door SHUT, hard parts only   head 58 cm: in place   4.0 mm free; best way out  -28.6 mm at its tightest (head moved F -5, z -95, tilt +0; touches the helmet at x -2 F -78 z -38)
+door SHUT, hard parts only   head 60 cm: in place   2.0 mm free; best way out  -31.9 mm at its tightest (head moved F -5, z -95, tilt +0; touches the helmet at x -2 F -78 z -38)
+door SHUT, 8 mm foam         head 54 cm: in place   4.0 mm free; best way out  -26.3 mm at its tightest (head moved F -30, z -105, tilt -20; touches the helmet at x 13 F -69 z -38)
+door SHUT, 8 mm foam         head 56 cm: in place  -2.0 mm free; best way out  -30.1 mm at its tightest (head moved F -30, z -105, tilt -20; touches the helmet at x 13 F -69 z -38)
+door SHUT, 8 mm foam         head 58 cm: in place  -4.0 mm free; best way out  -33.3 mm at its tightest (head moved F +0, z -95, tilt +0; touches the helmet at x -1 F 63 z -84)
+door SHUT, 8 mm foam         head 60 cm: in place  -8.0 mm free; best way out  -36.1 mm at its tightest (head moved F +0, z -95, tilt +0; touches the helmet at x -4 F 63 z -84)
+Positive = passes with that much room.  Negative = the head would have to give by that much, so it stays in.
+while the door swings with a 58 cm head inside: smallest room to the head {0: 2.8, 5: 4.0, 10: 4.0, 20: 4.0, 35: 4.0, 50: 4.0, 70: 4.0, 84: 4.0}
