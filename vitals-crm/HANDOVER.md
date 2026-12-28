@@ -54,6 +54,7 @@ The family member had asked an agency (Waassta) for a proposal. It is in the zip
 | 9 | 12-20 | "Make a new video explaining every feature like a pro video editor, add voice again and just make it like last time but better" | Video 2 made (8:40). |
 | 10 | 12-23 | The first handover. | |
 | 11 | 12-25 | "Continue the Vitals CRM project from the two attached files. Find every mistake and every worthwhile opportunity to improve it, then give me a clearly better product." With rules: no spending, ask before anything goes online, existing data must survive, invent no legal rules, claim nothing that was not run. | Audit (34 findings), all fixed with tests, new screens, this update. |
+| 12 | 12-28 | "make an entire video explaining the entire product once again with the new interface, everything new. Use the ECC plugin ... make the animations between slides really smooth. Don't miss any detail" | Video 3 made (14:23), app and backend. While filming, three small screen fixes: the menu stays in view on long pages, and dates and amounts no longer break over two lines. |
 
 ---
 
@@ -66,7 +67,7 @@ The family member had asked an agency (Waassta) for a proposal. It is in the zip
 - **Git history:** `e2b1791` is the code exactly as received; everything after it is the audit work. The history is in `vitals-crm.bundle`, delivered beside the zip (`git clone vitals-crm.bundle`). It was **not pushed**: the connected GitHub repository is public, and the project holds the agency's proposal.
 - **Not deployed anywhere.** No domain, no hosting account, no real company data: only made-up sample data.
 - Proposal on the Mac: `~/Downloads/CRM Proposal - Waassta x Vitals Drug Store LLC .pdf` (note the space before `.pdf`).
-- Demo videos are **not** in the zip (about 45 MB), in the original folder under `demo-video/out/`: `vitals-crm-demo.mp4` (first, 2:56, outdated) and `vitals-crm-demo-2.mp4` (8:40, 1280x720). **Both show the old screens now.** They can be re-recorded (section 8).
+- Demo videos are **not** in the zip. The current one is **video 3** (2026-12-28, 14:23, 1920x1080, 60 frames a second, voice, music, subtitles, chapters): `demo-video/out/vitals-crm-demo-3.mp4`. It shows the new screens and the backend. The older two, `vitals-crm-demo.mp4` (2:56) and `vitals-crm-demo-2.mp4` (8:40), show the old screens.
 - Also left out of the zip: `node_modules/`, `data/` (sample database, recreated by `npm run demo`), video logs.
 
 ---
@@ -219,6 +220,10 @@ Header `Authorization: Bearer <BOT_API_KEY>`, 300 requests a minute per address.
 
 ## 8. Demo video tooling
 
+**Use `demo-video/v3/`** (its README explains it). It drives the real app on made-up data, speaks with Kokoro (free, on this computer), and draws the film frame by frame. The script is one file, `story.mjs`, so a changed button or sentence is a small edit. It works on Linux; it has not been tried on a Mac. The voice was checked by its level and timing, not listened to by a person.
+
+The rest of this section is about the older recorder, kept for reference.
+
 `demo-video/record-v2.mjs` records with Playwright, speaks with macOS `say` (voice Samantha), generates its own background music, and mixes with `ffmpeg-static`. All free. **macOS only.** `prep.mjs` adds sample history to a temporary database. The server runs on port 3100.
 
 ```bash
@@ -270,7 +275,7 @@ Everything in the old lists 9.1 and 9.2 that was a mistake is fixed; see `docs/A
 | Cashback, offers beyond points | Missing. |
 | Reports | New customers by month, repeat customers, orders and value per customer, loyalty activity are there. Campaign engagement is not. |
 | Data migration | Medicines and customers by CSV; no old orders or balances. |
-| Staff training | Videos (outdated) and README only. |
+| Staff training | Video 3 and the README. |
 
 Ideas not built: margins · purchase orders from suggestions · statements of account · Arabic screens · offline scanning.
 

@@ -23,6 +23,7 @@ h1 { font-size: 1.6rem; font-weight: 650; line-height: 1.25; }
 h2 { font-size: 1.1rem; font-weight: 650; }
 a { color: var(--brand); text-underline-offset: 3px; }
 code, .code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-variant-numeric: slashed-zero; font-size: .9375rem; }
+.code.date { white-space: nowrap; }
 .num { font-variant-numeric: tabular-nums slashed-zero; }
 mark { background: var(--mark); color: inherit; padding: .1em .35em; margin: 0 -.35em; border-radius: 4px; box-decoration-break: clone; }
 small, .hint { font-size: .875rem; color: var(--muted); }
@@ -56,7 +57,7 @@ button:disabled { opacity: .6; cursor: wait; }
 
 h1:focus { outline: 0; } /* only named to screen readers; it cannot be pressed */
 section { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(168px, 100%), 1fr)); gap: var(--gap); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(208px, 100%), 1fr)); gap: var(--gap); }
 .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: var(--gap); }
 .tile b { display: block; font-size: 1.25rem; white-space: nowrap; font-variant-numeric: tabular-nums slashed-zero; }
 
@@ -152,6 +153,12 @@ input:hover, select:hover, textarea:hover { border-color: var(--brand); }
 #toast.show { translate: 0 0; }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Wide screens: the menu stays in reach on long pages. */
+@media screen and (min-width: 761px) {
+  .brand { position: sticky; top: var(--pad); }
+  .side nav { position: sticky; top: calc(var(--pad) + 48px); max-height: calc(100svh - var(--pad) - 56px); overflow-y: auto; }
+}
 
 /* Narrow screens: the menu folds away, and tables turn into stacked rows so nothing scrolls sideways. */
 @media (max-width: 760px) {

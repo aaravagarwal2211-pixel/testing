@@ -10,6 +10,7 @@ const day=n=>new Date(Date.now()+4*36e5+n*864e5).toISOString().slice(0,10); let 
 (async()=>{ await new Promise(r=>setTimeout(r,1200)); const b=await chromium.launch(); const pages={};
  for(const [who,mail] of [['admin','demo'],['sales','sales'],['store','store']]){ const c=await b.newContext({viewport:kind==='phone'?{width:390,height:800}:{width:1280,height:800},hasTouch:kind==='phone'}); const p=pages[who]=await c.newPage(); p.setDefaultTimeout(4000);
   p.on('pageerror',e=>{bad++;console.log('PAGEERROR',who,e.message)}); p.on('console',m=>{if(m.type()==='error'&&!/40[01349]/.test(m.text())){bad++;console.log('CONSOLE',who,m.text())}}); p.on('dialog',d=>d.accept());
+  const read=p.textContent.bind(p); p.textContent=async(...a)=>(await read(...a))?.replaceAll('\u00a0',' '); // amounts keep AED and the number together
   await p.addInitScript(()=>{window.print=()=>{window.printed=document.querySelector('.print-now h2').textContent;}});
   await p.goto(base); await p.fill('[name=email]',mail+'@example.test'); await p.fill('[name=password]','demo-password-local'); await p.click('text=Sign in'); await p.waitForSelector('.side'); }
  const go=async(p,h)=>{if(p.url()===`${base}/#/${h}`) await p.reload(); else await p.goto(`${base}/#/${h}`); await p.waitForTimeout(250);}; const main=p=>p.textContent('main'); const D='#dialog ';

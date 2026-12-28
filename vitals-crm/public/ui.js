@@ -24,10 +24,10 @@ export async function api(path, body, method = body ? 'POST' : 'GET') {
 
 export const can = (...roles) => app.me.role === 'admin' || roles.includes(app.me.role);
 export const isAdmin = () => app.me.role === 'admin';
-export const aed = fils => `${fils < 0 ? '−' : ''}AED ${(Math.abs(fils) / 100).toLocaleString('en-AE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+export const aed = fils => `${fils < 0 ? '−' : ''}AED\u00a0${(Math.abs(fils) / 100).toLocaleString('en-AE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 export const num = n => h('span', { class: 'num' }, Number(n).toLocaleString('en-AE'));
 export const tag = (text, urgent) => h('span', { class: urgent ? 'tag urgent' : 'tag' }, text);
-export const code = text => h('span', { class: 'code' }, text ?? '');
+export const code = text => h('span', { class: /^\d{4}-\d\d-\d\d/.test(text) ? 'code date' : 'code' }, text ?? '');
 export const link = (href, text) => h('a', { href }, text);
 export const capital = s => s[0].toUpperCase() + s.slice(1);
 export const signed = n => code(n > 0 ? `+${n}` : String(n).replace('-', '−'));
