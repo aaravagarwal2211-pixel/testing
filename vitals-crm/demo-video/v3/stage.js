@@ -112,7 +112,7 @@ async function seek(t) {
     if (t < from || t > to) { if (v.el) { v.el.remove(); v.el = null; v.cache = null; dirty = true; } continue; }
     if (!v.el) { build(v); dirty = true; }
     let o = 1, x = 0, y = 0, s = 1;
-    const a = (t - from) / (first ? 1.1 : T), b = (t - (end ? v.end : v.end - T / 2)) / (end ? .7 : T);
+    const a = (t - from) / (first ? 1.1 : T), b = (t - (end ? v.end : v.end - T / 2)) / (end ? .5 : T);
     if (a < 1) { if (first) { o = soft(a * 1.4); y = 90 * (1 - out(a)); s = .95 + .05 * out(a); } else x = 1800 * (1 - glide(a)); }
     if (b > 0) { if (end && v.slide === 'outro') { /* stays to the end */ } else if (end) { o *= 1 - soft(b * 1.15); y -= 60 * both(b); s *= 1 - .03 * both(b); } else x -= 1800 * glide(b); }
     set(v.el, { opacity: r(o), transform: `translate(${r(x)}px,${r(y)}px) scale(${r(s)})` });
@@ -122,12 +122,12 @@ async function seek(t) {
   // The chapter title waits in the middle, then shrinks into the corner and becomes the label under the screen.
   const c = film.chapters.findLast(x => t >= x.start - .1) ?? film.chapters[0], n = film.chapters.indexOf(c);
   if (labelText !== c.title) { labelText = c.title; $('#label').textContent = c.title; labelW = $('#label').offsetWidth; dirty = true; $('#title p').textContent = c.sub; }
-  const enter = (t - c.start) / .9, shrink = both((t - c.open + .55) / 1.15), leave = (t - c.end) / .5, size = mix(1, .3, shrink);
+  const enter = (t - c.start - .3) / .8, shrink = both((t - c.open + .55) / 1.15), leave = (t - c.end) / .5, size = mix(1, .3, shrink);
   const outro = n === film.chapters.length - 1 ? soft((t - c.views.at(-1).start + .4) / .6) : 0;
   const lx = mix(960 - labelW / 2, 160, shrink), ly = mix(450, 963, shrink) + 46 * (1 - out(enter)) * (1 - shrink);
   set($('#label'), { transform: `translate(${r(lx)}px,${r(ly - 20 * soft(leave))}px) scale(${r(size)})`, opacity: r(soft(enter * 1.4) * (1 - soft(leave)) * (1 - outro)), color: `color-mix(in oklch, oklch(97% .012 195), oklch(84% .05 195) ${Math.round(shrink * 100)}%)` });
-  const sub = soft((t - c.start - .3) / .7) * (1 - soft((t - c.open + .6) / .45));
-  set($('#title p'), { opacity: r(sub), transform: `translateY(${r(26 * (1 - out((t - c.start - .3) / 1)))}px)` });
+  const sub = soft((t - c.start - .55) / .7) * (1 - soft((t - c.open + .6) / .45));
+  set($('#title p'), { opacity: r(sub), transform: `translateY(${r(26 * (1 - out((t - c.start - .55) / 1)))}px)` });
   const no = n; // the opening is not numbered
   set($('#part'), { text: no ? `Part ${no} of ${film.chapters.length - 1}` : 'Made-up sample data', opacity: r(soft((t - c.open) / .6) * (1 - soft(leave)) * (1 - outro)) });
 
