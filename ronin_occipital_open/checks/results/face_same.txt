@@ -1,0 +1,16 @@
+old parts: ['Brow', 'Cable_Clip', 'Crank_Cap', 'Crank_Cap_2', 'Crank_Left', 'Crank_Right', 'Crown_Left', 'Crown_Right', 'Electronics_Tray', 'Fan_Seat_Left', 'Fan_Seat_Right', 'Glasses_Guide', 'Glasses_Guide_2', 'Jaw', 'Link_Guide_Left', 'Link_Guide_Right', 'Link_Servo', 'Link_Servo_2', 'Mount_Left', 'Mount_Right', 'Nape', 'Pin', 'Pod_Left', 'Pod_Right', 'Push_Rod', 'Push_Rod_2', 'Rail', 'Rail_2', 'Rear', 'Servo_Arm_Left', 'Servo_Arm_Right', 'Servo_Frame_Left', 'Servo_Frame_Right', 'Servo_Plate_Left', 'Servo_Plate_Right', 'Side_Left', 'Side_Right', 'Strap_Anchor_Left', 'Strap_Anchor_Right', 'Tab_Left', 'Tab_Right']
+Jaw          old 193.2 cm3, new 193.2 cm3; 0.00 % of the surface points moved: x 33..91 F 95..154 z -86..-5
+Brow         old 28.3 cm3, new 28.2 cm3; 0.00 % of the surface points moved
+Pod_Left     old 9.7 cm3, new 10.1 cm3; 2.64 % of the surface points moved: x 110..114 F 64..80 z 30..67
+Pod_Right    old 9.7 cm3, new 10.1 cm3; 2.65 % of the surface points moved: x -114..-110 F 64..80 z 30..67
+Tab_Left     old 1.2 cm3, new 1.2 cm3; 0.00 % of the surface points moved
+Tab_Right    old 1.2 cm3, new 1.2 cm3; 0.00 % of the surface points moved
+Mount_Left   old 18.3 cm3, new 18.3 cm3; 0.00 % of the surface points moved
+Mount_Right  old 18.3 cm3, new 18.3 cm3; 0.00 % of the surface points moved
+front view: 0.15 % of the helmet looks different (more than 12 of 255 grey steps)
+  where: across -129..129 mm, height -140..179 mm
+outline from the front: 0.003 % of the silhouette differs
+outline from the side: 0.388 % of the silhouette differs
+outline from the back: 0.002 % of the silhouette differs
+old outside size 261.3 x 299.6 x 315.6 mm
+new outside size 261.3 x 299.6 x 315.6 mm

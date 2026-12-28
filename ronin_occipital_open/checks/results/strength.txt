@@ -1,0 +1,14 @@
+PLA gives way at about 45 MPa along the layers, 20 across them
+  back piece pulled back, 100 N on the two studs               3.5 MPa along the layers,  1.5 across them, moves 0.13 mm
+  back piece lifted, 100 N on the two studs                    3.9 MPa along the layers,  1.5 across them, moves 0.13 mm
+  strip pulled outwards, 50 N on one stud                      9.3 MPa along the layers,  3.0 across them, moves 0.55 mm
+  red slide, 50 N on its lip                                   4.0 MPa along the layers,  1.8 across them, moves 0.02 mm
+  knee, strip side, 50 N on the hinge screws                   0.7 MPa along the layers,  0.2 across them, moves 0.00 mm
+  knee, rear side, 50 N on the hinge screws                    0.8 MPa along the layers,  0.2 across them, moves 0.00 mm
+  upper arm pushed sideways, 10 N at its end                   9.1 MPa along the layers,  0.6 across them, moves 1.55 mm
+  lower arm pushed sideways, 10 N at its end                  11.4 MPa along the layers,  0.6 across them, moves 2.05 mm
+  front bracket, 50 N along each arm                           2.2 MPa along the layers,  1.4 across them, moves 0.02 mm
+  rear bracket, 50 N along each arm                            1.6 MPa along the layers,  1.1 across them, moves 0.00 mm
+back piece with strips, screws and springs: 354 g if solid.  Weight turning the arms back down, both sides together (N mm): {1: 111, 5: 148, 10: 185, 16: 202, 22: 195, 27: 177, 31.7: 155}
+click finger: 22.1 N per mm; pushed out 0.55 mm it presses with 12.2 N, stress 23 MPa
+  holds about 365 N mm on both sides together (notch flank 45 degrees, friction 0.25), needed 155

@@ -1,0 +1,539 @@
+{
+ "arm": {
+  "A1": [
+   -35.1,
+   71.1
+  ],
+  "B1": [
+   -64.5,
+   19.6
+  ],
+  "A2": [
+   -30.9,
+   55.9
+  ],
+  "B2": [
+   -58.1,
+   -2.4
+  ],
+  "OPEN": 32.0,
+  "HALF": 5.0,
+  "X": [
+   84.0,
+   90.0
+  ],
+  "PAD": 90.4,
+  "BORE": 1.65,
+  "NUT": 93.2,
+  "DISC": 9.0,
+  "NOTCH": 0.55,
+  "PSI": 76.0,
+  "FINGER": [
+   13.0,
+   2.4
+  ]
+ },
+ "knee": {
+  "P0": [
+   99.6,
+   -51.25,
+   0.0
+  ],
+  "P1": [
+   102.3,
+   -51.25,
+   60.0
+  ],
+  "RAD": 3.9,
+  "REAR": [
+   [
+    0.0,
+    10.0
+   ],
+   [
+    44.0,
+    54.0
+   ]
+  ],
+  "STRIP": [
+   10.4,
+   43.6
+  ],
+  "FLARE": 20.0
+ },
+ "lock": {
+  "P": [
+   97.8,
+   -11.0,
+   -30.5
+  ],
+  "TILT": 13.0,
+  "NECK": 4.0,
+  "HEAD": 6.2,
+  "HOLE": 6.7,
+  "SLOT": 4.25,
+  "TRAVEL": 4.6
+ },
+ "parts": {
+  "Brow": {
+   "file": "Brow.stl",
+   "count": 1,
+   "size": [
+    232.8,
+    78.2,
+    46.2
+   ],
+   "cm3": 28.25
+  },
+  "Crown_Left": {
+   "file": "Crown_Left.stl",
+   "count": 1,
+   "size": [
+    164.3,
+    44.4,
+    108.2
+   ],
+   "cm3": 57.64
+  },
+  "Crown_Right": {
+   "file": "Crown_Right.stl",
+   "count": 1,
+   "size": [
+    164.3,
+    44.4,
+    108.2
+   ],
+   "cm3": 57.64
+  },
+  "Door_Back": {
+   "file": "Door_Back.stl",
+   "count": 1,
+   "size": [
+    214.0,
+    75.2,
+    144.3
+   ],
+   "cm3": 103.55
+  },
+  "Door_Nape": {
+   "file": "Door_Nape.stl",
+   "count": 1,
+   "size": [
+    216.0,
+    77.2,
+    48.8
+   ],
+   "cm3": 41.37
+  },
+  "Door_Top": {
+   "file": "Door_Top.stl",
+   "count": 1,
+   "size": [
+    136.7,
+    35.6,
+    38.3
+   ],
+   "cm3": 17.67
+  },
+  "Jaw": {
+   "file": "Jaw.stl",
+   "count": 1,
+   "size": [
+    241.2,
+    170.9,
+    169.6
+   ],
+   "cm3": 193.2
+  },
+  "Mount_Left": {
+   "file": "Mount_Left.stl",
+   "count": 1,
+   "size": [
+    59.8,
+    89.5,
+    60.5
+   ],
+   "cm3": 18.34
+  },
+  "Mount_Right": {
+   "file": "Mount_Right.stl",
+   "count": 1,
+   "size": [
+    59.8,
+    89.5,
+    60.5
+   ],
+   "cm3": 18.34
+  },
+  "Pod_Left": {
+   "file": "Pod_Left.stl",
+   "count": 1,
+   "size": [
+    19.2,
+    62.6,
+    51.8
+   ],
+   "cm3": 10.14
+  },
+  "Pod_Right": {
+   "file": "Pod_Right.stl",
+   "count": 1,
+   "size": [
+    19.2,
+    62.6,
+    51.8
+   ],
+   "cm3": 10.13
+  },
+  "Side_Left": {
+   "file": "Side_Left.stl",
+   "count": 1,
+   "size": [
+    126.8,
+    199.2,
+    164.3
+   ],
+   "cm3": 103.71
+  },
+  "Side_Right": {
+   "file": "Side_Right.stl",
+   "count": 1,
+   "size": [
+    126.8,
+    199.2,
+    164.3
+   ],
+   "cm3": 103.71
+  },
+  "Strip_Left": {
+   "file": "Strip_Left.stl",
+   "count": 1,
+   "size": [
+    43.0,
+    135.1,
+    62.3
+   ],
+   "cm3": 16.79
+  },
+  "Strip_Right": {
+   "file": "Strip_Right.stl",
+   "count": 1,
+   "size": [
+    43.0,
+    135.1,
+    62.3
+   ],
+   "cm3": 16.79
+  },
+  "Tab_Left": {
+   "file": "Tab_Left.stl",
+   "count": 1,
+   "size": [
+    12.2,
+    19.4,
+    21.5
+   ],
+   "cm3": 1.17
+  },
+  "Tab_Right": {
+   "file": "Tab_Right.stl",
+   "count": 1,
+   "size": [
+    12.2,
+    19.4,
+    21.5
+   ],
+   "cm3": 1.17
+  },
+  "Arm_Upper_Left": {
+   "file": "Arm_Upper_Left.stl",
+   "count": 1,
+   "size": [
+    42.1,
+    65.5,
+    6.0
+   ],
+   "cm3": 4.45
+  },
+  "Arm_Lower_Left": {
+   "file": "Arm_Lower_Left.stl",
+   "count": 1,
+   "size": [
+    37.2,
+    68.3,
+    6.0
+   ],
+   "cm3": 4.18
+  },
+  "Arm_Upper_Right": {
+   "file": "Arm_Upper_Right.stl",
+   "count": 1,
+   "size": [
+    42.1,
+    65.5,
+    6.0
+   ],
+   "cm3": 4.45
+  },
+  "Arm_Lower_Right": {
+   "file": "Arm_Lower_Right.stl",
+   "count": 1,
+   "size": [
+    37.2,
+    68.3,
+    6.0
+   ],
+   "cm3": 4.18
+  },
+  "Arm_Base_Left": {
+   "file": "Arm_Base_Left.stl",
+   "count": 1,
+   "size": [
+    39.0,
+    52.0,
+    35.1
+   ],
+   "cm3": 13.73
+  },
+  "Arm_Base_Right": {
+   "file": "Arm_Base_Right.stl",
+   "count": 1,
+   "size": [
+    39.0,
+    52.0,
+    35.1
+   ],
+   "cm3": 13.73
+  },
+  "Knee_Rear_Left": {
+   "file": "Knee_Rear_Left.stl",
+   "count": 1,
+   "size": [
+    37.7,
+    31.7,
+    74.2
+   ],
+   "cm3": 9.6
+  },
+  "Knee_Rear_Right": {
+   "file": "Knee_Rear_Right.stl",
+   "count": 1,
+   "size": [
+    37.7,
+    31.7,
+    74.2
+   ],
+   "cm3": 9.6
+  },
+  "Knee_Strip_Left": {
+   "file": "Knee_Strip_Left.stl",
+   "count": 1,
+   "size": [
+    16.0,
+    25.2,
+    33.5
+   ],
+   "cm3": 4.34
+  },
+  "Knee_Strip_Right": {
+   "file": "Knee_Strip_Right.stl",
+   "count": 1,
+   "size": [
+    16.0,
+    25.2,
+    33.5
+   ],
+   "cm3": 4.34
+  },
+  "Stud_Arm_Left": {
+   "file": "Stud_Arm_Left.stl",
+   "count": 1,
+   "size": [
+    27.2,
+    61.7,
+    38.0
+   ],
+   "cm3": 11.99
+  },
+  "Stud_Arm_Right": {
+   "file": "Stud_Arm_Right.stl",
+   "count": 1,
+   "size": [
+    27.2,
+    61.7,
+    38.0
+   ],
+   "cm3": 11.99
+  },
+  "Lock_Body_Left": {
+   "file": "Lock_Body_Left.stl",
+   "count": 1,
+   "size": [
+    31.0,
+    44.3,
+    13.8
+   ],
+   "cm3": 9.2
+  },
+  "Lock_Body_Right": {
+   "file": "Lock_Body_Right.stl",
+   "count": 1,
+   "size": [
+    31.0,
+    44.3,
+    13.8
+   ],
+   "cm3": 9.2
+  },
+  "Lock_Cover_Left": {
+   "file": "Lock_Cover_Left.stl",
+   "count": 1,
+   "size": [
+    31.0,
+    44.5,
+    4.0
+   ],
+   "cm3": 3.94
+  },
+  "Lock_Cover_Right": {
+   "file": "Lock_Cover_Right.stl",
+   "count": 1,
+   "size": [
+    31.0,
+    44.5,
+    4.0
+   ],
+   "cm3": 3.94
+  },
+  "Lock_Slide_Left": {
+   "file": "Lock_Slide_Left.stl",
+   "count": 1,
+   "size": [
+    19.2,
+    60.0,
+    3.8
+   ],
+   "cm3": 2.16
+  },
+  "Lock_Slide_Right": {
+   "file": "Lock_Slide_Right.stl",
+   "count": 1,
+   "size": [
+    19.2,
+    60.0,
+    3.8
+   ],
+   "cm3": 2.16
+  },
+  "Face_Spacer": {
+   "file": "Face_Spacer_x2.stl",
+   "count": 2,
+   "size": [
+    35.5,
+    11.5,
+    4.0
+   ],
+   "cm3": 1.24
+  },
+  "Chin_Cradle": {
+   "file": "Chin_Cradle.stl",
+   "count": 1,
+   "size": [
+    171.2,
+    37.0,
+    28.0
+   ],
+   "cm3": 38.45
+  },
+  "Chin_Mount_Left": {
+   "file": "Chin_Mount_Left.stl",
+   "count": 1,
+   "size": [
+    24.0,
+    38.0,
+    17.6
+   ],
+   "cm3": 9.46
+  },
+  "Chin_Mount_Right": {
+   "file": "Chin_Mount_Right.stl",
+   "count": 1,
+   "size": [
+    24.0,
+    38.0,
+    17.6
+   ],
+   "cm3": 9.46
+  },
+  "Nape_Shelf": {
+   "file": "Nape_Shelf.stl",
+   "count": 1,
+   "size": [
+    88.0,
+    39.7,
+    29.7
+   ],
+   "cm3": 6.76
+  },
+  "Glasses_Guide": {
+   "file": "Glasses_Guide_x2.stl",
+   "count": 2,
+   "size": [
+    24.3,
+    20.8,
+    15.0
+   ],
+   "cm3": 4.45
+  },
+  "Fan_Seat_Left": {
+   "file": "Fan_Seat_Left.stl",
+   "count": 1,
+   "size": [
+    36.9,
+    36.9,
+    10.1
+   ],
+   "cm3": 5.19
+  },
+  "Fan_Seat_Right": {
+   "file": "Fan_Seat_Right.stl",
+   "count": 1,
+   "size": [
+    36.9,
+    36.9,
+    10.1
+   ],
+   "cm3": 5.19
+  },
+  "Rail": {
+   "file": "Rail_x2.stl",
+   "count": 2,
+   "size": [
+    75.9,
+    25.6,
+    7.6
+   ],
+   "cm3": 7.36
+  },
+  "Pin": {
+   "file": "Pin_x26.stl",
+   "count": 26,
+   "size": [
+    4.0,
+    9.4,
+    3.4
+   ],
+   "cm3": 0.11
+  },
+  "Cable_Clip": {
+   "file": "Cable_Clip_x10.stl",
+   "count": 10,
+   "size": [
+    11.0,
+    8.6,
+    8.0
+   ],
+   "cm3": 0.43
+  }
+ }
+}

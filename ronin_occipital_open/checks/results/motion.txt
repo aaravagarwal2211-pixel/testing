@@ -1,0 +1,27 @@
+shut, parts overlapping:                                     none
+28 positions checked
+tab NOT pulled, strip pushed out 0.3 degrees: still free play
+tab NOT pulled, strip pushed out 0.6 degrees: held {'Stud_Arm_Left x Lock_Slide_Left': 4.6}
+tab NOT pulled, strip pushed out 1.0 degrees: held {'Stud_Arm_Left x Lock_Slide_Left': 13.4}
+tab NOT pulled, strip pushed out 2.0 degrees: held {'Stud_Arm_Left x Lock_Slide_Left': 35.5}
+strips shut, back pulled open 0.1 degrees (0.3 mm at the arms): held {'Stud_Arm_Left x Lock_Slide_Left': 0.7}
+strips shut, back pulled open 0.2 degrees (0.6 mm at the arms): held {'Strip_Left x Stud_Arm_Left': 1.1, 'Stud_Arm_Left x Lock_Body_Left': 0.7, 'Stud_Arm_Left x Lock_Slide_Left': 4.8}
+strips shut, back pulled open 0.3 degrees (1.0 mm at the arms): held {'Strip_Left x Stud_Arm_Left': 8.4, 'Stud_Arm_Left x Lock_Body_Left': 4.4, 'Stud_Arm_Left x Lock_Cover_Left': 2.5, 'Stud_Arm_Left x Lock_Slide_Left': 10.1}
+strips shut, back pulled open 0.5 degrees (1.6 mm at the arms): held {'Strip_Left x Stud_Arm_Left': 21.9, 'Stud_Arm_Left x Lock_Body_Left': 14.9, 'Stud_Arm_Left x Lock_Cover_Left': 24.9, 'Stud_Arm_Left x Lock_Slide_Left': 27.6}
+strips shut, back pulled open 1.0 degrees (3.3 mm at the arms): held {'Strip_Left x Stud_Arm_Left': 18.5, 'Stud_Arm_Left x Lock_Body_Left': 50.4, 'Stud_Arm_Left x Lock_Cover_Left': 89.5, 'Stud_Arm_Left x Lock_Slide_Left': 80.7}
+past the end, tip 32.7: free
+past the end, tip 33.5: free
+past the end, tip 34.5: touches {'Arm_Upper_Left x Arm_Lower_Left': 2.9}
+past the end, tip 36.0: touches {'Arm_Upper_Left x Arm_Lower_Left': 45.1}
+smallest gap on the way Arm_Upper_Left   Arm_Lower_Left   0.81 mm
+smallest gap on the way Arm_Upper_Left   Arm_Base_Left    0.40 mm
+smallest gap on the way Arm_Lower_Left   Arm_Base_Left    0.40 mm
+smallest gap on the way Arm_Upper_Left   Knee_Rear_Left   0.35 mm
+smallest gap on the way Arm_Lower_Left   Knee_Rear_Left   0.35 mm
+smallest gap on the way Arm_Upper_Left   Side_Left        4.00 mm
+smallest gap on the way Arm_Lower_Left   Side_Left        4.00 mm
+smallest gap on the way Arm_Lower_Left   Strip_Left       4.00 mm
+smallest gap on the way Door_Back        Side_Left        0.25 mm
+smallest gap on the way Strip_Left       Side_Left        4.00 mm
+strips must be out at least (tip, degrees): [(1, np.int64(12)), (3, np.int64(12)), (6, np.int64(12)), (10, np.int64(0)), (15, np.int64(0)), (20, np.int64(0)), (26, np.int64(0)), (32.0, np.int64(0))]
+PROBLEMS: 0

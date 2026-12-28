@@ -1,0 +1,25 @@
+comes off: ['Door_Back', 'Door_Nape', 'Door_Top', 'Nape_Shelf']
+straight back             0.5 mm: free
+straight back             1.0 mm: free
+straight back             2.0 mm: free
+straight back             4.0 mm: free
+straight back             8.0 mm: free
+straight back            15.0 mm: free
+straight back            30.0 mm: free
+straight back            60.0 mm: free
+back and a little up      0.5 mm: free
+back and a little up      1.0 mm: {'Door_Nape x Strip_Left': 0.7, 'Door_Nape x Strip_Right': 0.7, 'Door_Nape x Knee_Rear_Left': 3.4, 'Door_Nape x Knee_Rear_Right': 3.4}
+back and a little up      2.0 mm: {'Door_Back x Knee_Rear_Left': 0.5, 'Door_Back x Knee_Rear_Right': 0.5, 'Door_Nape x Strip_Left': 4.7, 'Door_Nape x Strip_Right': 4.7, 'Door_Nape x Knee_Rear_Left': 10.8, 'Door_Nape x Knee_Rear_Right': 10.7}
+back and a little up      4.0 mm: {'Door_Nape x Strip_Left': 17.5, 'Door_Nape x Strip_Right': 17.4, 'Door_Nape x Knee_Rear_Left': 59.0, 'Door_Nape x Knee_Rear_Right': 58.8}
+back and a little up      8.0 mm: {'Door_Nape x Strip_Left': 22.7, 'Door_Nape x Strip_Right': 22.4, 'Door_Nape x Knee_Rear_Left': 170.5, 'Door_Nape x Knee_Rear_Right': 169.8}
+back and a little up     15.0 mm: {'Door_Nape x Knee_Rear_Left': 82.8, 'Door_Nape x Knee_Rear_Right': 83.0}
+back and a little up     30.0 mm: free
+back and a little up     60.0 mm: free
+back and a little down    0.5 mm: free
+back and a little down    1.0 mm: free
+back and a little down    2.0 mm: free
+back and a little down    4.0 mm: free
+back and a little down    8.0 mm: free
+back and a little down   15.0 mm: free
+back and a little down   30.0 mm: free
+back and a little down   60.0 mm: free
