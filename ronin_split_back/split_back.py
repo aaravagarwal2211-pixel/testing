@@ -421,13 +421,16 @@ def brow_seal(O):
 def make(say=lambda *a: None):
     O = base(); mend(O); say('front'); r, s = shells(O); O['Rear_Left'] = [r, None, 1]; pair(O, 'Strip', s, [0, -.719, -.695]); say('shells'); knee(O); locks(O); stud(O); say('hinges and locks'); lips(O); tray(O); say('recess'); arms(O); say('bands'); rear_parts(O); nape(O); say('back piece'); W.chin(O); T = dict(O); W.supports(T); O['Face_Spacer'] = T['Face_Spacer']; plugs(O); ribbed_trim(O); soft(O); metal(O); front_screws(O); brow_seal(O); say('soft parts and screws'); return {k: v for k, v in O.items() if not k.startswith('_')}
 FRONT = ('Jaw', 'Side_L', 'Side_R', 'Crown_L', 'Crown_R', 'Brow', 'Mount', 'Pod', 'Tab')          # old shapes with many small triangles: a file 0.02 mm coarser is half as big
+def as_written(q):
+    """the part as its file will hold it: rounding the corners can leave flat slivers hanging on an edge; they are left out"""
+    V, T = R.arrays(q); u, i = np.unique(V.astype(np.float32), axis=0, return_inverse=True); k = mf.Manifold(mf.Mesh(u, i.reshape(-1)[T].astype(np.uint32))).decompose(); return q if len(k) == 1 else max(k, key=lambda a: a.volume())
 if __name__ == '__main__':
     t0 = time.time(); say = lambda *q: print('%5.0fs' % (time.time() - t0), *q, flush=True); O = make(say); out = os.path.join(HERE, 'print_parts'); os.makedirs(out, exist_ok=True); os.makedirs(os.path.join(HERE, 'checks'), exist_ok=True)
     for f in os.listdir(out): os.remove(os.path.join(out, f))
     ix = {}
     for k, (m, up, n) in O.items():
         if k.startswith(('Soft_', 'Metal_')): continue
-        m = O[k][0] = Q.clean(m); assert m.volume() > 0, k + ' is empty'; q = Q.laid(m, up); b = q.bounding_box(); f = k + ('_x%d' % n if n > 1 else '') + '.stl'; Q.write_stl(os.path.join(out, f), q.simplify(.02 if k.startswith(FRONT) else .006))
+        m = O[k][0] = Q.clean(m); assert m.volume() > 0, k + ' is empty'; q = Q.laid(m, up); b = q.bounding_box(); f = k + ('_x%d' % n if n > 1 else '') + '.stl'; Q.write_stl(os.path.join(out, f), as_written(q.simplify(.02 if k.startswith(FRONT) else .006)))
         ix[k] = dict(file=f, count=n, size=[round(b[3] - b[0], 1), round(b[4] - b[1], 1), round(b[5], 1)], cm3=round(q.volume() / 1000, 2)); print('%-20s x%-2d %6.1f x %6.1f x %6.1f  %7.1f cm3  pieces %d %s' % (k, n, *ix[k]['size'], q.volume() / 1000, len(q.decompose()), '' if max(ix[k]['size']) <= 250 else 'TOO LARGE'))
     json.dump(dict(link=LINK, knee=KNEE, lock=LOCK, parts=ix), open(os.path.join(out, 'parts_index.json'), 'w'), indent=1)
     pickle.dump({k: (*R.arrays(m), up, n) for k, (m, up, n) in O.items()}, open(os.path.join(HERE, 'checks', 'parts.pkl'), 'wb'), 4); say('written')

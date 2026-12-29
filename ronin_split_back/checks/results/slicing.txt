@@ -57,7 +57,7 @@ Stud_Base_Right                       2.0 g, supports   0.0, brim  0.0, 6m 46s  
 Tab_Left                              1.2 g, supports   0.0, brim  0.0, 10m 2s   (2s)
 Tab_Right                             1.2 g, supports   0.0, brim  0.0, 10m 2s   (2s)
 Tray_Left                            28.6 g, supports   4.1, brim  0.0, 2h 6m 2s   (6s)
-Tray_Right                           29.3 g, supports   4.8, brim  0.0, 2h 6m 41s   (7s)
+Tray_Right                           29.3 g, supports   4.8, brim  0.0, 2h 6m 40s   (7s)
 Vent                                  1.6 g, supports   0.2, brim  0.0, 11m 24s   (1s)
 Vent_Slot_Left                        0.2 g, supports   0.0, brim  0.0, 2m 41s   (0s)
 Vent_Slot_Right                       0.2 g, supports   0.0, brim  0.0, 2m 41s   (0s)
