@@ -1,0 +1,18 @@
+{'Soft_Seal_Crown': 2.0, 'Soft_Seal_Tray_Left': 0.8, 'Soft_Seal_Tray_Right': 0.8, 'Soft_Rear_Trim': 1.2, 'Soft_Strip_Trim_Left': 1.7, 'Soft_Strip_Trim_Right': 1.7, 'Soft_Nape': 44.6, 'Soft_Rear_Pad_Left': 22.5, 'Soft_Rear_Pad_Right': 22.5, 'Soft_Strip_Pad_Left': 6.9, 'Soft_Strip_Pad_Right': 6.9, 'Soft_Pad_Cheek_Left': 38.9, 'Soft_Pad_Cheek_Right': 38.9, 'Soft_Pad_Crown': 63.1, 'Soft_Seal_Brow': 11.5}
+shut free
+pull free
+out 2 free
+out 5 free
+out 10 free
+out 16 free
+out 15 free
+tip 0.5 free
+tip 1 free
+tip 2 free
+tip 4 free
+tip 7 free
+tip 11 free
+tip 16 free
+tip 22 free
+tip 28 free
+tip 33 free

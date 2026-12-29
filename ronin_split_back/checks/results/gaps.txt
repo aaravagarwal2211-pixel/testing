@@ -1,0 +1,13 @@
+width of the lines on the outside, mm (hard parts, left half; the right half is its mirror image)
+a quarter of a millimetre under the surface
+  back piece against the front shell (crown and side)  mostly 0.56, nineteen of twenty places below 0.64, widest 0.86 at [70, -52, 136]
+  strip against the front shell                        mostly 0.30, nineteen of twenty places below 0.33, widest 0.45 at [117, -30, 37]
+  hinge line between back piece and strip              mostly 0.32, nineteen of twenty places below 0.36, widest 0.38 at [115, -34, 31]
+  there the face's own old groove runs into the line   mostly 0.30, nineteen of twenty places below 0.31, widest 0.41 at [121, 23, -18]
+  there a shallow old crease (0.4 mm deep) does        mostly 0.32, nineteen of twenty places below 1.72, widest 1.72 at [115, -36, 45]
+half a millimetre under the surface
+  back piece against the front shell (crown and side)  mostly 0.33, nineteen of twenty places below 0.39, widest 0.62 at [69, -52, 136]
+  strip against the front shell                        mostly 0.30, nineteen of twenty places below 0.32, widest 0.34 at [108, 57, -53]
+  hinge line between back piece and strip              mostly 0.11, nineteen of twenty places below 0.14, widest 0.25 at [101, -53, 2]
+  there the face's own old groove runs into the line   mostly 0.30, nineteen of twenty places below 0.31, widest 0.41 at [121, 23, -18]
+  there a shallow old crease (0.4 mm deep) does        mostly 0.32, nineteen of twenty places below 0.32, widest 0.32 at [114, -38, 46]

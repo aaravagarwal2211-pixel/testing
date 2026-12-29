@@ -1,0 +1,18 @@
+tipped  0.00, strips out  8.0: nothing scrapes
+tipped  0.00, strips out 15.0: nothing scrapes
+tipped  0.25, strips out 15.0: nothing scrapes
+tipped  0.50, strips out 15.0: nothing scrapes
+tipped  1.00, strips out 15.0: nothing scrapes
+tipped  1.50, strips out 15.0: nothing scrapes
+tipped  2.00, strips out 15.0: nothing scrapes
+tipped  3.00, strips out 15.0: nothing scrapes
+tipped  4.00, strips out 15.0: nothing scrapes
+tipped  6.00, strips out 15.0: nothing scrapes
+tipped  9.00, strips out 15.0: nothing scrapes
+tipped 12.00, strips out 15.0: nothing scrapes
+tipped 16.00, strips out 15.0: nothing scrapes
+tipped 20.00, strips out 15.0: nothing scrapes
+tipped 25.00, strips out 15.0: nothing scrapes
+tipped 30.00, strips out 15.0: nothing scrapes
+tipped 33.00, strips out 15.0: nothing scrapes
+0 of 17 positions scrape with 0.4 mm of play

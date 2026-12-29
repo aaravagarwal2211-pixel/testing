@@ -1,0 +1,39 @@
+step                                               n  way in hex key                          nut goes in
+bench: long hinge screw M3 x 50                    1  free   long arm                         from the side              ok
+bench: side band on the hinge, M3 x 12             1  free   long arm                         from behind                ok
+bench: middle bands to the crown bracket, M3 x 25  1  free   long arm                         from the side              ok
+bench: middle bands to the back bracket, M3 x 25   1  free   long arm                         from the side              ok
+bench: stud M5 x 20 in its base, flat nut          1  free   long arm                         from behind                ok
+stud on the recess: washer and lock nut M5         1  free   long arm                         from behind                ok
+stud base on the recess, M3 x 10                   2  free   long arm                         from behind                ok
+crown bracket to the rim, M3 x 8                   2  free   long arm                         -                          ok
+side brackets to the rim, M3 x 10                  1  free   long arm                         -                          ok
+side bands to the front shell, M3 x 30             1  free   long arm                         from behind                ok
+back piece to its bracket, M3 x 12                 3  free   long arm                         from behind                ok
+back piece to the hinges, M3 x 12                  2  free   long arm                         from behind                ok
+strips to the hinges, M3 x 12                      2  free   long arm                         from behind                ok
+lock cover, M3 x 6                                 4  free   long arm                         -                          ok
+small screw beside the button, M3 x 8              1  free   long arm                         -                          ok
+
+part                                               way in     pushed in towards (left, front, up)
+strip half of the hinge into the other half        free       [-0.88  0.44  0.2 ]      ok
+side band on the hinge                             free       [ 1. -0. -0.]            ok
+middle band into the crown bracket                 free       [-0.  1. -0.]            ok
+middle band into the back bracket                  free       [-0. -1. -0.]            ok
+recess into the front shell                        free       [0.74 0.63 0.26]         ok
+guide on the recess                                free       [-1. -0. -0.]            ok
+stud base on the recess                            free       [-0.88  0.44  0.2 ]      ok
+side bracket into the front shell                  free       [ 1. -0. -0.]            ok
+crown bracket under the crown                      free       [-0. -0.  1.]            ok
+round cap                                          free       [-1. -0. -0.]            ok
+grille into the back piece                         free       [-0. -1. -0.]            ok
+back bracket into the back piece                   free       [-0. -1. -0.]            ok
+nape shelf into the back piece                     free       [-0. -1. -0.]            ok
+black corner into the back piece                   free       [-0.  1. -0.]            ok
+hinge with side band into the back piece           free       [-0. -1. -0.]            ok
+finished strip on its hinge                        free       [-1. -0. -0.]            ok
+lock body into the strip                           free       [ 1. -0. -0.]            ok
+red slide into the lock                            free       [ 0.89 -0.11 -0.45]      ok
+lock cover                                         free       [ 0.88 -0.44 -0.2 ]      ok
+round button                                       free       [-1. -0. -0.]            ok
+PROBLEMS: 0   (15 s)

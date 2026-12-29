@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ronin helmet in 3D</title>
+<meta name="claude:search" content="An interactive 3D model of a costume helmet in the Ronin style whose back opens in the manner of a rear-entry motorcycle helmet. Drag to turn it, move a slider or press a button to open and shut it, look inside at the bands, hinges and locks, take it apart, and tap a part for its name and print file. Dark carbon-look helmet with red pull tabs on a plain light or dark ground. A 3D viewer, mechanism demo and exploded view.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f8,#363b42);--low:light-dark(#d5d9de,#59616b);--ink:light-dark(#17191c,#f6f7f8);--soft:light-dark(#555b63,#d9dde2);--line:light-dark(#b9bfc7,#818a95);--card:light-dark(#ffffff,#2a2e33);--red:light-dark(#c01f17,#ff6a5e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:linear-gradient(var(--bg),var(--low));color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow:hidden}
+header{padding:14px max(5vw,16px) 0;min-height:100px}
+h1{margin:0;font:600 clamp(21px,4vw,34px)/1.05 "Barlow Semi Condensed",Barlow,system-ui,sans-serif}
+#say{margin:6px 0 0;font-size:18px;font-weight:500}
+#part{margin:0;color:var(--soft);min-height:1.45em}
+#stage{position:relative;overflow:hidden;touch-action:none;cursor:grab}
+#stage:active{cursor:grabbing}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;stroke:var(--ink);stroke-width:1.5}
+.tag{z-index:2}
+#wait{position:absolute;inset:0;display:grid;place-content:center;gap:10px;text-align:center}
+#wait i{display:block;width:min(260px,60vw);height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+#wait b{display:block;height:100%;width:0;background:var(--red)}
+.tag{position:absolute;left:0;top:0;pointer-events:none;font-size:15px;font-weight:500;white-space:nowrap}
+.tag span{position:absolute;left:0;top:0;height:28px;line-height:24px;padding:1px 8px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+.tag::before{content:"";position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--card);border:2px solid var(--ink)}
+form{margin:0;padding:6px max(5vw,16px) max(12px,env(safe-area-inset-bottom,0px));display:grid;gap:8px;justify-items:center}
+form>div{width:min(860px,100%);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+button{font:500 16px/1 Barlow,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#go{background:var(--red);border-color:var(--red);color:light-dark(#fff,#1a0503);min-width:104px;font-weight:600}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+label{display:grid;gap:0;color:var(--soft);font-size:14px}
+label.wide{flex:1 1 190px}
+input[type=range]{width:100%;height:30px;margin:0;accent-color:var(--red);cursor:pointer}
+.marks{display:grid;grid-template-columns:14fr 29fr 57fr;font-size:14px;color:var(--soft);text-align:center;padding:0 8px}
+.marks span{border-top:2px solid var(--line);margin:0 2px;padding-top:2px}
+#apartbox{flex:1 1 180px;grid-template-columns:auto 1fr;gap:10px;align-items:center;font-size:16px;color:var(--ink)}
+footer{width:min(860px,100%);font-size:13px;color:var(--soft)}
+footer a{color:inherit}
+@media(max-width:560px){header{min-height:92px;padding-top:12px}#part{min-height:2.9em}button{padding:0 12px}footer{line-height:1.3}}
+</style>
+</head>
+<body>
+<header>
+<h1>Ronin helmet, opens at the back</h1>
+<p id="say" aria-live="polite">Shut</p>
+<p id="part">Drag to turn it. Tap a part to see its name.</p>
+</header>
+<main id="stage"><svg id="lines" style="display:none"></svg><div id="wait"><span>Loading the model</span><i><b id="bar"></b></i></div></main>
+<form id="dock">
+<div><button type="button" id="go">Open</button><label class="wide" for="open"><input type="range" id="open" min="0" max="1000" value="0" aria-label="Shut to open"><span class="marks"><span>tabs</span><span>strips</span><span>back piece</span></span></label></div>
+<div><button type="button" id="inside" aria-pressed="false">See inside</button><button type="button" id="plain" aria-pressed="false">Plain print</button><button type="button" id="turn">Next view</button><label id="apartbox" for="apart">Take apart<input type="range" id="apart" min="0" max="1000" value="0"></label></div>
+<footer>Costume model. Not a protective or road helmet. Outer shape after “Devtac Ronin Respirator Helmet” by <a href="https://sketchfab.com/j87872776">Just/SDA</a>, CC BY 4.0, changed.</footer>
+</form>
+<!--SCRIPT-->
+</body>
+</html>
