@@ -135,7 +135,7 @@ Keep the strips out while the back moves, or they catch on the front. Do not car
 | Joints loose by 0.4 mm in any direction | still nothing scrapes on the way up |
 | Tabs not pulled | the strip is held after 0.2 degrees, the back piece within about 1 mm |
 | Pushed too far | strips stop at 17 to 18 degrees, the back at 34 |
-| Width of the lines | back piece to front mostly 0.33 mm, widest 0.62. Strips to front 0.30, widest 0.34. Hinge line 0.32. The edge of the back piece is slightly rounded, so right at the surface its line looks about 0.5 mm wide |
+| Width of the lines | back piece to front mostly 0.33 mm, widest 0.62. Strips to front 0.30, widest 0.34. Hinge line 0.32. The edge of the back piece is slightly rounded, so right at the surface its line looks about 0.6 mm wide, and 0.9 at the widest spot |
 | Looking through the back half and its seams, 44 directions | nothing shows, even without foam tape |
 | Looking through the front half, 65 directions | nothing shows with the foam cord in, apart from eyes and vents |
 | Head going in, 54 / 58 / 60 cm | 9.0 / 3.0 / -0.2 mm to spare, **before foam**. 60 cm just touches |
