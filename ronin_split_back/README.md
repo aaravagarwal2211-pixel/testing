@@ -44,7 +44,7 @@ I went through your [Facebook reel](https://www.facebook.com/reel/19148575525422
 | Servos, cranks, push rods, lifting links | **Crown and sides:** cut along the new line | **The whole face**, `Brow`, mounts, tabs |
 | Electronics and their code | **Jaw:** only its back corners at the neck | Glasses guides, fan seats |
 | Strap and its anchors | **Pods:** only on the hidden inside | Chin cradle |
-| Old rear and nape | **Side rails:** now plain ribbed trim. Clip-on lights no longer fit, because that clip-on shape is also used on guns and I don't make those | |
+| Old rear and nape | **Side rails:** now plain ribbed trim, so clip-on lights no longer fit. The old clip-on shape is the one used on guns, and I left it out for that reason | |
 
 From the front you see three changes: the silver buttons at the cheeks, the ribbed trim at the temples, and small plugs in four holes that used to be open (you can leave the plugs out). The face keeps its shape, but its edges are cleaner: my older model had a fine grain on them. That moved 99 % of its outside by less than 0.15 mm. The slits in the old forehead seam are now closed from the inside with a soft black cord. The helmet is 261 x 308 x 316 mm. That is 8 mm longer at the back than before.
 
