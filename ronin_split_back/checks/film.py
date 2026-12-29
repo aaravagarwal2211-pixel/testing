@@ -25,7 +25,7 @@ def frames(npz):
                 out = os.path.join(WORK, 'film_%s.png' % n)
                 if n not in J and not os.path.exists(out): J[n] = dict(out=out, lens=95, w=SIZE, h=SIZE, spp=SPP_, move=moves(tuple(pose)), **{**cam, 'centre': list(cam['centre'])}, **(dict(only=only) if only else {}), **(dict(paint=paint_) if paint_ else {}))
     print(len(J), 'pictures to render', flush=True); J = list(J.values())[:int(os.environ.get('MOST', 10 ** 6))]
-    if J: p = os.path.join(WORK, 'film_jobs.json'); json.dump(dict(npz=os.path.abspath(npz), threads=int(os.environ.get('THREADS', 0)), jobs=J), open(p, 'w')); subprocess.run([os.environ['BLENDER_PY'], '-W', 'ignore', os.path.join(HERE, 'render.py'), p], stdout=subprocess.DEVNULL)
+    if J: p = os.path.join(WORK, 'film_jobs.json'); json.dump(dict(npz=[os.path.abspath(npz)], threads=int(os.environ.get('THREADS', 0)), jobs=J), open(p, 'w')); subprocess.run([os.environ['BLENDER_PY'], '-W', 'ignore', os.path.join(HERE, 'render.py'), p], stdout=subprocess.DEVNULL)
 def picture(f, text):
     fs = [Image.open(os.path.join(WORK, 'film_%s.png' % n)).convert('RGBA') for n, *_ in files(f)]; g = ground(SIZE, SIZE)
     if len(fs) == 1: g.paste(fs[0], (0, 0), fs[0])

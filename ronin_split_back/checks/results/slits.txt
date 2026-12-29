@@ -1,3 +1,3 @@
-hidden slits up to 0.25 mm wide: none larger than 3 mm2, smaller ones: 1
-walls thinner than 0.45 mm: none larger than 6 mm2, smaller ones: 9
-62 parts looked at, left and right ones compared.  PROBLEMS: 0
+hidden slits up to 0.25 mm wide: none larger than 3 mm2, smaller ones: 4
+walls thinner than 0.45 mm: none larger than 6 mm2, smaller ones: 3
+63 parts looked at, left and right ones compared.  PROBLEMS: 0

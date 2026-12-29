@@ -1,5 +1,5 @@
 """Realistic pictures with Blender (Cycles).   blender's python: render.py jobs.json
-jobs.json: {"npz": from scene.py, "threads": n, "jobs": [{"out", "w", "h", "spp", "az", "el", "centre", "dist", "lens", "roll", "fill" (more light from the camera), "inner" (light inside the helmet), "move": {part: 4 x 4}, "hide": [...], "only": [...], "paint": {start of the name: [r, g, b, alpha]}}]}
+jobs.json: {"npz": [from scene.py, ...], "threads": n, "jobs": [{"out", "w", "h", "spp", "az", "el", "centre", "dist", "lens", "roll", "fill" (more light from the camera), "inner" (light inside the helmet), "move": {part: 4 x 4}, "hide": [start of the name or =name, ...], "only": [the same], "paint": {start of the name: [r, g, b, alpha]}}]}
 The weave is a picture of 2 x 2 carbon twill laid over the shell: the print itself is plain plastic."""
 import bpy, json, math, mathutils, numpy as np, sys, time
 def reset(spp, threads):
@@ -57,12 +57,13 @@ def studio(az, bg):
     for da, el, d, size, p in ((-48, 56, 1100, 560, 1.15e7), (62, 26, 1200, 700, .46e7), (0, 84, 1100, 620, .62e7), (150, 35, 1200, 600, .7e7), (-120, 8, 1200, 500, .36e7), (8, -28, 1300, 800, .30e7), (4, 2, 1300, 420, .16e7)): light(way(az + da, el) * d, c, size, p)
 def camera(az, el, centre, dist, lens, roll=0.0):
     [bpy.data.objects.remove(q) for q in list(bpy.data.objects) if q.type == 'CAMERA']; d = way(az, el); c = bpy.data.cameras.new('c'); c.lens = lens; c.clip_end = 1e5; c.clip_start = 1; o = bpy.data.objects.new('c', c); bpy.context.scene.collection.objects.link(o); o.location = mathutils.Vector(centre) + d * dist; o.rotation_euler = ((-d).to_track_quat('-Z', 'Y') @ mathutils.Quaternion((0, 0, 1), -math.radians(roll))).to_euler(); bpy.context.scene.camera = o
+def named(k, names): return any(k == q[1:] if q[0] == '=' else k.startswith(q) for q in names)          # '=Vent': only this part; 'Vent': all names that start like this
 if __name__ == '__main__':
-    J = json.load(open(sys.argv[1])); t0 = time.time(); s = reset(48, J.get('threads', 0)); O = load(J['npz'], materials(J.get('plain', False))); print('loaded %.0f s' % (time.time() - t0), flush=True)
+    J = json.load(open(sys.argv[1])); t0 = time.time(); s = reset(48, J.get('threads', 0)); O = {}; M_ = materials(J.get('plain', False)); [O.update(load(q, M_)) for q in J['npz']]; print('loaded %.0f s' % (time.time() - t0), flush=True)
     for j in J['jobs']:
         paint(O, j.get('paint', {}))
-        t1 = time.time(); mv, only, hide = j.get('move', {}), tuple(j.get('only', [])), tuple(j.get('hide', []))
-        for k, o in O.items(): o.matrix_world = mathutils.Matrix(mv[k]) if k in mv else mathutils.Matrix.Identity(4); o.hide_render = bool((only and not k.startswith(only)) or (hide and k.startswith(hide)))
+        t1 = time.time(); mv, only, hide = j.get('move', {}), j.get('only', []), j.get('hide', [])
+        for k, o in O.items(): o.matrix_world = mathutils.Matrix(mv[k]) if k in mv else mathutils.Matrix.Identity(4); o.hide_render = bool((only and not named(k, only)) or named(k, hide))
         studio(j['az'] + j.get('turn', 0), j.get('bg', 1.0)); camera(j['az'], j['el'], j.get('centre', (0, 0, 40)), j.get('dist', 1500), j.get('lens', 95), j.get('roll', 0))
         if j.get('fill'): c = mathutils.Vector(j['centre']); light(c + way(j['az'] + 10, j['el'] - 14) * j['dist'] * .9, c, j['dist'] * .22, j['fill'] * 1e6 * (j['dist'] / 1000) ** 2)          # a lamp beside the camera
         if j.get('inner'): l = light((0, -38, -46), (0, 62, 70), 110, j['inner'] * 1e5); l.visible_camera = False; l.visible_glossy = False          # a small lamp in the neck opening that lights only the inside

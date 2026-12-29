@@ -6,8 +6,8 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const $ = id => document.getElementById(id), stage = $('stage'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const dir = (az, el) => { const a = az * Math.PI / 180, e = el * Math.PI / 180; return new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e)); };   // 0 = from the front, 180 = from the back
-const VIEWS = [[226, 4], [270, 2], [180, 2], [330, 6], [206, -28], [40, 34]], MIDDLE = new THREE.Vector3(0, .07, -.024), APART = new THREE.Vector3(0, -.075, .186);
-const TAGS = { Band_Right: 'middle bands', Side_Band_Right: 'side band', Knee_Rear_Right: 'hinge of the strip', Lock_Slide_Right: 'lock with red tab', Stud_Base_Right: 'steel stud', Side_Bracket_Right: 'clicks here when open', Back_Bracket: 'back bracket' };
+const VIEWS = [[226, 4], [270, 2], [180, 2], [330, 6], [206, -28], [40, 34]], MIDDLE = new THREE.Vector3(0, .07, -.024), APART = new THREE.Vector3(0, -.085, -.016);
+const TAGS = { Band_Left: 'middle bands', Side_Band_Left: 'side band', Knee_Rear_Left: 'hinge of the strip', Lock_Slide_Left: 'lock with red tab', Stud_Base_Left: 'steel stud', Side_Bracket_Left: 'clicks here when open', Back_Bracket: 'back bracket' };
 const S = { t: 0, way: 0, apart: 0, inside: false, plain: false, view: 0, back: false };
 
 async function bytes() {          // the model: inside this page, or in a file next to it
@@ -47,17 +47,17 @@ async function start() {
     if (!o.userData.words) return; const own = o.isMesh ? [o] : o.children.filter(c => c.isMesh); o.userData.own = own; parts.push(o);
     for (const m of own) { if (m.material.name === 'shell') m.material = shell; m.userData.mine = m.material; m.userData.node = o; }
   });
-  const hollow = k => /^(Crown_[LR]|Side_[LR]|Jaw|Brow|Rear_Shell|Strip_|Tray|Pod|Mount|Ribbed|Tab|Vent|Plug|Nape|Chin|Glasses|Fan|Face)/.test(k), soft = k => k.startsWith('Soft');
+  const hollow = k => /^(Crown_[LR]|Side_[LR]|Jaw|Brow|Rear_Shell|Strip_|Tray|Pod|Mount|Ribbed|Tab|Vent|Plug|Nape|Chin|Glasses|Forehead|Fan|Face)/.test(k), soft = k => k.startsWith('Soft');
   const tint = c => { const h = c.join(); return bright[h] ||= new THREE.MeshStandardMaterial({ color: new THREE.Color(...c), roughness: .5 }); };
   let chosen = null, dirty = true;
   const dress = () => { shell.userData.on.value = S.plain ? 0 : 1; for (const p of parts) { const h = hollow(p.name), i = S.inside; for (const m of p.userData.own) { m.visible = !(i && soft(p.name)); m.material = i ? (h ? glass : p.userData.colour ? tint(p.userData.colour) : m.userData.mine) : m.userData.mine; m.renderOrder = i && h ? 2 : 0; if (chosen === p && !(i && h)) { m.material = m.material.clone(); if (m.material.onBeforeCompile) m.material.onBeforeCompile = m.userData.mine === shell && !i ? shell.onBeforeCompile : () => {}; m.material.emissive = new THREE.Color(0x4a0a05); } } } for (const t of tags) t.box.hidden = !S.inside; $('lines').style.display = S.inside ? '' : 'none'; dirty = true; };
   const tags = Object.entries(TAGS).map(([k, w]) => { const node = parts.find(p => p.name === k), box = document.createElement('div'), s = document.createElement('span'), b = new THREE.Box3(); box.className = 'tag'; box.hidden = true; s.textContent = w; box.append(s); stage.append(box); const line = document.createElementNS('http://www.w3.org/2000/svg', 'line'); $('lines').append(line); for (const m of node.userData.own) { m.geometry.computeBoundingBox(); b.union(m.geometry.boundingBox); } return { node, box, s, line, at: b.getCenter(new THREE.Vector3()) }; });
   const words = () => { const t = S.t, d = S.back; return t <= 0 ? 'Shut' : t >= info.open ? 'Open: it clicks and stays up' : t <= info.tabs ? (d ? 'Click: the locks hold again' : '1. Pull both red tabs') : t <= info.strips ? (d ? '5. Press the strips in' : '2. Swing the strips out') : d ? '4. Pull the back piece down' : '3. Push the back piece up'; };
   const pose = () => { mix.setTime(S.t); for (const p of parts) p.position.fromArray(p.userData.apart).multiplyScalar(S.apart); $('say').textContent = words(); $('go').textContent = S.way ? 'Stop' : S.t > info.open / 2 ? 'Shut' : 'Open'; const v = Math.round(S.t / info.open * 1000); if (+$('open').value !== v) $('open').value = v; dirty = true; };
-  const reach = a => Math.max(.222 + .045 * a, (.185 + .185 * a) / cam.aspect) / Math.tan(cam.fov * Math.PI / 360), middle = () => MIDDLE.clone().addScaledVector(APART, S.apart); const size = () => { const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; gl.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); dirty = true; };
+  const reach = a => Math.max(.222 + .10 * a, (.185 + .385 * a) / cam.aspect) / Math.tan(cam.fov * Math.PI / 360), middle = () => MIDDLE.clone().addScaledVector(APART, S.apart); const size = () => { const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; gl.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); dirty = true; };
   const look = (n, now) => { S.view = n % VIEWS.length; const aim = middle(), goal = dir(...VIEWS[S.view]).multiplyScalar(reach(S.apart)); if (now || still) { hold.target.copy(aim); cam.position.copy(goal).add(aim); hold.update(); dirty = true; } else fly = { from: cam.position.clone().sub(hold.target), to: goal, at: 0, t0: hold.target.clone(), t1: aim }; };
   let fly = null; size(); look(0, true); new ResizeObserver(() => { const k = cam.position.distanceTo(hold.target) / reach(S.apart); size(); cam.position.sub(hold.target).setLength(k * reach(S.apart)).add(hold.target); }).observe(stage);
-  hold.enableDamping = true; hold.minDistance = .25; hold.maxDistance = 5; hold.addEventListener('change', () => dirty = true); hold.addEventListener('start', () => fly = null);
+  hold.enableDamping = true; hold.minDistance = .25; hold.maxDistance = 8; hold.addEventListener('change', () => dirty = true); hold.addEventListener('start', () => fly = null);
   const run = w => { S.way = w; if (w) S.back = w < 0; pose(); };
   $('go').onclick = () => { demo = 0; run(S.way ? 0 : S.t > info.open / 2 ? -1 : 1); };
   $('open').oninput = e => { demo = 0; const t = e.target.value / 1000 * info.open; S.back = t < S.t; S.t = t; S.way = 0; pose(); };

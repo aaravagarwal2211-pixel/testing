@@ -1,16 +1,16 @@
 old parts: ['Brow', 'Cable_Clip', 'Crank_Cap', 'Crank_Cap_2', 'Crank_Left', 'Crank_Right', 'Crown_Left', 'Crown_Right', 'Electronics_Tray', 'Fan_Seat_Left', 'Fan_Seat_Right', 'Glasses_Guide', 'Glasses_Guide_2', 'Jaw', 'Link_Guide_Left', 'Link_Guide_Right', 'Link_Servo', 'Link_Servo_2', 'Mount_Left', 'Mount_Right', 'Nape', 'Pin', 'Pod_Left', 'Pod_Right', 'Push_Rod', 'Push_Rod_2', 'Rail', 'Rail_2', 'Rear', 'Servo_Arm_Left', 'Servo_Arm_Right', 'Servo_Frame_Left', 'Servo_Frame_Right', 'Servo_Plate_Left', 'Servo_Plate_Right', 'Side_Left', 'Side_Right', 'Strap_Anchor_Left', 'Strap_Anchor_Right', 'Tab_Left', 'Tab_Right']
-Jaw          old 193.2 cm3, new 179.0 cm3; 5.44 % of the surface points moved: x -121..121 F 5..177 z -89..4
-Brow         old 28.3 cm3, new 28.0 cm3; 0.00 % of the surface points moved
+Jaw          old 193.2 cm3, new 179.2 cm3; 5.61 % of the surface points moved: x -121..121 F 5..177 z -89..23
+Brow         old 28.3 cm3, new 28.1 cm3; 0.09 % of the surface points moved: x -39..39 F 125..127 z 65..67
 Pod_Left     old 9.7 cm3, new 10.1 cm3; 3.15 % of the surface points moved: x 111..114 F 64..80 z 30..68
 Pod_Right    old 9.7 cm3, new 10.1 cm3; 3.14 % of the surface points moved: x -114..-111 F 64..80 z 30..68
 Tab_Left     old 1.2 cm3, new 1.1 cm3; 0.00 % of the surface points moved
 Tab_Right    old 1.2 cm3, new 1.1 cm3; 0.00 % of the surface points moved
 Mount_Left   old 18.3 cm3, new 18.4 cm3; 0.04 % of the surface points moved: x 11..57 F 118..146 z 89..139
 Mount_Right  old 18.3 cm3, new 18.4 cm3; 0.04 % of the surface points moved: x -57..-11 F 118..146 z 89..139
-front view: 3.73 % of the helmet looks different (more than 12 of 255 grey steps)
+front view: 3.81 % of the helmet looks different (more than 12 of 255 grey steps)
   where: across -131..130 mm, height -141..179 mm
 outline from the front: 0.881 % of the silhouette differs
-outline from the side: 3.165 % of the silhouette differs
+outline from the side: 3.166 % of the silhouette differs
 outline from the back: 0.871 % of the silhouette differs
 old outside size 261.3 x 299.6 x 315.6 mm
 new outside size 261.0 x 307.6 x 315.6 mm

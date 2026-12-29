@@ -1,64 +1,68 @@
-threshold 30 brim auto_brim 5 infill 3dhoneycomb
-Back_Bracket                         25.1 g, supports   3.7, brim  0.2, 1h 28m 0s   (7s)
-Band_Left                             4.6 g, supports   0.2, brim  0.0, 14m 55s   (1s)
-Band_Right                            4.6 g, supports   0.2, brim  0.0, 14m 54s   (2s)
-Brow                                 33.4 g, supports   1.2, brim  0.8, 1h 13m 49s   (16s)
-Button_Left                           0.6 g, supports   0.0, brim  0.0, 2m 57s   (3s)
-Button_Right                          0.6 g, supports   0.0, brim  0.0, 2m 57s   (2s)
-Cable_Clip_x10                        0.5 g, supports   0.0, brim  0.0, 4m 55s   (1s)
-Cap_Left                              0.7 g, supports   0.0, brim  0.0, 2m 3s   (1s)
-Cap_Right                             0.7 g, supports   0.0, brim  0.0, 2m 2s   (2s)
-Chin_Cradle                          25.1 g, supports   0.5, brim  0.5, 50m 58s   (2s)
-Chin_Mount_Left                       6.1 g, supports   0.0, brim  0.0, 16m 59s   (2s)
-Chin_Mount_Right                      6.1 g, supports   0.0, brim  0.0, 16m 58s   (3s)
-Crown_Bracket                         8.5 g, supports   0.7, brim  0.0, 26m 54s   (4s)
-Crown_Left                           68.5 g, supports   2.7, brim  0.6, 2h 20m 7s   (24s)
-Crown_Right                          68.4 g, supports   2.7, brim  0.6, 2h 20m 16s   (25s)
-Face_Spacer_x2                        1.1 g, supports   0.0, brim  0.0, 3m 39s   (1s)
-Fan_Seat_Left                         4.4 g, supports   0.0, brim  0.0, 11m 19s   (4s)
-Fan_Seat_Right                        4.4 g, supports   0.0, brim  0.0, 11m 17s   (4s)
-Glasses_Guide_x2                      3.2 g, supports   0.0, brim  0.0, 11m 54s   (1s)
-Guide_Left                            0.3 g, supports   0.0, brim  0.0, 1m 48s   (1s)
-Guide_Right                           0.3 g, supports   0.0, brim  0.0, 1m 48s   (1s)
-Jaw                                 201.4 g, supports   1.8, brim  1.3, 5h 18m 21s   (39s)
-Knee_Rear_Left                        8.0 g, supports   0.3, brim  0.0, 30m 7s   (5s)
-Knee_Rear_Right                       8.0 g, supports   0.3, brim  0.0, 30m 0s   (5s)
-Knee_Strip_Left                       6.7 g, supports   1.1, brim  0.0, 30m 29s   (7s)
-Knee_Strip_Right                      6.7 g, supports   1.1, brim  0.0, 30m 31s   (7s)
-Lock_Body_Left                        2.6 g, supports   0.0, brim  0.0, 8m 33s   (4s)
-Lock_Body_Right                       2.6 g, supports   0.0, brim  0.0, 8m 28s   (3s)
-Lock_Cover_Left                       3.2 g, supports   0.0, brim  0.0, 9m 18s   (2s)
-Lock_Cover_Right                      3.2 g, supports   0.0, brim  0.0, 9m 20s   (2s)
-Lock_Slide_Left                       1.3 g, supports   0.0, brim  0.0, 4m 51s   (1s)
-Lock_Slide_Right                      1.3 g, supports   0.0, brim  0.0, 4m 50s   (1s)
-Mount_Left                           16.8 g, supports   1.0, brim  0.0, 54m 14s   (6s)
-Mount_Right                          16.8 g, supports   0.9, brim  0.0, 54m 1s   (7s)
-Nape_Shelf                           36.1 g, supports   0.0, brim  0.0, 1h 9m 35s   (5s)
-Pin_x26                               0.2 g, supports   0.1, brim  0.0, 1m 35s   (1s)
-Plug_Brow_Left                        0.2 g, supports   0.0, brim  0.0, 2m 10s   (1s)
-Plug_Brow_Right                       0.2 g, supports   0.0, brim  0.0, 2m 10s   (1s)
-Plug_Chin_Left                        0.5 g, supports   0.0, brim  0.0, 4m 19s   (1s)
-Plug_Chin_Right                       0.5 g, supports   0.0, brim  0.0, 4m 19s   (1s)
-Pod_Left                             11.5 g, supports   0.2, brim  0.3, 38m 43s   (5s)
-Pod_Right                            11.5 g, supports   0.2, brim  0.3, 38m 40s   (5s)
-Rear_Shell                          161.8 g, supports   5.5, brim  0.0, 4h 33m 10s   (31s)
-Ribbed_Trim_Left                      5.5 g, supports   0.0, brim  0.0, 14m 12s   (2s)
-Ribbed_Trim_Right                     5.5 g, supports   0.0, brim  0.0, 14m 6s   (3s)
-Side_Band_Left                        4.0 g, supports   0.0, brim  0.0, 10m 43s   (2s)
-Side_Band_Right                       4.0 g, supports   0.0, brim  0.0, 10m 33s   (3s)
-Side_Bracket_Left                    11.0 g, supports   0.6, brim  0.0, 34m 50s   (8s)
-Side_Bracket_Right                   10.9 g, supports   0.5, brim  0.0, 34m 37s   (6s)
-Side_Left                           125.0 g, supports   5.8, brim  1.0, 4h 6m 29s   (28s)
-Side_Right                          124.8 g, supports   5.7, brim  1.0, 4h 6m 23s   (29s)
-Strip_Left                           24.6 g, supports   0.0, brim  0.3, 1h 4m 44s   (3s)
-Strip_Right                          24.6 g, supports   0.0, brim  0.3, 1h 4m 42s   (3s)
-Stud_Base_Left                        2.0 g, supports   0.0, brim  0.0, 6m 42s   (1s)
-Stud_Base_Right                       2.0 g, supports   0.0, brim  0.0, 6m 46s   (1s)
-Tab_Left                              1.2 g, supports   0.0, brim  0.0, 10m 2s   (2s)
-Tab_Right                             1.2 g, supports   0.0, brim  0.0, 10m 2s   (2s)
-Tray_Left                            28.6 g, supports   4.1, brim  0.0, 2h 6m 2s   (6s)
-Tray_Right                           29.3 g, supports   4.8, brim  0.0, 2h 6m 40s   (7s)
-Vent                                  1.6 g, supports   0.2, brim  0.0, 11m 24s   (1s)
-Vent_Slot_Left                        0.2 g, supports   0.0, brim  0.0, 2m 41s   (0s)
-Vent_Slot_Right                       0.2 g, supports   0.0, brim  0.0, 2m 41s   (0s)
-whole set, with the number of copies, without the joint test: 1188 g, of that supports 48 g, 46.9 h; failed: none
+file                   copies   g each   h each     brim   supports the slicer would add by itself at "critical" places (not needed: see files.txt)
+Crown_Left                  1     65.0     2.15        -   -
+Crown_Right                 1     65.0     2.15        -   as left
+Side_Left                   1    118.4     3.80        -   -
+Side_Right                  1    118.4     3.80        -   as left
+Jaw                         1    198.7     5.11        -   0.8 g
+Brow                        1     31.5     1.09        -   -
+Face_Spacer                 2      0.8     0.06        -   -
+Pin                        26      0.1     0.02        -   0.1 g
+Mount_Left                  1     16.0     0.85        -   0.9 g
+Mount_Right                 1     16.0     0.85        -   as left
+Pod_Left                    1     11.2     0.63    0.2 g   0.2 g
+Pod_Right                   1     11.2     0.63    0.2 g   as left
+Tab_Left                    1      1.3     0.17    0.1 g   -
+Tab_Right                   1      1.3     0.17    0.1 g   as left
+Ribbed_Trim_Left            1      5.5     0.24        -   -
+Ribbed_Trim_Right           1      5.5     0.24        -   as left
+Plug_Brow_Left              1      0.2     0.04        -   -
+Plug_Brow_Right             1      0.2     0.04        -   as left
+Plug_Chin_Left              1      0.5     0.07        -   -
+Plug_Chin_Right             1      0.5     0.07        -   as left
+Forehead_Rest               1      9.9     0.35        -   -
+Glasses_Guide               2      4.0     0.20        -   -
+Chin_Cradle                 1     47.0     1.29        -   -
+Chin_Mount_Left             1     11.2     0.53        -   -
+Chin_Mount_Right            1     11.2     0.53        -   as left
+Fan_Seat_Left               1      4.4     0.19        -   -
+Fan_Seat_Right              1      4.4     0.19        -   as left
+Cable_Clip                 10      0.5     0.08        -   -
+Crown_Bracket               1      9.0     0.39        -   1.1 g
+Side_Bracket_Left           1     16.3     0.67        -   0.3 g
+Side_Bracket_Right          1     16.3     0.66        -   as left
+Cap_Left                    1      0.7     0.03        -   -
+Cap_Right                   1      0.7     0.03        -   as left
+Band_Left                   1      6.1     0.27        -   -
+Band_Right                  1      6.1     0.27        -   as left
+Side_Band_Left              1      5.4     0.23        -   -
+Side_Band_Right             1      5.4     0.23        -   as left
+Rear_Shell                  1    157.6     4.43        -   5.0 g
+Back_Bracket                1     23.7     1.51    0.1 g   0.8 g
+Nape_Shelf                  1     26.1     0.85        -   -
+Vent                        1      1.6     0.15    0.1 g   1.3 g
+Vent_Slot_Left              1      0.3     0.05    0.1 g   -
+Vent_Slot_Right             1      0.3     0.05    0.1 g   as left
+Knee_Rear_Left              1      9.7     0.53        -   0.3 g
+Knee_Rear_Right             1      9.7     0.53        -   as left
+Strip_Left                  1     24.6     1.08    0.3 g   -
+Strip_Right                 1     24.6     1.08    0.3 g   as left
+Knee_Strip_Left             1      7.4     0.49    0.1 g   -
+Knee_Strip_Right            1      7.4     0.49    0.1 g   as left
+Lock_Body_Left              1      3.2     0.15        -   0.4 g
+Lock_Body_Right             1      3.2     0.15        -   as left
+Lock_Slide_Left             1      1.6     0.07        -   -
+Lock_Slide_Right            1      1.6     0.07        -   as left
+Lock_Cover_Left             1      4.4     0.18        -   -
+Lock_Cover_Right            1      4.4     0.18        -   as left
+Button_Left                 1      0.6     0.05        -   -
+Button_Right                1      0.6     0.05        -   as left
+Tray_Left                   1     25.2     1.81    0.1 g   -
+Tray_Right                  1     25.2     1.81    0.1 g   as left
+Stud_Base_Left              1      2.6     0.12        -   -
+Stud_Base_Right             1      2.6     0.12        -   as left
+Guide_Left                  1      0.3     0.03        -   -
+Guide_Right                 1      0.3     0.03        -   as left
+
+whole helmet: 1207 g, 45.9 hours.  Supports from the slicer: 0 g.  Thin feet and ribs that are part of the files and snap off: 5.8 g.  Brims: 1.8 g.
+With its own supports at "critical" places the slicer would add 13 g more.
+files that failed: none   (824 s)

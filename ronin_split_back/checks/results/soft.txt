@@ -1,4 +1,4 @@
-{'Soft_Seal_Crown': 2.0, 'Soft_Seal_Tray_Left': 0.8, 'Soft_Seal_Tray_Right': 0.8, 'Soft_Rear_Trim': 1.2, 'Soft_Strip_Trim_Left': 1.7, 'Soft_Strip_Trim_Right': 1.7, 'Soft_Nape': 44.6, 'Soft_Rear_Pad_Left': 22.5, 'Soft_Rear_Pad_Right': 22.5, 'Soft_Strip_Pad_Left': 6.9, 'Soft_Strip_Pad_Right': 6.9, 'Soft_Pad_Cheek_Left': 38.9, 'Soft_Pad_Cheek_Right': 38.9, 'Soft_Pad_Crown': 63.1, 'Soft_Seal_Brow': 11.5}
+{'Soft_Seal_Crown': 1.9, 'Soft_Seal_Tray_Left': 0.8, 'Soft_Seal_Tray_Right': 0.8, 'Soft_Rear_Trim': 1.2, 'Soft_Strip_Trim_Left': 1.7, 'Soft_Strip_Trim_Right': 1.7, 'Soft_Nape': 41.7, 'Soft_Rear_Pad_Left': 16.1, 'Soft_Rear_Pad_Right': 16.1, 'Soft_Strip_Pad_Left': 6.8, 'Soft_Strip_Pad_Right': 6.8, 'Soft_Pad_Cheek_Left': 38.9, 'Soft_Pad_Cheek_Right': 38.9, 'Soft_Pad_Crown': 63.1, 'Soft_Pad_Forehead': 14.2, 'Soft_Seal_Brow': 8.9}
 shut free
 pull free
 out 2 free

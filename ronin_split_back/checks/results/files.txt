@@ -1,0 +1,68 @@
+file                       closed  pieces size, mm             on bed         holds  free end  bridge
+01_Crown_Left              yes     1      173 x 44 x 108      488 mm2          10 N    2.5 mm  8.2 mm  
+01_Crown_Right             yes     1      173 x 44 x 108      488 mm2          10 N    2.5 mm  8.5 mm  
+02_Side_Left               yes     1      127 x 208 x 153     944 mm2          39 N    3.0 mm  6.0 mm  
+02_Side_Right              yes     1      127 x 208 x 153     944 mm2          39 N    2.8 mm  6.8 mm  
+03_Jaw                     yes     1      241 x 171 x 170    1110 mm2          79 N    3.7 mm 11.2 mm  crown of a smooth arch, inside, 24 mm up
+04_Brow                    yes     1      233 x 78 x 46       449 mm2          60 N    2.0 mm  4.0 mm  
+05_Face_Spacer_x2          yes     1      28 x 11 x 4         170 mm2          39 N    0.0 mm  0.0 mm  
+06_Pin_x26                 yes     1      4 x 9 x 3            27 mm2           2 N    0.0 mm  0.0 mm  
+07_Mount_Left              yes     1      60 x 89 x 60        331 mm2          12 N    6.3 mm 15.2 mm  underside of the bar, hidden against the brow; a rib that snaps off carries its middle
+07_Mount_Right             yes     1      60 x 89 x 60        331 mm2          12 N    6.2 mm 16.2 mm  underside of the bar, hidden against the brow; a rib that snaps off carries its middle
+08_Pod_Left                yes     1      19 x 62 x 52        174 mm2    brim: 32 N    1.8 mm  0.0 mm  
+08_Pod_Right               yes     1      19 x 62 x 52        174 mm2    brim: 32 N    1.5 mm  0.0 mm  
+09_Tab_Left                yes     1      12 x 19 x 21         73 mm2    brim: 31 N    0.0 mm  0.0 mm  
+09_Tab_Right               yes     1      12 x 19 x 21         73 mm2    brim: 31 N    0.0 mm  0.0 mm  
+10_Ribbed_Trim_Left        yes     1      76 x 24 x 7        1403 mm2         370 N    0.0 mm  0.0 mm  
+10_Ribbed_Trim_Right       yes     1      76 x 24 x 7        1403 mm2         370 N    0.0 mm  0.0 mm  
+11_Plug_Brow_Left          yes     1      10 x 10 x 5          37 mm2           5 N    0.0 mm  3.0 mm  
+11_Plug_Brow_Right         yes     1      10 x 10 x 5          37 mm2           5 N    0.0 mm  3.0 mm  
+12_Plug_Chin_Left          yes     1      12 x 12 x 9          67 mm2           7 N    0.0 mm  3.0 mm  
+12_Plug_Chin_Right         yes     1      12 x 12 x 9          67 mm2           7 N    0.0 mm  3.0 mm  
+13_Forehead_Rest           yes     1      82 x 60 x 22        585 mm2         122 N    0.0 mm  0.0 mm  
+14_Glasses_Guide_x2        yes     1      23 x 51 x 15        328 mm2          33 N    0.0 mm  0.0 mm  
+15_Chin_Cradle             yes     1      171 x 37 x 28      1400 mm2          96 N    0.0 mm  0.0 mm  
+16_Chin_Mount_Left         yes     1      18 x 24 x 38        282 mm2          12 N    0.0 mm  3.5 mm  
+16_Chin_Mount_Right        yes     1      18 x 24 x 38        282 mm2          12 N    0.0 mm  3.5 mm  
+17_Fan_Seat_Left           yes     1      37 x 37 x 10        550 mm2         197 N    0.0 mm  2.5 mm  
+17_Fan_Seat_Right          yes     1      37 x 37 x 10        550 mm2         197 N    0.0 mm  2.5 mm  
+18_Cable_Clip_x10          yes     1      11 x 9 x 8           54 mm2           4 N    0.0 mm  0.0 mm  
+19_Crown_Bracket           yes     1      71 x 29 x 27        160 mm2           7 N    7.2 mm 14.5 mm  wall between two ears, held at both ends, hidden inside; starts in the air: 5.4 to 5.8 mm high, 0.5 mm away, 0.6 mm2, 5.4 to 5.8 mm high, 0.2 mm away, 0.6 mm2
+20_Side_Bracket_Left       yes     1      51 x 36 x 38        340 mm2          22 N    3.9 mm 13.0 mm  the springy finger rests on a cone 0.3 mm below it
+20_Side_Bracket_Right      yes     1      51 x 36 x 38        340 mm2          22 N    3.9 mm 10.5 mm  the springy finger rests on a cone 0.3 mm below it
+21_Cap_Left                yes     1      20 x 20 x 2         314 mm2         299 N    0.0 mm  0.0 mm  
+21_Cap_Right               yes     1      20 x 20 x 2         314 mm2         299 N    0.0 mm  0.0 mm  
+22_Band_Left               yes     1      14 x 64 x 10        723 mm2         105 N    0.0 mm  0.0 mm  
+22_Band_Right              yes     1      14 x 64 x 10        723 mm2         105 N    0.0 mm  0.0 mm  
+23_Side_Band_Left          yes     1      48 x 75 x 6         735 mm2         199 N    1.8 mm  5.8 mm  
+23_Side_Band_Right         yes     1      48 x 75 x 6         735 mm2         199 N    1.8 mm  5.8 mm  
+24_Rear_Shell              yes     1      233 x 104 x 213     798 mm2          14 N    4.0 mm  7.5 mm  thin slivers between the three bars in the grille opening, covered by the grille
+25_Back_Bracket            yes     1      64 x 36 x 120       175 mm2    brim: 13 N    5.2 mm 10.5 mm  upper edge of the air opening, held at both ends, hidden inside
+26_Nape_Shelf              yes     1      104 x 58 x 44      1944 mm2         150 N    0.0 mm  0.0 mm  
+27_Vent                    yes     1      49 x 17 x 13         49 mm2    brim: 60 N    4.8 mm 11.2 mm  slats between upright bars, seen only from below
+28_Vent_Slot_Left          yes     1      20 x 20 x 7          28 mm2    brim: 48 N    1.5 mm  0.0 mm  
+28_Vent_Slot_Right         yes     1      20 x 20 x 7          29 mm2    brim: 48 N    1.5 mm  0.0 mm  
+29_Knee_Rear_Left          yes     1      93 x 73 x 23        984 mm2         155 N    4.0 mm  9.8 mm  glue face between ribs that snap off
+29_Knee_Rear_Right         yes     1      93 x 73 x 23        977 mm2         154 N    4.0 mm  9.8 mm  glue face between ribs that snap off
+30_Strip_Left              yes     1      62 x 139 x 89       335 mm2    brim: 41 N    0.0 mm  0.0 mm  
+30_Strip_Right             yes     1      62 x 139 x 89       335 mm2    brim: 41 N    0.0 mm  0.0 mm  
+31_Knee_Strip_Left         yes     1      27 x 52 x 40         65 mm2    brim: 14 N    3.1 mm  0.0 mm  narrow ledge, 3 mm deep, inside the strip
+31_Knee_Strip_Right        yes     1      27 x 52 x 40         65 mm2    brim: 14 N    3.0 mm  0.0 mm  narrow ledge, 3 mm deep, inside the strip
+32_Lock_Body_Left          yes     1      38 x 45 x 7         643 mm2         260 N    7.5 mm 16.5 mm  ceiling of the slot for the slide; its middle has 0.7 mm of room, so it may sag
+32_Lock_Body_Right         yes     1      38 x 45 x 7         643 mm2         260 N    7.4 mm 16.8 mm  ceiling of the slot for the slide; its middle has 0.7 mm of room, so it may sag
+33_Lock_Slide_Left         yes     1      29 x 25 x 5         325 mm2         105 N    2.2 mm  5.0 mm  
+33_Lock_Slide_Right        yes     1      29 x 25 x 5         325 mm2         105 N    2.3 mm  5.0 mm  
+34_Lock_Cover_Left         yes     1      42 x 46 x 6         750 mm2         322 N    1.3 mm  4.8 mm  
+34_Lock_Cover_Right        yes     1      42 x 46 x 6         750 mm2         322 N    1.3 mm  4.8 mm  
+35_Button_Left             yes     1      17 x 17 x 4          97 mm2          40 N    0.0 mm 12.2 mm  
+35_Button_Right            yes     1      17 x 17 x 4          97 mm2          40 N    0.0 mm 12.2 mm  
+36_Tray_Left               yes     1      52 x 82 x 174       218 mm2     brim: 9 N    0.0 mm  0.0 mm  
+36_Tray_Right              yes     1      52 x 82 x 174       218 mm2     brim: 9 N    0.0 mm  0.0 mm  
+37_Stud_Base_Left          yes     1      21 x 41 x 7         527 mm2         145 N    1.8 mm  7.2 mm  
+37_Stud_Base_Right         yes     1      21 x 41 x 7         527 mm2         145 N    1.8 mm  7.2 mm  
+38_Guide_Left              yes     1      14 x 15 x 3          93 mm2          38 N    0.0 mm  0.0 mm  
+38_Guide_Right             yes     1      14 x 15 x 3          93 mm2          38 N    0.0 mm  0.0 mm  
+
+63 files, 14 need a brim, PROBLEMS: 0   (49 s)
+on bed: plastic that touches the bed.  holds: push at its top that it takes before it comes off the bed (0.2 N/mm2; less than 2 N + 1 N for every 30 mm of height: it gets a brim of 5 mm).
+free end, bridge: longest of the whole part; from 3 and 15 mm on, the place was looked at.

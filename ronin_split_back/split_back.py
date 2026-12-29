@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Ronin helmet that opens at the back like the ROOF Djagger.   python3 split_back.py     (writes print_parts/)
+"""Ronin helmet that opens at the back like the ROOF Djagger.   python3 split_back.py     (writes print_parts/, about 6 minutes)
 
 The face and the front shell with the crown never move.  Behind the ears sits a back piece with a strip hinged to each side of it.  Pull the two red tabs:
 the strips let go of their steel studs and swing out, and the whole back piece goes back, up and over the crown on two bands in the middle and one at each side.
 Pull it down and press the strips in to close: a wedge at each stud pulls the back piece tight against the front shell, and the lock clicks.  No servos, no strap.
 Outer surface and split lines: shape.py.  Front shell and face: base/base_parts.npz (from base/make_base.py).
-Axes: x = wearer's left, F = forward from the ear canal, z = up.  Millimetres.
+Axes: x = left as you look at the face, F = forward from the ear canal, z = up.  Millimetres.  In this program parts with x > 0 end in _Left.  That is the wearer's RIGHT side, so the files get the other name (named).
 PROTOTYPE OF A MECHANISM.  NOT protective headgear.  Outer surface: "Devtac Ronin Respirator Helmet" by Just/SDA, CC-BY-4.0, changed."""
 import json, math, os, pickle, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(os.path.dirname(HERE), 'ronin_rear_open')]
@@ -93,6 +93,9 @@ def along(p, d, depth=0.0, lo=-40.0, hi=40.0):
     return p + d * ((lo + hi) / 2)[..., None]
 def knee_point(a, s, depth=0.0): return along(HA + KA * a + KS * s, KN, depth)          # on the outside, at a along the hinge line and s from it
 def knee_box(s, a, h): return knee_frame(mf.Manifold.cube([s[1] - s[0], a[1] - a[0], h[1] - h[0]]).translate([s[0], a[0] if KSIGN > 0 else -a[1], h[0]]))
+def knee_prism(pts, a):
+    """outline (s, height) in the hinge's frame, pulled along the axis from a[0] to a[1]"""
+    return knee_frame(mf.CrossSection([[tuple(map(float, p)) for p in pts]], mf.FillRule.NonZero).extrude(a[1] - a[0]).translate([0, 0, a[0] if KSIGN < 0 else -a[1]]).transform(np.array([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0]], float)))
 def line_point(a, s): return knee_point(a, LN + s)          # on the outside, at a along the hinge line and s from it
 def joint(sign, gap=None):
     """everything on one side of the hinge line (1: strip, -1: back piece).  The cut leans: the edge of the strip lies over the edge of the back piece like a scale.
@@ -168,10 +171,10 @@ def knee(O):
     m = (add([knee_box((-6.5, 0), (a0, a1), web), knee_box((-6.5, 0), (a2, a3), web), leaf, post, wing, tie, cup, nut_boss(-1)]) ^ top) + kcyl(a0, a1, r) + kcyl(a2, a3, r)
     m = m - holes - kcyl(b0 - .4, b1 + .4, r + .45) - knee_box((-3.35, 60), (b0 - .4, b1 + .4), (-30, 12)) - knee_screws(-1, 5.7) - rod(b, LINK['BORE'], 60, 130) - hexa(b, p + 3.6, 130); pair(O, 'Knee_Rear', biggest(m), -KN)
     # strip: leaf, long knuckle, a flange that reaches under the edge of the back piece (it stops the strip when it is out far enough), and the locating pin that drops into the keyhole guide
-    q = line_point(GUIDE['A'], GUIDE['S']); pin = Q.cylinder(q, KN, -GUIDE['TIP'] + 2, -t0 - .5, GUIDE['R']) + Q.cylinder(q, KN, -GUIDE['TIP'], -GUIDE['TIP'] + 2, GUIDE['R'] - 1.3, GUIDE['R']) + Q.cylinder(q, KN, -7.4, -t0 - .5, GUIDE['R'] + .01, GUIDE['R'] + 2.0)
-    leaf = leaves ^ plan([(LN + 3.0, lo - .6), (LN + 17, lo - .6), (LN + 22, -8), (LN + 32, -2.5), (LN + 32, 8.5), (LN + 22, 15), (LN + 17.5, hi + .6), (LN + 3.0, hi + .6)]); flange = lay(t0, 7.3, 'knee') ^ plan([(5.1, lo - .6), (LN + 7, lo - .6), (LN + 7, hi + .6), (5.1, hi + .6)]); m = (add([knee_box((0, LN + 8), (b0, b1), (-r, 2.6)), flange, leaf, nut_boss(1), pin]) ^ top) + kcyl(b0, b1, r)
+    q = line_point(GUIDE['A'], GUIDE['S']); pin = Q.cylinder(q, KN, -GUIDE['TIP'] + 1.99, -t0 - .5, GUIDE['R']) + Q.cylinder(q, KN, -GUIDE['TIP'], -GUIDE['TIP'] + 2, GUIDE['R'] - 1.3, GUIDE['R']) + Q.cylinder(q, KN, -7.4, -t0 - .5, GUIDE['R'] + .01, GUIDE['R'] + 2.0)
+    leaf = leaves ^ plan([(LN + 3.0, lo - .6), (LN + 17, lo - .6), (LN + 32, -10.2), (LN + 32, 14.1), (LN + 17.5, hi + .6), (LN + 3.0, hi + .6)]); flange = lay(t0, 7.3, 'knee') ^ plan([(5.1, lo - .6), (LN + 7, lo - .6), (LN + 7, hi + .6), (5.1, hi + .6)]); belly = knee_prism([(2.2, -1), (2.2, -r), (5.6, -5), (10.5, -5), (15.7, .2), (15.7, 1)], (b0, b1)) + knee_prism([(LN + 6.9, -2.4), (LN + 9.5, .2), (LN + 9.5, 1), (LN + 6.9, 1)], (lo - .6, hi + .6)); m = (add([knee_box((0, LN + 8), (b0, b1), (-r, 2.6)), flange, leaf, nut_boss(1), pin, belly]) ^ top) + kcyl(b0, b1, r)
     m = m - holes - add([kcyl(e - .4, f + .4, r + .45) for e, f in k['REAR']]) - kcyl(-60, a0 + .4, hr + g + .5) - kcyl(a3 - .4, hi + 1.7, nr + g + .5) - knee_screws(1, 5.7)
-    edge = around((O['Rear_Left'][0] ^ knee_box((-9, 12), (-40, 44), (-12, 14))).simplify(.02), .25); m = m - add([flared(edge, -q) for q in np.linspace(0, k['FLARE'] + .5, 24)]); pair(O, 'Knee_Strip', biggest(m), KS)          # room under the edge of the back piece, through the whole swing
+    edge = around((O['Rear_Left'][0] ^ knee_box((-9, 12), (-40, 44), (-12, 14))).simplify(.02), .25); m = m - add([flared(edge, -q) for q in np.linspace(0, k['FLARE'] + .5, 24)]); pair(O, 'Knee_Strip', biggest(m), -KS)          # room under the edge of the back piece, through the whole swing; printed standing on the far end of its leaf
 
 # ---------------------------------------------------------------------------------------------- lock in the strip, stud on the front shell
 CS = mf.CrossSection
@@ -217,8 +220,8 @@ def locks(O):
     sweep = lambda g, hi: uv(CS.batch_hull([slide_outline(g), slide_outline(g).translate((0, d['TRAVEL'] + .6))]), T0 - .1, hi)
     # body, glued and screwed into the strip; cover, screwed on from the inside
     head = uv(stadium(d['HEAD'] + 1.2, 0, 3.2), 0, 30); spring = rect((-2.6, 2.6), (9.3, p0 + .1)); box_ = rect(u, v).offset(-2, RND, 2, 32).offset(2, RND, 2, 32); m = uv(box_, d['TOP'] + .1, 40) ^ inside ^ rim(-.3); m = m ^ uv((m ^ uv(box_.offset(3), d['TOP'] + .9, 60)).transform(np.column_stack([LM.T, -LM.T @ LO])).project(), 0, 60)          # nothing thinner than 0.8 mm at its corners
-    m = m - uv(rect((-W - .25, W + .25), (d['HOOK'] - .6, 60)), T0 - 1, T1 + .15) - head - uv(spring, T1, T1 + .9) - bolt(1.25, 4, 9.2)
-    tiny_p, tiny_n = tiny_screw(); m = m - Q.cylinder(tiny_p, tiny_n, -9.1, 1, 1.25); pair(O, 'Lock_Body', biggest(m), -LW)
+    m = m - uv(rect((-W - .25, W + .25), (d['HOOK'] - .6, 60)), T0 - 1, T1 + .4) - uv(rect((-W + 1.2, W - 1.2), (d['HOOK'] - .6, 60)), T1 + .3, T1 + .7) - head - uv(spring, T1, T1 + .9) - bolt(1.25, 4, 9.2)
+    tiny_p, tiny_n = tiny_screw(); m = m - Q.cylinder(tiny_p, tiny_n, -9.1, 1, 1.25); pair(O, 'Lock_Body', biggest(m), LW)          # lies on its flat inner side; the roof of the slide's channel is a bridge: its middle is 0.3 mm higher, so it has room to sag
     m = (uv(box_, d['END'], d['TOP'] + .05) ^ inside) + uv(rect((-2.1, 2.1), (p0, p1)), d['TOP'] - .5, T1 - 1.0) - wedge(.15) - uv(stadium(d['BOSS'] + .15, 0, d['LONG']), d['TOP'] - .1, 6) - uv(spring, T0 - .85, T0 + 1) - bolt(1.7, 0, 6) - bolt(3.0, 0, d['END'] + 1.9) - Q.cylinder(tiny_p, -tiny_n, 5, 9.2, 1.7); pair(O, 'Lock_Cover', biggest(m), LW)
     # silver button over the stud: a dished cap with a small dimple, in a flat round seat of the strip
     q, n = button_seat(); room = uv(stadium(6.0, 0, 1.0), 3, 30); pair(O, 'Button', lathe(q, n, button_shape()) - (room ^ Q.cylinder(q, n, -9, .15, 20)), n)
@@ -233,10 +236,13 @@ def stud(O):
 def scarf(side, g):
     """half space on one side of the slanted joint between the two rims of the front shell"""
     n = np.array([-.62, .785, 0]); c = float(n @ [float(xsurf(TRAY['END'], 47.0, 4.0)), TRAY['END'], 0]); h = box((-400, 400), (-400, 400), (-400, 400)).trim_by_plane((n * side).tolist(), c * side + g / 2); return h if side > 0 else h + box((-400, 400), (-400, 400), (64.3, 400))          # only down at the corner: higher up the crown's rim runs on
+def band_gap():
+    """opening in the crown's rim for the middle band; its outer corner is cut at 45 degrees, so that the rim beside it does not start in the air in the printer"""
+    a, b = LINK['MID'][0] - 1.2, LINK['MID'][1] + 1.2; return box((a, b), (-80, -52.0), (140, 200)) + CS([[(b - .01, -52.0), (b - .01, -80), (b + 28, -80)]], mf.FillRule.NonZero).extrude(60).translate([0, 0, 140])
 def lips(O):
     """a rim on crown and sides that reaches under the back piece, with openings for the middle bands"""
     t0, t1 = WALL + TAPE, WALL + TAPE + LIP_T; z = 'lip'; m = (lay(t0, t1, z) ^ (seam(.6) - seam(-LIP))) + (lay(WALL - .5, t1, z) ^ (seam(6.0) - seam(FRONT_GAP - .001))) + (lay(WALL - .5, t1 - .8, z) ^ (seam(9.0) - seam(5.9))); m = m ^ left ^ box((-1, 200), (-90, 0), (30, 200)) ^ scarf(-1, .3); zc = S['CROWN_CUT']
-    a, b = LINK['MID']; m = m - box((a - 1.2, b + 1.2), (-80, -52.0), (140, 200))
+    m = m - band_gap()
     for k, q in (('Crown', m.trim_by_plane([0, 0, 1], zc + .06)), ('Side', m.trim_by_plane([0, 0, -1], -zc + .06))): O[k + '_Left'][0] = O[k + '_Left'][0] + q; O[k + '_Right'][0] = O[k + '_Right'][0] + both(q)
 def around(m, g, n=14):
     """m grown by about g on all sides"""
@@ -251,7 +257,7 @@ def tray(O):
     seat = stud_plate(); m = m + ((uv(seat.offset(2.8, RND, 2, 32), pad - 3.2, pad) + (uv(seat.offset(2.8, RND, 2, 32), pad - 12, pad) - deep(f + T - .1, z))) ^ inner ^ rim); m = m - uv(seat.offset(.3, RND, 2, 32), pad, 12); slotted = lambda r, x: uv(stadium(r, x - 1.6, x + 1.6, 32), pad - 20, pad + 1); flat = lambda r, x: uv(stadium(r, x - 1.6, x + 1.6, 48), pad - 20, pad - 3.2); m = m - slotted(2.75, 0) - slotted(1.75, -14.0) - slotted(1.75, 18.4) - flat(6.3, 0) - flat(4.2, -14.0) - flat(4.2, 18.4)          # flat seats for the washers and nuts
     m = biggest(m); near = add([O['Side_Left'][0], O['Jaw'][0]]) ^ box((40, 140), (-62, 85), (-118, 70)); m = Q.eased(m, [near], .12); w = unit(np.array([.74, .63, .26])); m = m - add([near.translate((w * q).tolist()) for q in np.arange(.5, 16, .5)])          # so that it slides straight into the finished front shell from the inside
     grown = around(O['Knee_Rear_Left'][0], .9); M = Q.frame(unit(np.array([.92, -.38, -.10]))); hit = (lay(t1 - .8, t1 + .05, z) ^ grown).transform(np.column_stack([M, np.zeros(3)])); b = hit.bounding_box()          # where the hinge would leave less than 0.8 mm of the rim, the opening goes right through: no paper-thin skin
-    m = biggest(m - grown - (hit.project().extrude(b[5] - b[2] + 12).translate([0, 0, b[2] - 6]).transform(np.column_stack([M.T, np.zeros(3)])) ^ lay(0, t1 + .05, z))); pair(O, 'Tray', m, [0, .72, -.69])
+    m = biggest(m - grown - (hit.project().offset(2.2, RND, 2, 32).offset(-2.2, RND, 2, 32).extrude(b[5] - b[2] + 12).translate([0, 0, b[2] - 6]).transform(np.column_stack([M.T, np.zeros(3)])) ^ lay(0, t1 + .05, z))); up = unit([0, -.72, .69]); M = Q.frame(up); b = Q.turned(m, M).bounding_box(); below = lambda x, y, z, n, p: box(x, y, z).trim_by_plane(unit(n).tolist(), float(unit(n) @ p)); w = below((4, 14), (6, 16.05), (32, 39), [.62, 0, -1], [5.0, 0, 33.95]) + below((17, 30), (27.95, 42), (64, 80), [0, 1, -1], [0, 27.95, 74.0]); m = biggest(m - Q.turned(w.translate([(b[0] + b[3]) / 2, (b[1] + b[4]) / 2, b[2]]), M.T) - box((100, 125), (-42, -24), (24.9, 37.5)).trim_by_plane(unit([0, -.719, -.695]).tolist(), 3.37)); pair(O, 'Tray', m, up)          # as it lies in the printer: the seat for the stud and a piece of the ledge grow out of the wall as ramps;  the last cut takes off a lip of 0.2 mm that no nozzle can print
     # black guide with a keyhole for the strip's locating pin
     g = keyhole(); h = lambda c, a, b: knee_frame(c.extrude(b - a).translate([0, 0, a])); m = ((h(g.offset(3.4, RND, 2, 32), -30, 5) ^ lay(f - 3.0, f - .05, z)) - h(g, -30, 5)) - (h(g.offset(1.0, RND, 2, 32), -30, 5) ^ lay(f - 4, f - 2.2, z)); m = biggest(m); top = m.transform(np.column_stack([KM, -KM @ HA])).bounding_box()[5]; pair(O, 'Guide', m ^ knee_box((-90, 90), (-90, 90), (-60, top - .55)), -KN)          # flat top: it stands on it in the printer
 
@@ -261,8 +267,8 @@ def two(c, k, a): p, q, w = motion(a)[k]; return c.translate((-np.asarray(p)).to
 def back(c, k, a): p, q, w = motion(a)[k]; return c.translate((-np.asarray(q)).tolist()).rotate(w).translate(np.asarray(p).tolist())          # what stands still, seen from the moving part
 union = lambda c: CS.batch_boolean(list(c), mf.OpType.Add)
 def bands2():
-    """outlines of the middle and the side band, shut; and of the side band's springy finger and end stop"""
-    d = LINK; e = d['EYE']; mid = (Q.bar(A1, B1, d['MID_T']) + circ(A1, d['MID_EYE']) + circ(B1, d['MID_EYE'])).offset(3.5, RND, 2, 48).offset(-3.5, RND, 2, 48); u = np.array([math.cos(math.radians(d['PSI'])), math.sin(math.radians(d['PSI']))]); v = np.array([u[1], -u[0]]); nose = A2 + u * (d['DISC'] + 1.5 - d['NOTCH'])
+    """outlines of the middle band (its bar is level with the eyes on the head's side: it lies flat in the printer) and the side band, shut; and of the side band's springy finger and end stop"""
+    d = LINK; e = d['EYE']; t = d['MID_EYE'] - d['MID_T']; w = unit(np.array([-(B1 - A1)[1], (B1 - A1)[0]])) * t; mid = (Q.bar(A1 + w, B1 + w, d['MID_T']) + circ(A1, d['MID_EYE']) + circ(B1, d['MID_EYE'])).offset(3.5, RND, 2, 48).offset(-3.5, RND, 2, 48); u = np.array([math.cos(math.radians(d['PSI'])), math.sin(math.radians(d['PSI']))]); v = np.array([u[1], -u[0]]); nose = A2 + u * (d['DISC'] + 1.5 - d['NOTCH'])
     side = (Q.bar(A2, B2, d['SIDE_H']) + circ(A2, d['DISC'], 128) + circ(B2, e)).offset(4, RND, 2, 48).offset(-4, RND, 2, 48) - (back(circ(nose, 1.7), 'side', d['OPEN']) + circ(nose, 1.9)); fl, ft = d['FINGER']
     finger = circ(nose, 1.5) + CS([[tuple(nose + u * a + v * b) for a, b in ((0, -1.5), (0, 0), (1.0, 2.5), (1.0, fl), (1.0 + ft, fl), (1.0 + ft, -.5), (1.4, -1.5))]], mf.FillRule.NonZero); root = nose + u * (1.0 + ft / 2) + v * (fl + 2.4); foot = Q.bar(root, root + v * 4, 3.4)
     b2 = motion(d['OPEN'])['side']; t = joints(d['OPEN'], SG)[1] - A2; t = t / np.hypot(*t); lead = np.array([t[1], -t[0]]); q = A2 + t * 17.0 + lead * (d['SIDE_H'] + 3.4); stop = circ(q, 3.4) - two(Q.bar(A2, B2, d['SIDE_H']), 'side', d['OPEN']).offset(.12, RND, 2, 24); return dict(mid=mid, side=side, finger=finger, foot=foot, stop=stop, root=root, stop_at=q, v=v)
@@ -284,15 +290,16 @@ def arms(O):
     m = Q.slab(C2['side'], x0, x1) - axle(A2, 60, 99) - axle(B2, 60, 99) - add([rod(q, 2.1, 60, 99, 32) for q in at(A2, B2, 5, 17.0)]) - rod(A2, 3.3, 60, x0 + SUNK) - rod(B2, 3.3, 60, x0 + SUNK); pair(O, 'Side_Band', m, [1, 0, 0])
     # side bracket: glued inside the front shell; the axle comes from outside, under the round cap
     s = O['Side_Left'][0]; near = s ^ box((60, 140), (-64, -8), (58, 114)); wall = shifted(near, [-1, 0, 0], 4.2, 1.05); rest = shifted(near, [1, 0, 0], 40, 2.0); zone = box((60, 140), (-59.6, -10), (66, 101)); free = Q.slab(sweep['side'], 60, pad - .05)
-    base_ = wall ^ zone ^ Q.slab(union([Q.bar(A2, A2 + q, 11) for q in ([-14, 0], [14, 3], [-4, 12], [0, -8])]), 60, 140); parts = [rod(A2, 7.2, pad, 130), Q.slab(C2['foot'], x0 + .3, 130), Q.slab(C2['stop'].offset(1.6, RND, 2, 32), x1 + .8, 130), Q.slab(Q.bar(A2, C2['stop_at'], 3.0), 93, 130), Q.slab(Q.bar(A2, C2['root'], 3.0), 93, 130), base_]
+    base_ = wall ^ zone ^ Q.slab(union([Q.bar(A2, A2 + q, 11) for q in ([-14, 0], [14, 3], [-4, 12], [0, -8])]), 60, 140); parts = [rod(A2, 7.2, pad, 130), Q.cylinder([x1 + .5, *A2], Xp, 0, 4.4, 11.6, 7.2, seg=96), Q.slab(C2['foot'], x0 + .3, 130), Q.slab(C2['stop'].offset(1.6, RND, 2, 32), x1 + .8, 130), Q.slab(Q.bar(A2, C2['stop_at'], 3.0), 93, 130), Q.slab(Q.bar(A2, C2['root'], 3.0), 93, 130), base_]
     p, n = spot(s, *A2); c = CAP; seat = Q.cylinder(p, n, -c['IN'], 30, c['R'] + .2, seg=128); q, nl = side_screw(); lipscrew = Q.countersunk(q, nl, 3.0, 1.25, 9.0); xs = nut_x()
-    m = (add(parts) - free + Q.slab(C2['stop'], x0 + .3, 130)) - rest + Q.slab(C2['finger'], x0 + .3, x1 - .3); m = m - axle(A2, 60, 140) - hexa(A2, xs, 140, 5.75) - lipscrew - seat; m = Q.eased(biggest(m), [near], .12); pair(O, 'Side_Bracket', m, [-1, 0, 0])
+    m = (add(parts) - free + Q.slab(C2['stop'], x0 + .3, 130)) - rest + Q.slab(C2['finger'], x0 + .3, x1 + .2); m = m - axle(A2, 60, 140) - hexa(A2, xs, 140, 5.75) - lipscrew - seat; m = Q.eased(biggest(m), [near], .12); pair(O, 'Side_Bracket', m, [-1, 0, 0])
     hole = Q.cylinder([xs, *A2], Xp, 0, 40, 3.5) + seat + Q.countersunk(q, nl, 3.0, 1.7, 5.0); O['Side_Left'][0] = biggest(s - hole); O['Side_Right'][0] = both(O['Side_Left'][0])
     r = c['R']; up = unit(np.array([0, 0, 1.0]) - n * n[2]); sd_ = np.cross(up, n); m = Q.cylinder(p, n, -c['IN'] + .1, c['T'] - c['IN'] - .8, r, seg=128) + Q.cylinder(p, n, c['T'] - c['IN'] - .81, c['T'] - c['IN'], r, r - .8, seg=128); m = m - (Q.cylinder(p, n, .1, 9, r - 2.0, seg=128) - Q.cylinder(p, n, 0, 9, r - 2.8, seg=128)); t = unit(up + sd_); w = np.cross(t, n); g = [mf.Manifold.batch_hull([Q.cylinder(p + e * k, n, .1, 9, .45, seg=16) for k in (-r + 3.4, r - 3.4)]) for e in (t, w)]; pair(O, 'Cap', m - add(g), n)
-    # crown bracket: under the crown, with ears beside each middle band
+    # crown bracket: under the crown, with ears beside each middle band; its rear end is flat, it stands on it in the printer
+    BED = -60.2
     near = add([O['Crown_Left'][0], O['Crown_Right'][0]]) ^ box((-46, 46), (-66, -26), (138, 190)); near = near + add([(near ^ box((-1, 1), (-66, -26), (138, 190))).translate([q, 0, 0]) for q in (-.6, -.3, -.05, .05, .3, .6)])          # closes the hairline and the groove between the two crown halves, or the bracket would be split in the middle
     wall = shifted(near, [0, 0, -1], 4.4, 1.1); rest = shifted(near, [0, 0, 1], 24, 2.0); ears = [(xa - 3.4, xa - .35), (xb + .35, xb + 3.4)]; ear = CS.batch_hull([circ(A1, 5.2), circ((-45.0, 160.0), 4.0), circ((-38.0, 164.0), 3.0), circ((-51, 165), 4.0)]); free = Q.slab(sweep['mid'], xa - .3, xb + .3)
-    m = (wall ^ box((-35.5, 35.5), (-59.6, -33.4), (138, 180))) + (whole(add([Q.slab(ear, *e) for e in ears]) ^ deep(WALL + 1.0, 'top'))); scr = crown_screws(); m = m + add([Q.cylinder(q, -k, 2.0, 9.2, 4.2) for q, k in scr]); m = m - rest - free - both(free) - axle(A1, -60, 60) - whole(rod(A1, 3.2, xb + 3.4, 60))          # last: the way in for the screws of the bands
+    m = (wall ^ box((-35.5, 35.5), (BED, -33.4), (138, 180))) + (whole(add([Q.slab(ear, *e) for e in ears]) ^ deep(WALL + 1.0, 'top') ^ box((0, 60), (BED, 0), (100, 200)))); scr = crown_screws(); m = m + add([Q.cylinder(q, -k, 2.0, 9.2, 4.2) for q, k in scr]); m = m - rest - free - both(free) - axle(A1, -60, 60) - whole(rod(A1, 3.2, xb + 3.4, 60))          # last: the way in for the screws of the bands
     hole = lambda r: add([Q.countersunk(q, k, 3.0, r, 8.2) for q, k in scr])
     m = Q.eased(biggest(m - hole(1.25) - rod(A1, 3.6, -xa + 3.4, xa - 3.4)), [near], .12); O['Crown_Bracket'] = [m, np.array([0, 1.0, 0]), 1]
     pass_ = side_pass(); O['Side_Left'][0] = biggest(O['Side_Left'][0] - pass_); O['Side_Right'][0] = both(O['Side_Left'][0])          # opening in the rim for the side band
@@ -310,13 +317,13 @@ def rear_parts(O):
     rear = whole(O.pop('Rear_Left')[0]); z = 'top'; scr = rear_screws(); d = LINK; xa, xb = d['MID']; C2 = bands2(); wall_ = whole(deep(WALL + .1, z)); Z0 = VENT['Z']
     seats = add([screw_m3(p, k) for p, k in scr]); hole = Y.from_behind(pill(), -200, -60); sl = whole(Y.from_behind(slots(), -200, -40) ^ lay(-3, 1.3, 'half')); O['Rear_Shell'] = [biggest(rear - seats - hole - sl), unit([0, .275, .96]), 1]
     # bracket: plate behind the panel with ears beside the bands, and a spine up to the screw on top
-    free = Q.slab(union([back(two(C2['mid'], 'mid', a), 'rear', a).offset(.7, RND, 2, 24) for a in STEPS]), xa - .3, xb + .3); ears = [(xa - 3.4, xa - .35), (xb + .35, xb + 3.4)]; ear = CS.batch_hull([circ(B1, 5.2), circ((-108, 122), 4.0), circ((-108, 109), 4.0)])
-    plate = lay(WALL + .1, 6.1, z) ^ (box((-1, 32), (-140, -60), (VENT['PANEL'][1] - 7.5, 121)) + box((-1, 8.65), (-140, -61.3), (100, 190))); m = whole(plate + (add([Q.slab(ear, *e) for e in ears]) ^ deep(WALL + .1, z)) + (add([Q.cylinder(p, k, -8.4, -WALL - .1, 5.2) for p, k in scr[::2]]) ^ box((-1, 60), (-140, -61.0), (0, 200)) ^ deep(WALL + .1, z)))
-    vent = Y.from_behind(pill(2.3), -200, -60) - whole(deep(4.1, z)) + Y.from_behind(pill(.3), -200, -60)
-    m = m - free - both(free) - rod(B1, d['BORE'], -60, 60) - rod(B1, 3.9, -xa + 3.4, xa - 3.4) - whole(add([rod(B1 + [q, 0], 3.2, xb + 3.4, 60) for q in (0, -.8, -1.6)])) - add([screw_m3(p, k, nut=5.9) for p, k in scr]) - vent; O['Back_Bracket'] = [biggest(m), np.array([0, 0, 1.0]), 1]
-    v = lay(.4, 3.9, z) ^ Y.from_behind(pill(-.15), -200, -60); flange = lay(WALL + .1, 3.9, z) ^ Y.from_behind(pill(2.0), -200, -60); slits = [rect((-40, 40), (Z0 + a, Z0 + b)) ^ pill(-1.3) for a, b in ((.75, 9), (-9, -.75))]; m = whole(v + flange) - Y.from_behind(union(slits) - rect((-.9, .9), (60, 130)), -200, -60); O['Vent'] = [biggest(m), np.array([0, 1.0, 0]), 1]
+    free = Q.slab(union([back(two(C2['mid'], 'mid', a), 'rear', a).offset(.7, RND, 2, 24) for a in STEPS]), xa - .3, xb + .3); ears = [(xa - 3.4, xa - .35), (xb + .35, xb + 3.4)]; ear = CS.batch_hull([circ(B1, 5.2), circ((-108, 122), 4.0), circ((-104.2, 87.0), 1.9)]); up = unit([0, .39, .92])          # the ears run down across the vent, behind its insert: in the printer they carry everything above the opening
+    plate = lay(WALL + .1, 6.1, z) ^ (box((-1, 32), (-140, -60), (VENT['PANEL'][1] - 7.5, 121)) + box((-1, 8.65), (-140, -61.3), (100, 190))); p, k = scr[2]; q = along([0, -60.0, p[2] - 6.8], [0, -1, 0], 0, 0, 90); tip = mf.Manifold.batch_hull([Q.cylinder(p, k, -8.4, -WALL - .1, 5.2), Q.cylinder(q, slope(q), -6.1, -WALL - .5, 3.0)]); m = whole(plate + (Q.cylinder(*scr[0], -8.4, -WALL - .1, 5.2) + tip) ^ box((-1, 60), (-140, -61.0), (0, 200)) ^ deep(WALL + .1, z)); ears = whole(add([Q.slab(ear, *e) for e in ears]) ^ deep(WALL + .1, z))
+    vent = Y.from_behind(pill(2.3), -200, -60) - whole(deep(4.1, z)) + Y.from_behind(pill(.3), -200, -60); over = Y.from_behind(pill(5.3) ^ rect((-20, 20), (99, 120)), -200, -60); low = lambda m, h: m.trim_by_plane((-up).tolist(), -h); vent = vent + low(over - whole(deep(4.1, z)), 59.4) + low(over, 57.5)          # the upper edge of the opening is level in the printer: a clean bridge
+    m = m - vent + (ears - (vent - whole(deep(4.1, z)))) - free - both(free) - rod(B1, d['BORE'], -60, 60) - rod(B1, 3.9, -xa + 3.4, xa - 3.4) - whole(add([rod(B1 + [q, 0], 3.2, xb + 3.4, 60) for q in (0, -.8, -1.6)])) - add([screw_m3(p, k, nut=5.9) for p, k in scr]); O['Back_Bracket'] = [biggest(biggest(m).trim_by_plane(up.tolist(), 5.85)), up, 1]          # cut flat at the lower end: it stands on it
+    v = lay(.4, 3.9, z) ^ Y.from_behind(pill(-.15), -200, -60); flange = lay(WALL + .1, 3.9, z) ^ Y.from_behind(pill(2.0), -200, -60); slits = [rect((-40, 40), (Z0 + a, Z0 + b)) ^ pill(-1.3) for a, b in ((.75, 9), (-9, -.75))]; m = whole(v + flange) - Y.from_behind(union(slits) - union([rect((e - .6, e + .6), (60, 130)) for e in (-10.8, 0, 10.8)]), -200, -60); O['Vent'] = [biggest(m), np.array([0, 0, 1.0]), 1]
     pair(O, 'Vent_Slot', biggest(lay(.35, 1.2, 'half') ^ Y.from_behind(slots(-.12), -200, -40)), [.55, -.83, 0])
-NAPE = dict(X=52.0, Z=(-31.5, -8.0), PROFILE=((-31.5, 78.0), (-20.0, 88.5), (-8.0, 99.0)), C=-2.0, T=3.0, TOP=22.0)          # shelf at the back: half width, from, to, (height, radius) of its hollow, centre of that curve, thickness, top of the glue sheet
+NAPE = dict(X=52.0, Z=(-31.5, -8.0), PROFILE=((-31.5, 78.0), (-20.0, 88.5), (-8.0, 99.0)), C=-5.5, T=3.0, TOP=12.0)          # shelf at the back: half width, from, to, (height, radius) of its hollow, centre of that curve, thickness, top of the glue sheet
 def hollow(e, z0, z1):
     """round hollow under the back of the skull, e mm larger"""
     d = NAPE; h, r = zip(*d['PROFILE']); f = np.polyfit(h, r, 2); z = np.linspace(z0, z1, 24); return CS([[(0, z0)] + [(float(np.polyval(f, max(q, h[0] - 7)) + e), float(q)) for q in z] + [(0, z1)]], mf.FillRule.EvenOdd).revolve(256).translate([0, d['C'], 0])
@@ -370,22 +377,23 @@ def cheek_pad():
     return (Y.star(k.depth(np.round(f + e, 3)), k.a, k.e) - Y.star(k.depth(np.round(f + T - e, 3)), k.a, k.e)) ^ Q.slab(line.offset(-.15, RND, 2, 48), 40, 140)
 def soft(O):
     """black foam tape on the rims, rubber trim on the lower edge, pads"""
-    t0, t1 = WALL + .03, WALL + TAPE - .03; one = lambda k, m: O.__setitem__('Soft_' + k, [m, None, 1]); two_ = lambda k, m: (one(k + '_Left', m), one(k + '_Right', both(m))); a, b = LINK['MID']; band = lambda z: lay(t0, t1, z) ^ (seam(-.7) - seam(-LIP + .3)); part = lambda k: O[k][0].simplify(.05); hard = lambda *k: add([around(part(q + '_Left'), .35, 7) for q in k])
-    m = (band('lip') ^ left ^ box((-1, 200), (-90, 0), (30, 200)) ^ scarf(-1, .6)) - box((a - 1.2, b + 1.2), (-80, -52.0), (140, 200)) - side_pass(); one('Seal_Crown', whole(m))
+    t0, t1 = WALL + .03, WALL + TAPE - .03; one = lambda k, m: O.__setitem__('Soft_' + k, [m, None, 1]); two_ = lambda k, m: (one(k + '_Left', m), one(k + '_Right', both(m))); band = lambda z: lay(t0, t1, z) ^ (seam(-.7) - seam(-LIP + .3)); part = lambda k: O[k][0].simplify(.05); hard = lambda *k: add([around(part(q + '_Left'), .35, 7) for q in k])
+    m = (band('lip') ^ left ^ box((-1, 200), (-90, 0), (30, 200)) ^ scarf(-1, .6)) - band_gap() - side_pass(); one('Seal_Crown', whole(m))
     two_('Seal_Tray', biggest((band('lock') ^ box((20, 200), (-60, 90), (-140, 64)) ^ scarf(1, .6) ^ above(-4.3)) - around(part('Knee_Rear_Left'), 1.0, 7)))
     big, out_ = bead(); foot = big - deep(WALL + .9, 'rim'); skin_ = foot - (out_ - deep(WALL + .02, 'rim')); m = (((skin_ ^ (nape_above(1.1) - nape_above(-3.6))) + (foot ^ (nape_above(1.1) - nape_above(.05)))) ^ seam(-.5) ^ joint(-1, .25)) - hard('Knee_Rear') - around(part('Nape_Shelf'), .3, 7); one('Rear_Trim', whole(m))
     k = LOCK; lock_ = uv(rect((k['U'][0] - .4, k['U'][1] + .4), (-20, 60)), -20, 40) ^ deep(WALL, 'lock'); way = uv(rect((-k['W'] - .6, k['W'] + .6), (0, 60)), -5, k['SLIDE'][1] + .55)          # beside the lock the trim has no inner leg; it stays clear of the red tab
     m = ((((skin_ ^ (rim(1.1) - rim(-3.6))) + (foot ^ (rim(1.1) - rim(.05)))) ^ seam(-BACK_GAP - .05) ^ joint(1, .25)) - lock_ - way) - hard('Lock_Body', 'Lock_Cover', 'Knee_Strip', 'Knee_Rear') - around(part('Tray_Left'), .15, 7); two_('Strip_Trim', add([q for q in m.decompose() if q.volume() > 40]))
-    d = NAPE; z0 = d['Z'][0] - 6; m = (hollow(0, z0, d['Z'][1]) - hollow(-8.5, z0, d['Z'][1])) ^ W.along_f(W.poly([(-47, -8.4), (47, -8.4), (44, -30), (24, -38), (-24, -38), (-44, -30)], 5), -140, -30)
+    d = NAPE; z0 = d['Z'][0] - 6; m = (hollow(-.12, z0, d['Z'][1]) - hollow(-8.5, z0, d['Z'][1])) ^ W.along_f(W.poly([(-47, -8.4), (47, -8.4), (44, -30), (24, -38), (-24, -38), (-44, -30)], 5), -140, -30)
     k = skin(); r = k.depth(.9); p = Y.C0 + k.n * r[..., None]; q = np.linspace(-51, 51, 69); end = np.sqrt(np.clip(1 - (np.maximum(np.abs(q) - 43, 0) / 8.4) ** 2, 0, 1)); low = lambda x: -37.5 - 9.0 * (np.abs(x) / 50) ** 2          # its lower edge is an arch too
     r = r - 4.5 * np.clip((low(p[..., 0]) + 9 - p[..., 2]) / 9, 0, 1.3) ** 2; top = Y.nape_z(q); mid = (top + low(q)) / 2; roll = CS([[(float(a), float(m_ + (t - m_) * e + 6 * (e > .5))) for a, m_, t, e in zip(q, mid, top, end)] + [(float(a), float(m_ + (b - m_) * e)) for a, m_, b, e in list(zip(q, mid, low(q), end))[::-1]]], mf.FillRule.NonZero)
     roll = (Y.star(r, k.a, k.e) ^ Y.from_behind(roll, -140, -52)) - nape_above(1.35) - hollow(-8.5, -60, 0) - around(part('Knee_Rear_Left'), .5, 7) - around(part('Knee_Rear_Right'), .5, 7)          # neck roll: the pad goes on round the shelf and shows below the arch
-    one('Nape', biggest(m + roll - around(part('Nape_Shelf'), .05, 7)))
+    one('Nape', biggest(m + roll - around(part('Nape_Shelf').simplify(.1), .25, 7)))
     fz = lambda p, r, x0, x1: Q.slab(W.poly(p, r), x0, x1)
-    m = (lay(WALL + .2, WALL + 9, 'half') ^ Y.from_behind(W.poly([(33, 24), (70, 34), (66, 92), (33, 92)], 8), -200, -40)) - hard('Knee_Rear') - around(part('Nape_Shelf'), .4, 7) - around(part('Back_Bracket'), .4, 7); two_('Rear_Pad', biggest(m))
+    m = (lay(WALL + .2, WALL + 6.5, 'half') ^ Y.from_behind(W.poly([(33, 24), (70, 34), (66, 92), (33, 92)], 8), -200, -40)) - hard('Knee_Rear') - around(part('Nape_Shelf'), .4, 7) - around(part('Back_Bracket'), .4, 7); two_('Rear_Pad', biggest(m))
     two_('Strip_Pad', biggest(strip_pad() - around(part('Strip_Left'), .1, 7) - hard('Knee_Strip') - around(part('Knee_Rear_Left'), .6, 7) - around(part('Lock_Body_Left'), .3, 7) - around(part('Tray_Left'), 1.2, 7) - O['Soft_Strip_Trim_Left'][0] - around(O['Soft_Nape'][0], 1.0, 7)))
     m = cheek_pad() - hard('Tray', 'Chin_Mount') - lock(add([mf.Manifold.cylinder(30, r, r, 48).translate([q, 0, -34]) for q, r in ((0, 7.5), (-14.0, 5.0), (18.4, 5.0))])); two_('Pad_Cheek', biggest(m))
-    B_, L_, H_ = Q.HEADS[58]; e = lambda q: mf.Manifold.sphere(1, 160).scale([B_ / 2 + q, L_ / 2 + q, H_ - 35 + q]).translate([0, 0, 35]); m = (e(9) - e(2.5)) ^ add([W.poly([(x - 11, a), (x + 11, a), (x + 11, b), (x - 11, b)], 7).extrude(120).translate([0, 0, 76]) for x, a, b in ((-52, -32, 24), (-26, -45, 42), (0, -47, 52), (26, -45, 42), (52, -32, 24))]); one('Pad_Crown', m)
+    B_, L_, H_ = Q.HEADS[58]; e = lambda q: mf.Manifold.sphere(1, 160).scale([B_ / 2 + q, L_ / 2 + q, H_ - 35 + q]).translate([0, HEAD[0], 35 + HEAD[1]]); m = (e(9) - e(2.5)) ^ add([W.poly([(x - 11, a), (x + 11, a), (x + 11, b), (x - 11, b)], 7).extrude(120).translate([0, HEAD[0], 76]) for x, a, b in ((-52, -32, 24), (-26, -45, 42), (0, -47, 52), (26, -45, 42), (52, -32, 24))]); one('Pad_Crown', m - around(part('Crown_Bracket'), .4, 7))
+    d = REST; one('Pad_Forehead', (skull(d['GAP'] - .05) - skull(1.5)) ^ W.along_f(W.poly([(-d['X'] + .5, d['Z'][0] + .5), (d['X'] - .5, d['Z'][0] + .5), (d['X'] - .5, d['Z'][1] - .5), (-d['X'] + .5, d['Z'][1] - .5)], 6), 40, 130))
 def screw(p, d, L, nut=None, head='button', r=1.5):
     """a metric screw: seat of its head, direction, length; nut: where the nut starts, and its height"""
     d = unit(d); k = r / 1.5; cap = ((2.85, 0), (2.85, -.45), (2.74, -.8), (2.5, -1.12), (2.05, -1.42), (1.5, -1.65)) if head == 'button' else ((1.5, 1.6), (3.0, 0)); low = cap[-1][1]
@@ -393,8 +401,8 @@ def screw(p, d, L, nut=None, head='button', r=1.5):
     return m if nut is None else m + Q.cylinder(p, d, nut[0], nut[0] + nut[1] * .7, 3.17 * k, seg=6) + Q.cylinder(p, d, nut[0] + nut[1] * .7 - .01, nut[0] + nut[1], 2.75 * k, seg=48)
 def cup(p, n): return Q.cylinder(p, n, -.48, .75, 4.6, 3.5, seg=64) - Q.cylinder(p, n, -.1, 2, 2.2, 3.3, seg=48)          # cup washer
 def metal(O):
-    M = lambda k, m: O.__setitem__('Metal_' + k, [m, None, 1]); two_ = lambda k, m: (M(k + '_Left', m), M(k + '_Right', both(m))); L = LINK; (x0, x1), (xa, xb) = L['SIDE'], L['MID']; k = KNEE; shown = lambda pts, nut: add([cup(p, n) + screw(p + n * .45, -n, 12, (nut + .46, 2.4)) for p, n in pts])
-    two_('Knee_Rear_Screws', shown([(p, KN) for p in knee_seats(-1)], 5.7)); two_('Strip_Screws', shown([(p, KN) for p in knee_seats(1)], 5.7)); M('Rear_Screws', shown(rear_screws(), 5.9))
+    M = lambda k, m: O.__setitem__('Metal_' + k, [m, None, 1]); two_ = lambda k, m: (M(k + '_Left', m), M(k + '_Right', both(m))); L = LINK; (x0, x1), (xa, xb) = L['SIDE'], L['MID']; k = KNEE; shown = lambda pts, nut, long=12: add([cup(p, n) + screw(p + n * .45, -n, long, (nut + .46, 2.4)) for p, n in pts])
+    two_('Knee_Rear_Screws', shown([(p, KN) for p in knee_seats(-1)], 5.7)); two_('Strip_Screws', shown([(p, KN) for p in knee_seats(1)], 5.7)); M('Rear_Screws', shown(rear_screws(), 5.9, 10))
     a0, a3 = k['REAR'][0][0], k['REAR'][1][1]; two_('Knee_Rear_Axle', screw(HA + KA * (a0 - .8), KA, 50) + khex(a3 + .1, a3 + 2.9, 2.75) + kcyl(a3 + 2.89, a3 + 4.1, 2.75) + Q.cylinder(HA, KA, a0 - .8, a0, 2.9, seg=48) - Q.cylinder(HA, KA, a0 - .7, a0 - .1, 2.0, seg=48) + Q.cylinder(HA, KA, a0 - .8, a0, 1.5, seg=32))
     side_ = lambda p, a, d, *q: screw(np.array([a, *p]), [d, 0, 0], *q); two_('Crown_Axle', side_(A1, xb + 3.4, -1, 25, (20.9, 4.0))); two_('Back_Bracket_Axle', side_(B1, xb + 3.4, -1, 25, (20.9, 4.0))); two_('Front_Axle', side_(A2, x0 + SUNK, 1, 30, (nut_x() - x0 - SUNK, 4.0))); two_('Knee_Rear_Side_Axle', side_(B2, x0 + SUNK, 1, 12, (x1 + .4 + 3.6 - x0 - SUNK, 2.4)))
     p, n = tiny_screw(); two_('Strip_Small', screw(p - n * .6, -n, 8)); d = LOCK; two_('Lock_Screws', add([screw(LO + LU * u + LV * v + LW * (d['END'] + 1.9), LW, 6) for u, v in d['SCREWS']]))
@@ -402,11 +410,89 @@ def metal(O):
     two_('Stud_Screws', add([screw(LO + LU * q, -LW, 10, (6.24, 2.4), 'flat') + Q.cylinder(LO + LU * q, -LW, 5.72, 6.23, 3.4, seg=48) for q in (-14.0, 18.4)])); st = LO + LW * d['UNDER']; two_('Stud', screw(st, -LW, 20, None, 'button', 2.5) + Q.cylinder(st, -LW, d['UNDER'] - 1.88, d['UNDER'] + 2.12, 4.6, seg=6) + Q.cylinder(st, -LW, d['UNDER'] + 6.73, d['UNDER'] + 11.7, 4.6, seg=6) + Q.cylinder(st, -LW, d['UNDER'] + 5.72, d['UNDER'] + 6.74, 5.0, seg=48))
     M('Crown_Rim_Screws', add([screw(q, -k, 8, None, 'flat') for q, k in crown_screws()])); q, n = side_screw(); two_('Side_Rim_Screw', screw(q, -n, 10, None, 'flat'))
 
+HEAD = (-3.5, 1.0)          # the head sits this much further back and higher than in the first version: room for the glasses in front of the eyes
+def skull(q=0.0): B_, L_, H_ = Q.HEADS[58]; return mf.Manifold.sphere(1, 160).scale([B_ / 2 + q, L_ / 2 + q, H_ - 35 + q]).translate([0, HEAD[0], 35 + HEAD[1]])          # a 58 cm head in its place, q mm larger
+def dots(*p, r=.4): return mf.Manifold.batch_hull([mf.Manifold.sphere(r, 12).translate([float(c) for c in q]) for q in p])          # rounded solid between points
+def seen(m, x): return m.transform(np.array([[0, 1, 0, 0], [0, 0, 1, 0], [1, 0, 0, 0]], float)).slice(float(x))          # cut at x, as an outline in (F, z)
+FACE = ((21.5, 10.8), (33.2, 10.0))          # screws that hold the face to the sides (F, z), where a straight key reaches them from outside
+def face_joint(O):
+    """the face's ears are screwed to the sides here.  The old holes sat behind the side's own edge, where no key gets in: they are filled"""
+    x, T = W.S['RECESS_X'], W.S['WALL']; e0 = x + W.S['EAR_IN']; e1 = e0 + W.S['EAR_THICK']; X = np.array([1.0, 0, 0]); at = lambda q, a: np.array([a, *q]); bolts = add([Q.cylinder(at(q, x), X, -T - 2, 9, 1.7) for q in FACE])
+    s, j = O['Side_Left'][0], O['Jaw'][0]; s = biggest(s + add([Q.cylinder(at(q, x), X, -T, 0, 1.8) for q in W.FACE_SCREWS]) - bolts); f = add([Q.cylinder(at(q, e0), X, .02, e1 - e0 - .02, 3.3) for q in W.FACE_SCREWS]); h = add([Q.countersunk(at(q, e1), X, depth=5) for q in FACE]); j = biggest(j + f + both(f) - h - both(h)); O['Side_Left'][0], O['Side_Right'][0], O['Jaw'][0] = s, both(s), j
+    m = Q.slab(CS.batch_hull([circ((20.6, 9.7), 5.2), circ((38.0, 9.2), 5.2)]) ^ seen(s, x - T / 2).offset(-.8, RND, 2, 32) ^ seen(j, (e0 + e1) / 2).offset(-.8, RND, 2, 32), x + .08, e0 - .08) - bolts; m = biggest(W.seated(m, [s, j], .1)); b = m.bounding_box(); O['Face_Spacer'] = [biggest(m ^ m.mirror([1, 0, 0]).translate([b[0] + b[3], 0, 0])), X, 2]          # both faces alike, so one file serves left and right
+TEMPLE = dict(F=(27.0, 42.0), TOP=((91.7, 47.7), (81.7, 50.7)), LOW=((91.7, 17.0), (86.8, 8.5)), T=1.2, FLARE=3.5)          # guide for the glasses: from, to; upper lip and lower ramp from the floor to their ends (x, z); half the thickness; how much wider at both ends
+def glasses_guide(O):
+    """open channel at each side in which the temple of the glasses lies free.  The ramp below lifts the helmet onto the temple when it is put on; nothing holds the glasses, so they stay on the face.  Both ends are alike, so one file serves left and right"""
+    d = TEMPLE; f0, f1 = d['F']; T = d['T']; up, low = d['TOP'], d['LOW']; a = up[0][0]; st = [(f0, .5, 1.0), (f0 + .6, 1.0, .92), (f0 + 6.5, 1.0, 0.0), (f1 - 6.5, 1.0, 0.0), (f1 - .6, 1.0, .92), (f1, .5, 1.0)]
+    def wall(p, q): c = [W.along_f(CS.batch_hull([CS.circle(T * t, 24).translate((u[0], u[1] + u[2] * w * d['FLARE'])) for u in (p, q)]), f - .005, f + .005) for f, t, w in st]; return add([mf.Manifold.batch_hull([u, v]) for u, v in zip(c, c[1:])])
+    m = wall((*up[0], 1), (*up[1], 1)) + wall((*low[0], -1), (*low[1], -1)) + wall((*low[0], -1), (*up[0], 1)) + W.along_f(W.poly([(a, 23.0), (98.0, 30.5), (104.0, 30.5), (104.0, 51.5), (a, 51.5)], 1.0), f0, f1)
+    s = O['Side_Left'][0]; x = W.S['RECESS_X'] - W.S['WALL']; r_, L = W.S['PIN_D'] / 2 + W.S['JOINT_CLEARANCE'], W.S['PIN_DEEP'] + .3; m = m - add([Q.cylinder([x, (f0 + f1) / 2, z], [1.0, 0, 0], -L, 2, r_) for z in (Q.GUIDE[2] + 4.5, Q.GUIDE[3] - 4.5)]) - shifted((s ^ box((95, 125), (f0 - 2, f1 + 2), (14, 60))).simplify(.03), [1, 0, 0], 8, 2.0); O['Glasses_Guide'] = [biggest(Q.eased(biggest(m), [s.simplify(.02)], .1)), np.array([0, 1.0, 0]), 2]
+def brow_cord(r, x=300): c = np.load(os.path.join(HERE, 'base', 'brow_cord.npz'))['way'].astype(float)[::4]; c = c[np.abs(c[:, 0]) < x]; return add([dots(a, b, r=r) for a, b in zip(c, c[1:])])          # the round cord in the forehead seam
+REST = dict(Z=(66.5, 89.0), X=41.0, GAP=8.5, T=2.0, FOOT=18.0, ARM=27.0, RIB=1.1, TOP=82.0, PLAN=[(9.0, 143), (9.0, 137.2), (17.6, 129.0), (19.6, 118.0), (22.2, 118.0), (24.6, 128.0), (24.6, 143)])          # rest for the forehead: from, to; half its width; room for the foam; its thickness; where its two feet and its two arms stand (x); half the arms' thickness and how high they go
+def forehead_rest(O):
+    """light bridge behind the brow for the foam at the forehead.  It holds the head back, so that the glasses do not touch the front.  Glued to the inside of both sides; it also ties them together"""
+    d = REST; z0, z1 = d['Z']; X = d['X']; near = (add([O['Side_Left'][0], O['Side_Right'][0]]) ^ box((-46, 46), (100, 155), (60, 96))).simplify(.03); wall = shifted(near, [0, -1, 0], 2.4, .8); rest = shifted(near, [0, 1, 0], 26, 2.0); plan_ = lambda c, a, b: c.extrude(b - a).translate([0, 0, a])          # outline in (x, F)
+    plate = (skull(d['GAP'] + d['T']) - skull(d['GAP'])) ^ W.along_f(CS([[(-X, z0), (X, z0), (X, z1 - 6), (X - 6, z1), (6 - X, z1), (-X, z1 - 6)]], mf.FillRule.NonZero), 40, 130); arm = plan_(Q.bar((d['ARM'], 82.0), (d['FOOT'], 142.0), d['RIB']), z0, d['TOP']); foot = plan_(CS([d['PLAN']], mf.FillRule.NonZero).offset(-1.2, RND, 2, 32).offset(1.2, RND, 2, 32), z0, 80.0); cord = brow_cord(CORD['R'] + .7, 48) + add([dots(a, b, r=q + .5) for a, b, q in CORD['PLUGS'][:2]])
+    m = plate + (whole(arm) - skull(d['GAP'] + .5)) + whole(foot - cord) - rest; O['Forehead_Rest'] = [biggest(Q.eased(biggest(m), [near], .12)), np.array([0, 0, 1.0]), 1]
+def easier(O):
+    """small changes inside the old front, so that its parts print without supports: wedges under edges that would start in the air, and a few tips cut flat"""
+    w = dots((116, 13, 12.6), (122, 13, 12.6), (115.6, 20.3, 5.2), (118, 20.3, 5.0), (122, 20.3, 3.6), (116, 13, 5), (122, 13, 4)) + dots((51.5, 123.0, 67.0), (58.0, 122.0, 67.0), (52.0, 127.0, 71.5), (58.5, 125.5, 71.5), (52.0, 127.5, 66.0), (58.5, 126.0, 66.0)); s = biggest(O['Side_Left'][0] + w); O['Side_Left'][0], O['Side_Right'][0] = s, both(s)
+    t = box((26, 33), (133, 139), (18.8, 21)); j, u = O['Jaw'][0], unit(np.asarray(O['Jaw'][1], float)); e = add([box((110.35, 112.75), q, (9, 40)) for q in ((15.7, 18.3), (24.6, 27.4), (36.4, 39.2))]).trim_by_plane(u.tolist(), float((R.arrays(j)[0] @ u).min())); O['Jaw'][0] = biggest(j - t - both(t) + e + both(e));          # three short posts on each ear, hidden behind the pods: the ears stand on the bed with them
+    t = box((82, 86), (105, 108.3), (53, 54.45)); g = add([dots((x, 123.6, 68.0), (x, 128.8, 68.0), (x, 128.8, 62.8)) for x in (37.4, 38.0, 38.6)]); O['Brow'][0] = biggest(O['Brow'][0] - t - both(t) + g + both(g))
+    t = box((90, 95.55), (34.5, 39), (135.9, 141)); c = biggest(O['Crown_Left'][0] - t); O['Crown_Left'][0], O['Crown_Right'][0] = c, both(c)
+def chin_ends(O):
+    """the ends of the chin cradle go down to its lower side, so that they lie on the bed too"""
+    m = O['Chin_Cradle'][0]; f0 = W.DOOR['CHIN_F'][0]; c = m.transform(np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, 0]], float)).slice(-(f0 + 9.0)) ^ rect((-120, 120), (-86, -40)); top = c.bounds()[3]; O['Chin_Mount_Left'][1] = O['Chin_Mount_Right'][1] = np.array([0, 0, -1.0]); O['Chin_Cradle'][0] = biggest(m + W.along_f(c, f0, f0 + 9.1).trim_by_plane(unit([0, 1, -1]).tolist(), float(unit([0, 1, -1]) @ [0, f0 + 5.0, top])))
+def flat_feet(O):
+    """parts with a curved underside are cut flat there, so that they stand well in the printer.  What they are glued or screwed to gets the missing layer instead: they still touch all over"""
+    def cut(k, d, to=None, gap=.1):
+        """cuts the part k flat, d above its lowest point; returns the layer by which `to`, the part it lies against, has to rise there"""
+        m, up, _ = O[k]; u = unit(np.asarray(up, float)); h = float((R.arrays(m)[0] @ u).min() + d); keep, off = m.split_by_plane(u.tolist(), h); O[k][0] = biggest(keep)
+        if k.endswith('_Left'): O[k[:-4] + 'Right'][0] = both(O[k][0])
+        if to is None: return
+        M = Q.frame(u); c = Q.turned(off, M).project(); b = c.bounds(); near = Q.turned(to, M) ^ box((b[0] - 1, b[2] + 1), (b[1] - 1, b[3] + 1), (h - d - 5, h + 1)); return Q.turned(add([near.translate([0, 0, float(q)]) for q in np.arange(.15, d + .5, .15)]) ^ c.extrude(d + 5).translate([0, 0, h - gap - d - 5]), M.T)          # its own thick wall, lifted in small steps: no loose films where the layer is thin
+    s = biggest(O['Side_Left'][0] + cut('Side_Bracket_Left', 2.0, O['Side_Left'][0])); O['Side_Left'][0], O['Side_Right'][0] = s, both(s)
+    p = cut('Knee_Rear_Left', .45, O['Rear_Shell'][0]); O['Rear_Shell'][0] = biggest(O['Rear_Shell'][0] + p + both(p)); cut('Crown_Bracket', .25); cut('Vent_Slot_Left', .6)
+# ---------------------------------------------------------------------------------------------- thin feet for the printer: only in the STL files, they snap off after printing
+FEET = dict(T=.86, GAP=.2, BITE=.3, TOOTH=.9, EVERY=4.5, PLATE=2.2, HIGH=.4, WINDOW=6.5)          # thickness of the walls; one layer of air under the part; how deep the teeth reach into it, their length and distance; base plate: how far it sticks out, its height; width of the openings that save plastic
+def feet(m, up, paths, tall=34.0, base=None, every=None):
+    """thin walls from the bed up to the underside of a part, along lines (points in the helmet, or x and y in the printer).  They end one layer below the part and hold it with small teeth only"""
+    d = FEET; M = Q.frame(up); L = Q.turned(m, M); z0 = L.bounding_box()[2]; out = []; H = tall
+    for p in paths:
+        p = np.asarray(p, float); p = (p @ M.T)[:, :2] if p.shape[1] == 3 else p; lo, hi = p.min(0) - 5, p.max(0) + 5; near = (L ^ box((lo[0], hi[0]), (lo[1], hi[1]), (z0 - 1, z0 + tall + 1))).simplify(.01); up_ = lambda c, h: c.extrude(h).translate([0, 0, z0]) if c.area() > 0 else mf.Manifold(); under = near + near.translate([0, 0, -d['GAP']])
+        lower = lambda w: add([q for q in w.decompose() if q.bounding_box()[2] < z0 + .05] or [mf.Manifold()]); line = union([Q.bar(a, b, d['T'] / 2) for a, b in zip(p, p[1:])]); t = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]; on = lambda s: np.array([np.interp(s, t, p[:, i]) for i in (0, 1)]); way = lambda s: unit(on(min(s + .4, t[-1])) - on(max(s - .4, 0)))
+        turn = lambda s: np.array([[*way(s)], [-way(s)[1], way(s)[0]]]); across = lambda s, c, w: c.extrude(w).translate([0, 0, -w / 2]).transform(np.column_stack([np.array([[way(s)[0], 0, -way(s)[1]], [way(s)[1], 0, way(s)[0]], [0, 1.0, 0]]), [*on(s), z0]]))          # outline (along the line, up) made solid across the line
+        def room(s): h = near.ray_cast([*on(s), z0 - .5], [*on(s), z0 + tall]); return min([q.position[2] for q in h] or [z0 + tall]) - z0
+        r_ = np.array([q if q < tall - .01 else 0.0 for q in map(room, np.linspace(0, t[-1], 60))]); H = min(tall, (r_.max() or tall) + 1.0); top = mf.Manifold()
+        if len(p) == 2: e = np.linspace(-t[-1] / 2, t[-1] / 2, 60); top = across(t[-1] / 2, CS([[(-t[-1] / 2 - 2, H + 1), (-t[-1] / 2 - 2, r_[0] + .2), *zip(e, np.where(r_ > 0, r_ + .2, 0)), (t[-1] / 2 + 2, r_[-1] + .2), (t[-1] / 2 + 2, H + 1)]], mf.FillRule.NonZero), 4)          # nothing above the underside, nor beside the part
+        n = max(1, int(round((t[-1] - 1.0) / (every or d['EVERY'])))); teeth = [Q.bar(on(s) - way(s) * d['TOOTH'] / 2, on(s) + way(s) * d['TOOTH'] / 2, d['T'] / 2 - .01) for s in np.linspace(.5, t[-1] - .5, n + 1)]; w = d['WINDOW']; holes = []
+        for s in np.arange((t[-1] % (w + 3.5)) / 2 + (w + 3.5) / 2, t[-1] - w / 2 - 1.0, w + 3.5):
+            h = min(room(max(s + q, 0)) for q in (-w / 2, 0, w / 2)) - 1.6
+            if h - w / 2 > 1.2: holes.append(across(s, CS([[(-w / 2, d['HIGH']), (w / 2, d['HIGH']), (w / 2, h - w / 2), (0, h), (-w / 2, h - w / 2)]]), 6))
+        plate = up_(line.offset(base or d['PLATE'], RND, 2, 32), d['HIGH']) - under - up_(near.slice(z0 + .1).offset(.25, RND, 2, 24), 1); out.append(lower(up_(line, H) - under - top) - add(holes or [mf.Manifold()]) + lower(up_(union(teeth), H) - near.translate([0, 0, d['BITE']]) - top.translate([0, 0, d['BITE'] + .2])) + plate)
+    m = Q.turned(add(out), M.T); assert m.volume() > 0; return m
+def ribs(m, up, step=6.0, flat=38.0, low=.55, high=16.0):
+    """lines (x and y in the printer) under every place of the underside that is flatter than this and close above the bed"""
+    L = Q.turned(m, Q.frame(up)); b = L.bounding_box(); z0 = b[2]; mid = np.array([(b[0] + b[3]) / 2, (b[1] + b[4]) / 2]); r = np.hypot(b[3] - b[0], b[4] - b[1]) / 2; t = np.arange(-r, r, .4); out = []
+    for a in np.arange(-r, r, step):
+        ok = []
+        for q in t: h = L.ray_cast([mid[0] + q, mid[1] + a, z0 - 1.0], [mid[0] + q, mid[1] + a, z0 + high]); h = min(h, key=lambda e: e.position[2]) if h else None; ok.append(h is not None and low < h.position[2] - z0 < high and -h.normal[2] > math.cos(math.radians(flat)))
+        i = np.where(ok)[0]; out += [[(mid[0] + t[g[0]], mid[1] + a), (mid[0] + t[g[-1]], mid[1] + a)] for g in np.split(i, np.where(np.diff(i) > 5)[0] + 1) if len(g) > 6]
+    return out
+def break_off(O):
+    """the feet of the parts that would otherwise stand on a small tip or start in the air"""
+    P = {}; m, up, _ = O['Rear_Shell']; M = Q.frame(up); L = Q.turned(m, M); b = L.bounding_box(); L = (L ^ box((b[0], b[3]), (b[1], b[4]), (b[2] - 1, b[2] + 16))).simplify(.02); rim = []
+    for x in np.linspace(-62, 62, 32): v = R.arrays(L ^ box((x - .15, x + .15), (-300, 300), (-300, 300)))[0]; i = int(np.argmin(v[:, 2])); rim.append((x, v[i, 1] + .4))          # the lowest line of the arched rim
+    v = VENT; P['Rear_Shell'] = feet(m, up, [rim]) + whole(add([box((x - .43, x + .43), (-140, -60), (v['Z'] - v['R'] - .4, v['Z'] + v['R'] + .4)) for x in (0, 9)]) ^ lay(.25, 2.4, 'half'))          # and three thin posts in the opening of the grille
+    P['Tray_Left'] = feet(*O['Tray_Left'][:2], [[(89.3, -22.9), (100.9, -22.9), (100.9, -15.7), (101.4, -8.0), (102.3, 3.4)]]); t = feet(*O['Jaw'][:2], [[(26.3, 136.4, 18.8), (31.9, 135.7, 18.8)]]); P['Jaw'] = t + both(t); P['Mount_Left'] = feet(*O['Mount_Left'][:2], [[(0, 126.3, 111.3), (0, 135.9, 114.9)]])
+    for k in ('Side_Bracket', 'Knee_Rear'): m, up, _ = O[k + '_Left']; P[k + '_Left'] = feet(m, up, ribs(m, up), base=.5, every=9.0)          # their glue faces lie just above the bed: thin ribs carry them
+    for k in ('Tray', 'Mount', 'Side_Bracket', 'Knee_Rear'): P[k + '_Right'] = both(P[k + '_Left'])
+    return P
 def front_screws(O):
     """screws of the front that were there before: face to sides (from outside, under the pods) and pods (from inside)"""
-    S = W.S; x = S['RECESS_X']; e = x + S['EAR_IN'] + S['EAR_THICK']; X = np.array([1.0, 0, 0]); m = add([screw(np.array([e, *q]), -X, 12, (e - x + 3.2, 2.4), 'flat') for q in W.FACE_SCREWS] + [screw(np.array([x + 1.4, *q]), X, 10) for q in Q.POD_SCREWS]); O['Metal_Face_Screws_Left'] = [m, None, 1]; O['Metal_Face_Screws_Right'] = [both(m), None, 1]
+    S = W.S; x = S['RECESS_X']; e = x + S['EAR_IN'] + S['EAR_THICK']; X = np.array([1.0, 0, 0]); m = add([screw(np.array([e, *q]), -X, 12, (e - x + 3.2, 2.4), 'flat') for q in FACE] + [screw(np.array([x + 1.4, *q]), X, 10) for q in Q.POD_SCREWS]); O['Metal_Face_Screws_Left'] = [m, None, 1]; O['Metal_Face_Screws_Right'] = [both(m), None, 1]
 
-CORD = dict(R=3.2, PLUGS=(((38.6, 121.0, 72.6), (38.6, 121.0, 72.6), 3.6), ((26.6, 123.6, 65.0), (27.4, 122.8, 69.5), 2.8), ((77.3, 108.4, 62.6), (81.5, 104.6, 62.8), 4.2), ((86.9, 88.7, 74.2), (91.8, 83.6, 75.0), 3.4), ((109.6, 8.4, 14.6), (109.6, 8.4, 14.6), 3.6)))          # radius; short ends of the cord that fill five small holes on each side: from, to, radius
+CORD = dict(R=2.7, PLUGS=(((38.6, 121.0, 72.6), (38.6, 121.0, 72.6), 3.6), ((26.6, 123.6, 65.0), (27.4, 122.8, 69.5), 2.8), ((77.3, 108.4, 62.6), (81.5, 104.6, 62.8), 4.2), ((86.9, 88.7, 74.2), (91.8, 83.6, 75.0), 3.4), ((109.6, 8.4, 14.6), (109.6, 8.4, 14.6), 3.6)))          # radius; short ends of the cord that fill five small holes on each side: from, to, radius
 def brow_seal(O):
     """soft round cord in the seam between brow and sides, pressed in from the inside (its way: base/make_cord.py), and short ends of it in small holes; drawn as it lies when it is pressed in"""
     c = np.load(os.path.join(HERE, 'base', 'brow_cord.npz'))['way'].astype(float)[::4]; bar_ = lambda a, b, r, n=20: mf.Manifold.batch_hull([mf.Manifold.sphere(r, n).translate(list(map(float, q))) for q in (a, b)]); ends = [bar_(*q, 32) for q in CORD['PLUGS']]; out = []
@@ -418,19 +504,30 @@ def brow_seal(O):
         out.append(biggest(m))
     O['Soft_Seal_Brow'] = [add(out), None, 1]
 
+SOLID = ('Band', 'Side_Band', 'Side_Bracket', 'Crown_Bracket', 'Back_Bracket', 'Knee', 'Lock', 'Stud', 'Tray', 'Guide', 'Chin')          # parts that carry load: 6 walls and full infill
+ORDER = 'Crown Side Jaw Brow Face_Spacer Pin Mount Pod Tab Ribbed_Trim Plug_Brow Plug_Chin Forehead_Rest Glasses_Guide Chin_Cradle Chin_Mount Fan_Seat Cable_Clip Crown_Bracket Side_Bracket Cap Band Side_Band Rear_Shell Back_Bracket Nape_Shelf Vent Vent_Slot Knee_Rear Strip Knee_Strip Lock_Body Lock_Slide Lock_Cover Button Tray Stud_Base Guide'.split()          # numbers of the parts: in front of the file names and in the exploded view
+def number(k): return ORDER.index(k.removesuffix('_Left').removesuffix('_Right')) + 1
+def folder(k): return 'solid_6_walls' if k.startswith(SOLID) else 'shell_3_walls'
+def named(k): return k[:-4] + 'Right' if k.endswith('Left') else k[:-5] + 'Left' if k.endswith('Right') else k          # name of the file: left and right are the wearer's
 def make(say=lambda *a: None):
-    O = base(); mend(O); say('front'); r, s = shells(O); O['Rear_Left'] = [r, None, 1]; pair(O, 'Strip', s, [0, -.719, -.695]); say('shells'); knee(O); locks(O); stud(O); say('hinges and locks'); lips(O); tray(O); say('recess'); arms(O); say('bands'); rear_parts(O); nape(O); say('back piece'); W.chin(O); T = dict(O); W.supports(T); O['Face_Spacer'] = T['Face_Spacer']; plugs(O); ribbed_trim(O); soft(O); metal(O); front_screws(O); brow_seal(O); say('soft parts and screws'); return {k: v for k, v in O.items() if not k.startswith('_')}
+    O = base(); mend(O); easier(O); face_joint(O); say('front'); r, s = shells(O); O['Rear_Left'] = [r, None, 1]; pair(O, 'Strip', s, [0, -.719, -.695]); say('shells'); knee(O); locks(O); stud(O); say('hinges and locks'); lips(O); tray(O); say('recess'); arms(O); say('bands'); rear_parts(O); nape(O); flat_feet(O); say('back piece'); W.chin(O); chin_ends(O); glasses_guide(O); forehead_rest(O); plugs(O); ribbed_trim(O); soft(O); metal(O); front_screws(O); brow_seal(O); say('soft parts and screws'); return {k: v for k, v in O.items() if not k.startswith('_')}
 FRONT = ('Jaw', 'Side_L', 'Side_R', 'Crown_L', 'Crown_R', 'Brow', 'Mount', 'Pod', 'Tab')          # old shapes with many small triangles: a file 0.02 mm coarser is half as big
 def as_written(q):
-    """the part as its file will hold it: rounding the corners can leave flat slivers hanging on an edge; they are left out"""
-    V, T = R.arrays(q); u, i = np.unique(V.astype(np.float32), axis=0, return_inverse=True); k = mf.Manifold(mf.Mesh(u, i.reshape(-1)[T].astype(np.uint32))).decompose(); return q if len(k) == 1 else max(k, key=lambda a: a.volume())
+    """the part as its file will hold it.  Rounding the corners can fold tiny triangles or leave flat slivers on an edge: they are taken out until every edge has exactly two sides"""
+    for e in (0, .004, .008, .012, .016, .02, .03):
+        V, T = R.arrays(q.simplify(e) if e else q); u, i = np.unique(V.astype(np.float32), axis=0, return_inverse=True); T = i.reshape(-1)[T]; T = T[(T[:, 0] != T[:, 1]) & (T[:, 1] != T[:, 2]) & (T[:, 0] != T[:, 2])]; k = mf.Manifold(mf.Mesh(u, T.astype(np.uint32)))
+        if k.status() != mf.Error.NoError: continue
+        k = biggest(k); V, T = R.arrays(k); u, i = np.unique(V.astype(np.float32), axis=0, return_inverse=True); T = i.reshape(-1)[T].astype(np.int64); a, b = [np.concatenate([T[:, x] * len(u) + T[:, y] for x, y in o]) for o in (((0, 1), (1, 2), (2, 0)), ((1, 0), (2, 1), (0, 2)))]
+        if len(np.unique(a)) == len(a) and np.array_equal(np.sort(a), np.sort(b)) and abs(k.volume() / q.volume() - 1) < .01: return k
+    raise ValueError('this file would not be closed')
 if __name__ == '__main__':
     t0 = time.time(); say = lambda *q: print('%5.0fs' % (time.time() - t0), *q, flush=True); O = make(say); out = os.path.join(HERE, 'print_parts'); os.makedirs(out, exist_ok=True); os.makedirs(os.path.join(HERE, 'checks'), exist_ok=True)
-    for f in os.listdir(out): os.remove(os.path.join(out, f))
-    ix = {}
+    for d, _, fs in os.walk(out): [os.remove(os.path.join(d, f)) for f in fs]
+    for f in ('shell_3_walls', 'solid_6_walls'): os.makedirs(os.path.join(out, f), exist_ok=True)
+    ix = {}; extra = break_off(O)
     for k, (m, up, n) in O.items():
         if k.startswith(('Soft_', 'Metal_')): continue
-        m = O[k][0] = Q.clean(m); assert m.volume() > 0, k + ' is empty'; q = Q.laid(m, up); b = q.bounding_box(); f = k + ('_x%d' % n if n > 1 else '') + '.stl'; Q.write_stl(os.path.join(out, f), as_written(q.simplify(.02 if k.startswith(FRONT) else .006)))
-        ix[k] = dict(file=f, count=n, size=[round(b[3] - b[0], 1), round(b[4] - b[1], 1), round(b[5], 1)], cm3=round(q.volume() / 1000, 2)); print('%-20s x%-2d %6.1f x %6.1f x %6.1f  %7.1f cm3  pieces %d %s' % (k, n, *ix[k]['size'], q.volume() / 1000, len(q.decompose()), '' if max(ix[k]['size']) <= 250 else 'TOO LARGE'))
-    json.dump(dict(link=LINK, knee=KNEE, lock=LOCK, parts=ix), open(os.path.join(out, 'parts_index.json'), 'w'), indent=1)
-    pickle.dump({k: (*R.arrays(m), up, n) for k, (m, up, n) in O.items()}, open(os.path.join(HERE, 'checks', 'parts.pkl'), 'wb'), 4); say('written')
+        m = O[k][0] = Q.clean(m); assert m.volume() > 0, k + ' is empty'; q = Q.laid(m, up); j = named(k); f = '%s/%02d_%s' % (folder(k), number(k), j) + ('_x%d' % n if n > 1 else '') + '.stl'; w = Q.laid(Q.clean(m + extra[k]), up) if k in extra else q; Q.write_stl(os.path.join(out, f), as_written(w.simplify(.02 if k.startswith(FRONT) else .006))); b = w.bounding_box()
+        ix[j] = dict(file=f, count=n, size=[round(b[3] - b[0], 1), round(b[4] - b[1], 1), round(b[5], 1)], cm3=round(q.volume() / 1000, 2), **(dict(feet_cm3=round(extra[k].volume() / 1000, 2)) if k in extra else {})); print('%-20s x%-2d %6.1f x %6.1f x %6.1f  %7.1f cm3  pieces %d %s' % (j, n, *ix[j]['size'], q.volume() / 1000, len(q.decompose()), '' if max(ix[j]['size']) <= 250 else 'TOO LARGE'))
+    json.dump(dict(link=LINK, knee=KNEE, lock=LOCK, parts={k: ix[k] for k in sorted(ix, key=lambda k: (number(k), k))}), open(os.path.join(out, 'parts_index.json'), 'w'), indent=1)
+    pickle.dump({k: (*R.arrays(m), up, n) for k, (m, up, n) in O.items()}, open(os.path.join(HERE, 'checks', 'parts.pkl'), 'wb'), 4); pickle.dump({k: R.arrays(m) for k, m in extra.items()}, open(os.path.join(HERE, 'checks', 'feet.pkl'), 'wb'), 4); say('written')

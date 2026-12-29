@@ -1,15 +1,15 @@
-points on the parts: {'open': 73735, 'folded': 73639, 'shut': 72470, 'foam': 77072}
-back piece UP                head 54 cm: in place   9.8 mm free; best way out    9.0 mm at its tightest (head moved F -18, z +10, tilt -20; touches the helmet at x 79 F 27 z 31)
-back piece UP                head 58 cm: in place   3.8 mm free; best way out    3.0 mm at its tightest (head moved F -20, z +10, tilt -20; touches the helmet at x 79 F 27 z 31)
-back piece UP                head 60 cm: in place   0.4 mm free; best way out   -0.2 mm at its tightest (head moved F -12, z +8, tilt -10; touches the helmet at x -77 F -12 z 77)
-UP, strips folded in         head 54 cm: in place   9.8 mm free; best way out    9.0 mm at its tightest (head moved F -18, z +10, tilt -20; touches the helmet at x 79 F 27 z 31)
-UP, strips folded in         head 58 cm: in place   3.8 mm free; best way out    3.0 mm at its tightest (head moved F -20, z +10, tilt -20; touches the helmet at x 79 F 27 z 31)
-UP, strips folded in         head 60 cm: in place   0.4 mm free; best way out   -0.2 mm at its tightest (head moved F -12, z +8, tilt -10; touches the helmet at x -77 F -12 z 77)
-SHUT, hard parts only        head 54 cm: in place   9.1 mm free; best way out  -19.5 mm at its tightest (head moved F -5, z -90, tilt +0; touches the helmet at x -1 F 63 z -99)
-SHUT, hard parts only        head 58 cm: in place   3.0 mm free; best way out  -26.5 mm at its tightest (head moved F -15, z -95, tilt -10; touches the helmet at x -1 F 63 z -92)
-SHUT, hard parts only        head 60 cm: in place  -0.1 mm free; best way out  -29.0 mm at its tightest (head moved F -15, z -90, tilt -10; touches the helmet at x 0 F -80 z -32)
-SHUT, 8 mm foam              head 54 cm: in place   5.0 mm free; best way out  -25.0 mm at its tightest (head moved F -5, z -90, tilt +0; touches the helmet at x 4 F -72 z -32)
-SHUT, 8 mm foam              head 58 cm: in place  -3.0 mm free; best way out  -31.9 mm at its tightest (head moved F -10, z -90, tilt -10; touches the helmet at x -1 F 63 z -84)
-SHUT, 8 mm foam              head 60 cm: in place  -7.0 mm free; best way out  -34.0 mm at its tightest (head moved F -10, z -90, tilt -10; touches the helmet at x -1 F 63 z -84)
+points on the parts: {'open': 74177, 'folded': 74077, 'shut': 72942, 'foam': 76763}
+back piece UP                head 54 cm: in place  10.6 mm free; best way out    8.9 mm at its tightest (head moved F -20, z +10, tilt -25; touches the helmet at x -11 F 93 z 89)
+back piece UP                head 58 cm: in place   4.5 mm free; best way out    3.3 mm at its tightest (head moved F -12, z +8, tilt -15; touches the helmet at x -2 F 102 z 73)
+back piece UP                head 60 cm: in place   2.1 mm free; best way out   -0.2 mm at its tightest (head moved F -12, z +8, tilt -10; touches the helmet at x -77 F -12 z 77)
+UP, strips folded in         head 54 cm: in place  10.6 mm free; best way out    8.9 mm at its tightest (head moved F -20, z +10, tilt -25; touches the helmet at x -11 F 93 z 89)
+UP, strips folded in         head 58 cm: in place   4.5 mm free; best way out    3.3 mm at its tightest (head moved F -12, z +8, tilt -15; touches the helmet at x -2 F 102 z 73)
+UP, strips folded in         head 60 cm: in place   2.1 mm free; best way out   -0.2 mm at its tightest (head moved F -12, z +8, tilt -10; touches the helmet at x -77 F -12 z 77)
+SHUT, hard parts only        head 54 cm: in place   9.8 mm free; best way out  -17.1 mm at its tightest (head moved F -10, z -95, tilt +0; touches the helmet at x -2 F -83 z -32)
+SHUT, hard parts only        head 58 cm: in place   3.7 mm free; best way out  -24.8 mm at its tightest (head moved F -10, z -95, tilt +0; touches the helmet at x 0 F -84 z -32)
+SHUT, hard parts only        head 60 cm: in place  -1.1 mm free; best way out  -27.8 mm at its tightest (head moved F -10, z -95, tilt +0; touches the helmet at x 0 F -84 z -32)
+SHUT, 8 mm foam              head 54 cm: in place   5.2 mm free; best way out  -22.2 mm at its tightest (head moved F -10, z -85, tilt -10; touches the helmet at x -1 F 63 z -84)
+SHUT, 8 mm foam              head 58 cm: in place  -3.0 mm free; best way out  -28.6 mm at its tightest (head moved F -10, z -85, tilt -10; touches the helmet at x -1 F 63 z -84)
+SHUT, 8 mm foam              head 60 cm: in place  -7.0 mm free; best way out  -31.5 mm at its tightest (head moved F -5, z -90, tilt +0; touches the helmet at x 10 F -75 z -32)
 Positive = passes with that much room.  Negative = the head would have to give by that much, so it stays in.
-smallest room to a 58 cm head inside while the back piece moves: {(0, 0, 0): 3.0, (0, 15.0, 0): 3.0, (1, 15.0, 0): 3.0, (3, 15.0, 0): 3.0, (6, 15.0, 0): 3.0, (12, 15.0, 0): 3.0, (20, 15.0, 0): 3.0, (33.0, 15.0, 0): 3.0}
+smallest room to a 58 cm head inside while the back piece moves: {(0, 0, 0): 3.7, (0, 15.0, 0): 3.7, (1, 15.0, 0): 3.7, (3, 15.0, 0): 3.7, (6, 15.0, 0): 3.7, (12, 15.0, 0): 3.7, (20, 15.0, 0): 3.7, (33.0, 15.0, 0): 3.7}

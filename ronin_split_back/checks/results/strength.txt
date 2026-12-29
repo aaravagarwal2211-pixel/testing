@@ -2,19 +2,19 @@ Small parts at a costume-size load, solid PLA.  PLA gives way at about 45 MPa al
   stud plate: back piece pulled back, 100 N on the two studs           1.1 MPa along the layers,  0.7 across them, gives 0.00 mm; breaks at about 29 times this load
   recess: pulled back, 100 N on the two studs                          1.5 MPa along the layers,  1.0 across them, gives 0.08 mm; breaks at about 20 times this load
   recess: pulled outwards, 100 N on the two studs                      5.5 MPa along the layers,  2.3 across them, gives 0.73 mm; breaks at about 8 times this load
-  middle band pushed sideways, 10 N at its end                         3.7 MPa along the layers,  3.6 across them, gives 0.20 mm; breaks at about 5 times this load
+  middle band pushed sideways, 10 N at its end                         3.9 MPa along the layers,  0.6 across them, gives 0.21 mm; breaks at about 12 times this load
   side band pushed sideways, 10 N at its end                          14.6 MPa along the layers,  1.3 across them, gives 2.61 mm; breaks at about 3 times this load
-  bracket in the crown, 50 N along each middle band                    1.3 MPa along the layers,  0.7 across them, gives 0.01 mm; breaks at about 29 times this load
-  bracket in the back piece, 50 N along each middle band               1.7 MPa along the layers,  0.7 across them, gives 0.01 mm; breaks at about 27 times this load
-  bracket at the side, 50 N along the side band                        1.0 MPa along the layers,  0.6 across them, gives 0.01 mm; breaks at about 35 times this load
+  bracket in the crown, 50 N along each middle band                    1.5 MPa along the layers,  0.8 across them, gives 0.01 mm; breaks at about 24 times this load
+  bracket in the back piece, 50 N along each middle band               1.2 MPa along the layers,  0.8 across them, gives 0.01 mm; breaks at about 24 times this load
+  bracket at the side, 50 N along the side band                        0.9 MPa along the layers,  0.5 across them, gives 0.01 mm; breaks at about 39 times this load
   red slide: strip pulled out, 50 N on its hook                       11.2 MPa along the layers,  2.8 across them, gives 0.07 mm; breaks at about 4 times this load
   lock cover, 50 N pushed onto it by the slide                         2.0 MPa along the layers,  1.3 across them, gives 0.01 mm; breaks at about 15 times this load
-  hinge, strip side, 50 N on its axle                                  1.7 MPa along the layers,  0.6 across them, gives 0.01 mm; breaks at about 27 times this load
-  hinge, back side, 50 N on its axle                                   0.5 MPa along the layers,  0.2 across them, gives 0.00 mm; breaks at about 83 times this load
+  hinge, strip side, 50 N on its axle                                  1.4 MPa along the layers,  1.6 across them, gives 0.01 mm; breaks at about 13 times this load
+  hinge, back side, 50 N on its axle                                   0.6 MPa along the layers,  0.2 across them, gives 0.00 mm; breaks at about 81 times this load
   hinge, back side, 50 N along the side band                           1.1 MPa along the layers,  0.6 across them, gives 0.00 mm; breaks at about 35 times this load
-  hinge, strip side: 10 N too far outwards at the red tab             10.6 MPa along the layers,  3.5 across them, gives 0.15 mm; breaks at about 4 times this load
-  edge of the back piece: the same pull                               10.4 MPa along the layers,  6.4 across them, gives 0.47 mm; breaks at about 3 times this load
-back piece with strips, screws and foam: 385 g if printed solid; its weight against the side bands on the way up, both sides together (N mm; minus: it falls open by itself): {1: 161, 5: 243, 10: 258, 15: 243, 20: 222, 25: 201, 30: 180, 32.7: 167}
+  hinge, strip side: 10 N too far outwards at the red tab              5.5 MPa along the layers,  4.6 across them, gives 0.08 mm; breaks at about 4 times this load
+  edge of the back piece: the same pull                               10.5 MPa along the layers,  6.4 across them, gives 0.47 mm; breaks at about 3 times this load
+back piece with strips, screws and foam: 384 g if printed solid; its weight against the side bands on the way up, both sides together (N mm; minus: it falls open by itself): {1: 161, 5: 242, 10: 257, 15: 242, 20: 221, 25: 200, 30: 178, 32.7: 165}
 click finger: 21.9 N per mm; pushed out 0.55 mm it presses with 12.1 N, stress 22 MPa
-  up: it holds about 362 N mm on both sides together (notch flank 45 degrees, friction 0.25); needed 167
+  up: it holds about 362 N mm on both sides together (notch flank 45 degrees, friction 0.25); needed 165
   pushing it past the click takes about 8 N at the back piece

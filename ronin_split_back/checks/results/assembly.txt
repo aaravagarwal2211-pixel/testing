@@ -1,4 +1,6 @@
 step                                               n  way in hex key                          nut goes in
+face to the sides, before the pods, M3 x 12        2  free   long arm                         from behind                ok
+pods, from inside, M3 x 10                         2  free   long arm                         -                          ok
 bench: long hinge screw M3 x 50                    1  free   long arm                         from the side              ok
 bench: side band on the hinge, M3 x 12             1  free   long arm                         from behind                ok
 bench: middle bands to the crown bracket, M3 x 25  1  free   long arm                         from the side              ok
@@ -9,13 +11,29 @@ stud base on the recess, M3 x 10                   2  free   long arm           
 crown bracket to the rim, M3 x 8                   2  free   long arm                         -                          ok
 side brackets to the rim, M3 x 10                  1  free   long arm                         -                          ok
 side bands to the front shell, M3 x 30             1  free   long arm                         from behind                ok
-back piece to its bracket, M3 x 12                 3  free   long arm                         from behind                ok
+back piece to its bracket, M3 x 10                 3  free   long arm                         from behind                ok
 back piece to the hinges, M3 x 12                  2  free   long arm                         from behind                ok
 strips to the hinges, M3 x 12                      2  free   long arm                         from behind                ok
 lock cover, M3 x 6                                 4  free   long arm                         -                          ok
 small screw beside the button, M3 x 8              1  free   long arm                         -                          ok
 
-part                                               way in     pushed in towards (left, front, up)
+part                                               way in     pushed in towards (x, front, up); x > 0 is the left side as you look at the face
+one half of the shell to the other                 free       [-1. -0. -0.]            ok
+crown on its side                                  free       [-1. -0. -0.]            ok
+fan seat under the crown                           free       [-0. -0.  1.]            ok
+brow into the sides                                free       [ 0.15 -0.84  0.52]      ok
+jaw into the sides, spacers there                  free       [-0. -1. -0.]            ok
+jaw with spacers on it, into the sides             free       [-0. -1. -0.]            ok
+mount                                              free       [-0. -1. -0.]            ok
+pod, face screws there                             free       [-1. -0. -0.]            ok
+tab on its pod                                     free       [-1. -0. -0.]            ok
+ribbed trim on its pod                             free       [-1. -0. -0.]            ok
+plug in the brow                                   free       [-0.39 -0.86 -0.32]      ok
+plug in the chin                                   free       [-0.62 -0.76  0.21]      ok
+cradle holder at the cheek                         free       [ 1. -0. -0.]            ok
+chin cradle                                        free       [-0.  1. -0.]            ok
+guide for the glasses                              free       [ 1. -0. -0.]            ok
+forehead rest                                      free       [-0.  1. -0.]            ok
 strip half of the hinge into the other half        free       [-0.88  0.44  0.2 ]      ok
 side band on the hinge                             free       [ 1. -0. -0.]            ok
 middle band into the crown bracket                 free       [-0.  1. -0.]            ok
@@ -36,4 +54,4 @@ lock body into the strip                           free       [ 1. -0. -0.]     
 red slide into the lock                            free       [ 0.89 -0.11 -0.45]      ok
 lock cover                                         free       [ 0.88 -0.44 -0.2 ]      ok
 round button                                       free       [-1. -0. -0.]            ok
-PROBLEMS: 0   (15 s)
+PROBLEMS: 0   (200 s)

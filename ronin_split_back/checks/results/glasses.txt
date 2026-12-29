@@ -1,0 +1,80 @@
+points on the parts 301646 and 28777
+
+1  IN PLACE.  Seat = how far the head sits forward (+) or back (-).  Air in mm: glasses to hard parts | to the foam cord | to other foam | to the guides at the temples || head to hard parts behind it | in front and above | to the plate behind the forehead foam
+head 54 cm, temples pushed out 4.8 degrees
+     seat +2:   7.1 Side_Left         |   4.2 |  14.8 Soft_Pad_Cheek_Left  |   7.6 ||  11.0 Side_Bracket_Left |   8.6 Chin_Cradle       |  10.8
+     seat +0:   8.4 Side_Left         |   5.4 |  13.7 Soft_Nape            |   7.6 ||  10.7 Side_Bracket_Left |   9.2 Chin_Cradle       |  12.5
+     seat -1:   9.1 Side_Left         |   6.2 |  13.2 Soft_Nape            |   7.6 ||  10.4 Nape_Shelf        |   9.4 Chin_Cradle       |  13.3
+  -> seat -2:   9.9 Side_Left         |   6.9 |  12.6 Soft_Nape            |   7.7 ||   9.7 Nape_Shelf        |   9.5 Chin_Cradle       |  14.0
+     seat -3:  10.4 Side_Left         |   7.7 |  12.1 Soft_Nape            |   7.4 ||   8.9 Nape_Shelf        |   9.6 Chin_Cradle       |  14.8
+     seat -4:  10.5 Nape_Shelf        |   8.4 |  11.6 Soft_Nape            |   7.2 ||   8.1 Nape_Shelf        |   9.8 Chin_Cradle       |  15.5
+     seat -5:   9.9 Nape_Shelf        |   9.0 |  11.1 Soft_Nape            |   7.2 ||   7.3 Nape_Shelf        |  10.1 Chin_Cradle       |  16.3
+     seat -6:   9.2 Nape_Shelf        |   9.5 |  10.7 Soft_Nape            |   7.2 ||   6.6 Nape_Shelf        |  10.5 Chin_Cradle       |  17.0
+     seat -8:   8.0 Nape_Shelf        |  10.5 |   9.9 Soft_Nape            |   7.2 ||   5.0 Nape_Shelf        |  11.1 Chin_Cradle       |  18.5
+     glasses free
+head 56 cm, temples pushed out 6.6 degrees
+     seat +2:   5.2 Side_Left         |   2.4 |  11.5 Soft_Pad_Cheek_Left  |   7.0 ||   8.0 Side_Bracket_Left |   5.5 Chin_Cradle       |   7.1
+     seat +0:   6.0 Side_Left         |   3.1 |  11.9 Soft_Pad_Cheek_Left  |   7.0 ||   7.8 Side_Bracket_Left |   5.5 Chin_Cradle       |   9.0
+     seat -1:   6.5 Side_Left         |   3.7 |  12.2 Soft_Pad_Cheek_Left  |   7.0 ||   7.8 Side_Bracket_Left |   5.5 Chin_Cradle       |   9.9
+  -> seat -2:   7.1 Side_Left         |   4.2 |  12.5 Soft_Pad_Cheek_Left  |   7.1 ||   7.3 Nape_Shelf        |   5.5 Chin_Cradle       |  10.6
+     seat -3:   7.7 Side_Left         |   4.7 |  12.9 Soft_Pad_Cheek_Left  |   7.1 ||   6.5 Nape_Shelf        |   5.7 Chin_Cradle       |  11.4
+     seat -4:   8.4 Side_Left         |   5.4 |  13.4 Soft_Pad_Cheek_Left  |   7.1 ||   5.7 Nape_Shelf        |   6.0 Chin_Cradle       |  12.1
+     seat -5:   9.1 Side_Left         |   6.2 |  13.8 Soft_Pad_Cheek_Left  |   7.3 ||   4.8 Nape_Shelf        |   6.4 Chin_Cradle       |  12.9
+     seat -6:   9.9 Side_Left         |   6.9 |  14.3 Soft_Pad_Cheek_Left  |   7.1 ||   4.0 Nape_Shelf        |   6.5 Chin_Cradle       |  13.6
+     seat -8:  10.6 Side_Left         |   8.4 |  14.9 Soft_Pad_Forehead    |   6.5 ||   2.5 Nape_Shelf        |   7.0 Chin_Cradle       |  15.1
+     glasses free
+head 58 cm, temples pushed out 8.4 degrees
+     seat +2:   2.3 Brow              |   1.3 |   8.7 Soft_Pad_Cheek_Left  |   6.0 ||   5.3 Side_Bracket_Left |   1.5 Chin_Cradle       |   3.4
+     seat +0:   4.1 Brow              |   1.8 |   8.8 Soft_Pad_Cheek_Left  |   6.0 ||   5.1 Side_Bracket_Left |   1.5 Chin_Cradle       |   5.2
+  -> seat -1:   5.0 Side_Left         |   2.1 |   8.9 Soft_Pad_Cheek_Left  |   6.1 ||   4.5 Nape_Shelf        |   1.5 Chin_Cradle       |   6.1
+     seat -2:   5.2 Side_Left         |   2.4 |   9.0 Soft_Pad_Cheek_Left  |   6.4 ||   3.7 Nape_Shelf        |   1.6 Chin_Cradle       |   7.1
+     seat -3:   5.6 Side_Left         |   2.7 |   9.2 Soft_Pad_Cheek_Left  |   6.5 ||   2.9 Nape_Shelf        |   2.1 Chin_Cradle       |   8.0
+     seat -4:   6.0 Side_Left         |   3.1 |   9.5 Soft_Pad_Cheek_Left  |   6.5 ||   2.2 Nape_Shelf        |   2.4 Chin_Cradle       |   8.8
+     seat -5:   6.5 Side_Left         |   3.7 |   9.9 Soft_Pad_Cheek_Left  |   6.5 ||   1.4 Nape_Shelf        |   2.5 Chin_Cradle       |   9.6
+     seat -6:   7.1 Side_Left         |   4.2 |  10.3 Soft_Pad_Cheek_Left  |   6.6 ||   0.2 Back_Bracket      |   2.5 Chin_Cradle       |  10.3
+     seat -8:   8.4 Side_Left         |   5.4 |  11.2 Soft_Pad_Cheek_Left  |   6.8 ||  -1.7 Back_Bracket      |   2.9 Chin_Cradle       |  11.8
+     glasses free
+head 60 cm, temples pushed out 9.9 degrees
+     seat +2:  -1.9 Brow              |  -0.4 |   5.5 Soft_Pad_Cheek_Left  |   4.0 ||   2.9 Side_Bracket_Left |  -2.5 Chin_Cradle       |  -0.8
+     seat +0:   0.1 Brow              |   1.4 |   5.5 Soft_Pad_Cheek_Left  |   4.0 ||   2.2 Nape_Shelf        |  -2.5 Chin_Cradle       |   2.0
+  -> seat -1:   1.4 Brow              |   1.3 |   5.5 Soft_Pad_Cheek_Left  |   4.0 ||   1.4 Nape_Shelf        |  -2.5 Chin_Cradle       |   2.9
+     seat -2:   2.3 Brow              |   1.6 |   5.5 Soft_Pad_Cheek_Left  |   4.0 ||   0.4 Nape_Shelf        |  -2.5 Chin_Cradle       |   3.8
+     seat -3:   3.3 Brow              |   1.7 |   5.7 Soft_Pad_Cheek_Left  |   4.1 ||  -1.1 Nape_Shelf        |  -2.4 Chin_Cradle       |   4.7
+     seat -4:   4.2 Brow              |   1.9 |   6.0 Soft_Pad_Cheek_Left  |   4.2 ||  -1.7 Nape_Shelf        |  -2.1 Chin_Cradle       |   5.6
+     seat -5:   5.0 Side_Left         |   2.1 |   6.3 Soft_Pad_Cheek_Left  |   4.6 ||  -2.4 Nape_Shelf        |  -1.7 Chin_Cradle       |   6.6
+     seat -6:   5.2 Side_Left         |   2.5 |   6.7 Soft_Pad_Cheek_Left  |   5.0 ||  -3.1 Back_Bracket      |  -1.5 Chin_Cradle       |   7.3
+     seat -8:   6.0 Side_Left         |   3.4 |   7.7 Soft_Pad_Cheek_Left  |   5.0 ||  -4.7 Back_Bracket      |  -1.4 Chin_Cradle       |   8.8
+     glasses touch, or come closer than the stand-in is exact.  This head is too big for the helmet anyway
+
+2  ON AND OFF with the glasses on the nose, back piece up
+head 54 cm: best way   8.1 mm at its tightest (head moved F -5, z -2, tilt +0; at x 86 F -34 z -15);  on this way the head has   8.1 mm, the glasses   8.2 mm
+head 56 cm: best way   6.3 mm at its tightest (head moved F -15, z +8, tilt -15; at x 87 F -33 z -12);  on this way the head has   6.3 mm, the glasses   6.3 mm
+head 58 cm: best way   3.3 mm at its tightest (head moved F -18, z +10, tilt -20; at x 77 F -8 z 78);  on this way the head has   3.3 mm, the glasses   3.4 mm
+head 60 cm: best way  -0.4 mm at its tightest (head moved F -12, z +8, tilt -10; at x 77 F -12 z 76);  on this way the head has  -0.4 mm, the glasses  -0.3 mm
+
+3  WHILE THE BACK MOVES, 30 positions: smallest air to a moving part
+head 54 cm: Temple_Socket 16.6 (Side_Band_Left at (0, 0, 0))   Plug 11.7 (Nape_Shelf at (0, 0, 0))
+head 58 cm: Temple_Socket 20.0 (Side_Band_Left at (0, 0, 0))   Plug 17.2 (Metal_Strip_Screws_Left at (0, 0, 0))
+
+4  CABLE out of the shut helmet (radius of the cable 2.0 mm)
+head 54 cm: narrowest place 12.0 mm across at x 56 F -58 z -40;  way (56 -60 -22) (56 -58 -32) (56 -58 -42) (54 -58 -52) (54 -58 -62) (54 -58 -72) (54 -58 -82) (54 -58 -92) (54 -58 -102) (54 -58 -112);  nearest moving part 5.5 mm from its middle (Soft_Nape at (0.5, 15.0, 0))
+head 58 cm: narrowest place 12.0 mm across at x 56 F -58 z -40;  way (64 -52 -22) (58 -58 -32) (56 -58 -42) (54 -58 -52) (54 -58 -62) (56 -58 -72) (58 -58 -82) (58 -58 -92) (58 -58 -102) (58 -58 -112);  nearest moving part 5.5 mm from its middle (Soft_Nape at (0.5, 15.0, 0))
+
+5  SIGHT past the helmet from one eye, looking straight ahead
+head 54 cm: up 18, down 10, to the nose 12, outwards 55 degrees;  behind the glasses' 50 degree picture 69% of the sight is free for one eye, 98% for both together
+head 58 cm: up 20, down 10, to the nose 15, outwards 62 degrees;  behind the glasses' 50 degree picture 76% of the sight is free for one eye, 99% for both together
+
+6  WORN A LITTLE DIFFERENTLY: least air to hard parts | to the foam cord (soft) | to the guides
+head 54 cm, as worn:                     9.9 |   6.9 |   7.7
+head 54 cm, 2 mm up, down, out or in:    8.4 |   5.4 |   5.9
+head 54 cm, hinges -3.5 degrees:         9.5 |   7.5 |   7.2
+head 54 cm, hinges +3.5 degrees:         9.5 |   6.4 |   7.6
+head 56 cm, as worn:                     7.1 |   4.2 |   7.1
+head 56 cm, 2 mm up, down, out or in:    5.7 |   2.8 |   5.2
+head 56 cm, hinges -3.5 degrees:         8.0 |   5.2 |   7.1
+head 56 cm, hinges +3.5 degrees:         7.1 |   4.2 |   7.0
+head 58 cm, as worn:                     5.0 |   2.1 |   6.1
+head 58 cm, 2 mm up, down, out or in:    3.1 |  -0.0 |   4.6
+head 58 cm, hinges -3.5 degrees:         4.5 |   1.8 |   6.5
+head 58 cm, hinges +3.5 degrees:         3.2 |   2.9 |   6.0
+PROBLEMS: 0

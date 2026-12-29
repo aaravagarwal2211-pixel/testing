@@ -15,8 +15,8 @@ past the end, strip out 17.0: free
 past the end, strip out 18.0: touches {'Knee_Strip_Left x Rear_Shell': 5.4}
 past the end, strip out 20.0: touches {'Knee_Strip_Left x Rear_Shell': 32.9}
 past the end, tip 33.5: free
-past the end, tip 34.0: touches {'Crown_Left x Band_Left': 0.1, 'Crown_Right x Band_Right': 0.1, 'Side_Band_Left x Side_Bracket_Left': 0.6, 'Side_Band_Right x Side_Bracket_Right': 0.6}
-past the end, tip 35.0: touches {'Crown_Left x Band_Left': 20.8, 'Crown_Right x Band_Right': 20.8, 'Side_Band_Left x Side_Bracket_Left': 2.9, 'Side_Band_Right x Side_Bracket_Right': 2.9}
-past the end, tip 36.0: touches {'Crown_Left x Band_Left': 52.3, 'Crown_Right x Band_Right': 52.2, 'Side_Left x Side_Band_Left': 4.0, 'Band_Left x Crown_Bracket': 2.7, 'Band_Right x Crown_Bracket': 2.7, 'Side_Band_Left x Side_Bracket_Left': 5.6, 'Side_Band_Right x Side_Bracket_Right': 5.6}
+past the end, tip 34.0: touches {'Side_Band_Left x Side_Bracket_Left': 0.6, 'Side_Band_Right x Side_Bracket_Right': 0.6}
+past the end, tip 35.0: touches {'Side_Band_Left x Side_Bracket_Left': 2.9, 'Side_Band_Right x Side_Bracket_Right': 2.9}
+past the end, tip 36.0: touches {'Side_Left x Side_Band_Left': 4.0, 'Side_Band_Left x Side_Bracket_Left': 5.6, 'Side_Band_Right x Side_Bracket_Right': 5.6}
 strips must be out at least (back tipped by, degrees): [(1, np.int64(9)), (3, np.int64(6)), (6, np.int64(6)), (10, np.int64(6)), (15, np.int64(6)), (20, np.int64(6)), (26, np.int64(6)), (33.0, np.int64(0))]
 PROBLEMS: 0
