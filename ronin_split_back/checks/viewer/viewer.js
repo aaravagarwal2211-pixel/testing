@@ -13,7 +13,7 @@ const S = { t: 0, way: 0, apart: 0, inside: false, plain: false, view: 0, back: 
 async function bytes() {          // the model: inside this page, or in a file next to it
   const e = document.getElementById('model');
   if (e) return Uint8Array.from(atob(e.textContent.trim()), c => c.charCodeAt(0)).buffer;
-  const r = await fetch('helmet.glb'), all = 9.6e6, box = []; let n = 0;
+  const r = await fetch('helmet.glb'), all = SIZE, box = []; let n = 0;
   if (!r.ok) throw new Error('the model file did not load');
   for (const q = r.body.getReader(); ;) { const { done, value } = await q.read(); if (done) break; box.push(value); n += value.length; $('bar').style.width = Math.min(100, n / all * 100) + '%'; }
   return new Blob(box).arrayBuffer();
@@ -47,7 +47,7 @@ async function start() {
     if (!o.userData.words) return; const own = o.isMesh ? [o] : o.children.filter(c => c.isMesh); o.userData.own = own; parts.push(o);
     for (const m of own) { if (m.material.name === 'shell') m.material = shell; m.userData.mine = m.material; m.userData.node = o; }
   });
-  const hollow = k => /^(Crown_[LR]|Side_[LR]|Jaw|Brow|Rear_Shell|Strip_|Tray|Pod|Mount|Rail|Tab|Vent|Plug|Nape|Chin|Glasses|Fan|Face)/.test(k), soft = k => k.startsWith('Soft');
+  const hollow = k => /^(Crown_[LR]|Side_[LR]|Jaw|Brow|Rear_Shell|Strip_|Tray|Pod|Mount|Ribbed|Tab|Vent|Plug|Nape|Chin|Glasses|Fan|Face)/.test(k), soft = k => k.startsWith('Soft');
   const tint = c => { const h = c.join(); return bright[h] ||= new THREE.MeshStandardMaterial({ color: new THREE.Color(...c), roughness: .5 }); };
   let chosen = null, dirty = true;
   const dress = () => { shell.userData.on.value = S.plain ? 0 : 1; for (const p of parts) { const h = hollow(p.name), i = S.inside; for (const m of p.userData.own) { m.visible = !(i && soft(p.name)); m.material = i ? (h ? glass : p.userData.colour ? tint(p.userData.colour) : m.userData.mine) : m.userData.mine; m.renderOrder = i && h ? 2 : 0; if (chosen === p && !(i && h)) { m.material = m.material.clone(); if (m.material.onBeforeCompile) m.material.onBeforeCompile = m.userData.mine === shell && !i ? shell.onBeforeCompile : () => {}; m.material.emissive = new THREE.Color(0x4a0a05); } } } for (const t of tags) t.box.hidden = !S.inside; $('lines').style.display = S.inside ? '' : 'none'; dirty = true; };

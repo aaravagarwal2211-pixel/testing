@@ -1,10 +1,12 @@
-"""The whole helmet as one moving 3D model.   python3 model.py scene.npz [small.glb]     (scene.npz: from scene.py; it holds the smooth normals)
+"""The whole helmet as one moving 3D model.   python3 model.py scene.npz [small.glb]     (scene.npz: from scene.py; needs the package meshoptimizer)
 ../model/helmet.glb: opens in Blender and most 3D viewers, with an animation "Open and shut".  small.glb: the same with short numbers, for the 3D page (viewer.py)."""
 from pictures import *
-import struct
-from scipy.spatial import cKDTree
+import ctypes, struct
+from meshoptimizer._loader import lib
 from scipy.spatial.transform import Rotation
-FINE, COARSE = .10, .16          # how much the meshes may be simplified, mm (outside parts, everything else)
+OUTSIDE, HIDDEN = (.10, 60), (.15, 30)          # how far the lighter copy may differ, mm, and how many mm a wrong shading counts (1 = 57 degrees)
+THIN, PTR, N_ = lib.meshopt_simplifyWithAttributes, ctypes.c_void_p, ctypes.c_size_t; THIN.restype = N_; THIN.argtypes = [PTR, PTR, N_, PTR, N_, N_, PTR, N_, PTR, N_, PTR, N_, ctypes.c_float, ctypes.c_uint, PTR]
+SEEN = SHELL + ('Tray', 'Pod', 'Mount', 'Ribbed', 'Tab', 'Button', 'Cap', 'Vent', 'Lock_Slide')
 COLOUR = dict(shell=(.085, .088, .092, .45, 0), inside=(.030, .030, .033, .85, 0), black=(.018, .018, .020, .55, 0), silver=(.62, .63, .65, .25, 1), red=(.52, .012, .010, .40, 0), rubber=(.010, .010, .011, .65, 0), light=(.36, .365, .372, 1, 0), pad=(.075, .077, .084, 1, 0), axle=(.03, .03, .032, .35, .6), detail=(.022, .023, .025, .50, 0), trim=(.098, .100, .104, .55, 0))
 WORDS = [('Crown', 'Crown'), ('Side', 'Side of the front shell'), ('Jaw', 'Jaw with the lower face'), ('Brow', 'Brow'), ('Mount', 'Front mount (decoration)'), ('Pod', 'Side pod (decoration)'), ('Ribbed_Trim', 'Ribbed trim (decoration)'), ('Tab', 'Small tab (decoration)'), ('Glasses_Guide', 'Guide for glasses'), ('Fan_Seat', 'Seat for a fan'),
     ('Rear_Shell', 'Back piece'), ('Strip', 'Side strip'), ('Knee_Rear', 'Hinge, half in the back piece'), ('Knee_Strip', 'Hinge, half in the strip'), ('Lock_Slide', 'Red slide with pull tab'), ('Lock_Body', 'Lock body, glued into the strip'), ('Lock_Cover', 'Lock cover'), ('Button', 'Round button (cap)'), ('Stud_Base', 'Wedge base of the stud'), ('Tray', 'Recess plate, glued to the front shell'), ('Guide', 'Guide for the strip'), ('Band', 'Middle band'), ('Side_Band', 'Side band'), ('Side_Bracket', 'Side bracket with click finger'), ('Cap', 'Round cap over the joint'), ('Crown_Bracket', 'Bracket in the crown'), ('Back_Bracket', 'Bracket in the back piece'), ('Vent', 'Air grille'), ('Vent_Slot', 'Black corner'), ('Nape_Shelf', 'Nape shelf (under the back of the skull)'), ('Chin_Cradle', 'Chin cradle'), ('Chin_Mount', 'Holder of the chin cradle'), ('Face_Spacer', 'Spacer between face and side'), ('Plug', 'Cap for an open hole'),
@@ -12,12 +14,12 @@ WORDS = [('Crown', 'Crown'), ('Side', 'Side of the front shell'), ('Jaw', 'Jaw w
     ('Soft', 'Foam'), ('Soft_Seal', 'Foam tape'), ('Soft_Seal_Brow', 'Foam cord in the forehead seam'), ('Soft_Strip_Trim', 'Rubber edge trim'), ('Soft_Rear_Trim', 'Rubber edge trim'), ('Soft_Nape', 'Neck roll, foam'), ('Soft_Strip_Pad', 'Padding of the strip, foam')]
 def word(k): return max((q for q in WORDS if k.startswith(q[0])), key=lambda q: len(q[0]))[1]
 def printed(k): return None if k.startswith(('Metal', 'Soft')) else ('Glasses_Guide' if k.startswith('Glasses') else 'Face_Spacer' if k.startswith('Face_Sp') else k)
-def dressed(k, m, f):
-    """the simplified mesh with the smooth normals and the materials of the fine one: positions, normals, {material: triangles}"""
-    v, t = tris(m.simplify(FINE if k.startswith(SHELL + ('Tray', 'Pod', 'Mount')) else COARSE)); V0, T0, N0, M0 = [f[k + '|' + c] for c in 'vtnm']; p = v[t]; fn = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0]); a = np.linalg.norm(fn, axis=1); keep = a > 1e-9; p, fn = p[keep], fn[keep] / a[keep][:, None]
-    P0, C0 = V0[T0], V0[T0].mean(1); F0 = np.cross(P0[:, 1] - P0[:, 0], P0[:, 2] - P0[:, 0]); F0 /= np.maximum(np.linalg.norm(F0, axis=1, keepdims=True), 1e-12); tree = cKDTree(C0); c = p.mean(1); d, j = tree.query(c, k=min(8, len(C0))); j = j.reshape(len(c), -1); s = (F0[j] * fn[:, None]).sum(-1); mat = M0[j[np.arange(len(c)), np.argmax(s > .7, 1)]]
-    q = p * .97 + c[:, None] * .03; d, j = cKDTree((P0 * .97 + C0[:, None] * .03).reshape(-1, 3)).query(q.reshape(-1, 3), k=min(10, 3 * len(P0))); j = j.reshape(len(q) * 3, -1); n0 = N0.reshape(-1, 3)[j]; s = (n0 * np.repeat(fn, 3, 0)[:, None]).sum(-1) > .6; i = np.argmax(s, 1); n = np.where(s.any(1)[:, None], n0[np.arange(len(i)), i], np.repeat(fn, 3, 0)); n /= np.linalg.norm(n, axis=1, keepdims=True)
-    key = np.concatenate([np.round(p.reshape(-1, 3) * 100), np.round(n * 60), np.repeat(mat, 3)[:, None]], 1).astype(np.int32); _, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True); inv = inv.reshape(-1, 3); return p.reshape(-1, 3)[first], n[first], {int(g): inv[mat == g] for g in np.unique(mat)}
+def lighter(k, f):
+    """a copy of a part with far fewer triangles that catches the light in the same way: positions, normals, {material: triangles}"""
+    v, t, n, m = [f[k + '|' + c] for c in 'vtnm']; c = t.ravel(); n = n.reshape(-1, 3).astype(float); bad = ~np.isfinite(n).all(1); mean = np.stack([np.bincount(c[~bad], n[~bad, x], len(v)) for x in range(3)], 1); n[bad] = mean[c[bad]]; n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9); m = np.repeat(m, 3)
+    _, first, i = np.unique(np.concatenate([c[:, None], np.round(n * 50), m[:, None]], 1).astype(np.int32), axis=0, return_index=True, return_inverse=True); p, n, m = np.ascontiguousarray(v[c[first]], '<f4'), np.ascontiguousarray(n[first], '<f4'), m[first]
+    far, light = OUTSIDE if k.startswith(SEEN) else HIDDEN; i = i.ravel().astype('<u4'); out = np.zeros_like(i); w = np.full(3, light / np.ptp(p, axis=0).max(), '<f4'); t = out[:THIN(out.ctypes.data, i.ctypes.data, len(i), p.ctypes.data, len(p), 12, n.ctypes.data, 12, w.ctypes.data, 3, None, 0, far, 4, None)].reshape(-1, 3)
+    q = p[t]; t = t[np.linalg.norm(np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]), axis=1) > 1e-7]; used, j = np.unique(t, return_inverse=True); j = j.reshape(-1, 3); g = m[t[:, 0]]; return p[used], n[used], {int(x): j[g == x] for x in np.unique(g)}
 def clip():
     """the movement: time, (tipped, swung, pulled) for opening, a stop, shutting"""
     import film as F; dt = 1 / F.FPS; up = [SHUT] + F.PULLED + F.SWING + F.LIFT; down = F.DOWN + F.PRESS + F.SNAP; seq = up + [UP] * 30 + down + [SHUT] * 20; return np.arange(len(seq)) * dt, [tuple(map(float, q)) for q in seq], (len(up) - 1) * dt, len(F.PULLED) * dt, (len(F.PULLED) + len(F.SWING)) * dt
@@ -47,7 +49,7 @@ def write(path, meshes, small):
     blob.extend(b'\0' * (-len(blob) % 4)); js['buffers'] = [dict(byteLength=len(blob))]; js = json.dumps(js, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4); open(path, 'wb').write(struct.pack('<III', 0x46546C67, 2, 28 + len(js) + len(blob)) + struct.pack('<II', len(js), 0x4E4F534A) + js + struct.pack('<II', len(blob), 0x004E4942) + bytes(blob)); print('%s: %d parts, %.0f thousand triangles, %.1f MB' % (os.path.basename(path), len(meshes), sum(len(t) for *_, T in meshes.values() for t in T.values()) / 1e3, (len(js) + len(blob)) / 1e6), flush=True)
 if __name__ == '__main__':
     from concurrent.futures import ThreadPoolExecutor
-    f = dict(np.load(sys.argv[1])); P = parts(); os.makedirs(os.path.join(ROOT, 'model'), exist_ok=True)
-    with ThreadPoolExecutor(3) as ex: meshes = dict(zip(P, ex.map(lambda k: dressed(k, P[k], f), P)))
+    f = dict(np.load(sys.argv[1])); names = sorted({k[:-2] for k in f}); os.makedirs(os.path.join(ROOT, 'model'), exist_ok=True)
+    with ThreadPoolExecutor(3) as ex: meshes = dict(zip(names, ex.map(lambda k: lighter(k, f), names)))
     write(os.path.join(ROOT, 'model', 'helmet.glb'), meshes, False)
     if len(sys.argv) > 2: write(sys.argv[2], meshes, True)

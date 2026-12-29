@@ -20,7 +20,7 @@ def corner_normals(v, t, crease=38, most=.8):
     cnt = np.bincount(c, minlength=len(v)); start = np.concatenate([[0], np.cumsum(cnt)[:-1]]); val = cnt[c]; i = np.repeat(np.arange(len(c)), val); j = np.arange(len(i)) - np.repeat(np.cumsum(val) - val, val) + np.repeat(start[c], val)
     ok = (n[f[i]] * n[f[j]]).sum(1) > math.cos(math.radians(crease)); s = np.zeros((len(c), 3)); q = n[f[j]] * w[f[j]][:, None] * ok[:, None]
     for x in range(3): s[:, x] = np.bincount(i, q[:, x], len(c))
-    s += n[f] * 1e-6; s /= np.linalg.norm(s, axis=1, keepdims=True); out = np.empty_like(s); out[o] = s; return out.reshape(-1, 3, 3)
+    s += n[f] * 1e-6; s /= np.maximum(np.linalg.norm(s, axis=1, keepdims=True), 1e-12); out = np.empty_like(s); out[o] = s; return out.reshape(-1, 3, 3)
 def analytic(p):
     """outward normals of the sculpted outside, and how deep each point lies under it"""
     def f(q): d = np.linalg.norm(q, axis=1); return d - V.Y.radius(q / d[:, None])
