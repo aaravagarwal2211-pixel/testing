@@ -10,15 +10,15 @@ def columns(K, y, rows):
     return ''.join(block(14 + i * 91, y, 87, ROWS(K[i * rows:(i + 1) * rows]), 'body small') for i in range(3) if K[i * rows:(i + 1) * rows])
 
 
-PER = 22   # sources in one column
+PER = 26   # sources in one column
 
 
 @sheet('Sources', None, 'Sources')
 def sources():
-    n = len(S.used); return '', head(f'The facts come from {n} sources, read in December 2026', 'Click a link to open it. Web pages and prices can change.', 236) + columns(S.used[:3 * PER], 38, PER)
+    n = len(S.used); return '', head(f'The facts come from {n} sources, looked up in December 2026', 'Click a link to open it. Some were seen only as search results, so open the page before you rely on a number.', 236) + columns(S.used[:3 * PER], 35, PER)
 
 
 @sheet('More sources, credits', None, 'Sources')
 def sources_more():
-    own = '<h2>Helmets, face, font, names</h2><p><b>Drawings and numbers</b> of both helmets come from my own 3D models, slicer runs and checks. Nothing has been printed or bought yet.</p><p><b>The face</b> is based on “Devtac Ronin Respirator Helmet” by Just/SDA (<a href="https://sketchfab.com/j87872776">sketchfab.com/j87872776</a>), licence CC BY 4.0, changed.</p><p><b>The font</b> is D-DIN-PRO, SIL Open Font License.</p><p><b>XREAL, ROOF, Topdon</b> and the other names belong to their owners. This book has no connection with them.</p>'
-    K = S.used[3 * PER:]; per = -(-len(K) // 3); return '', head('More sources, and who made what', '', 236) + columns(K, 29, per) + block(14, 96, 200, own)
+    own = ['<p><b>Drawings and numbers</b> of both helmets come from the 3D models of this project, slicer runs and checks. Nothing has been printed or bought yet.</p>', '<p><b>The face</b> is based on “Devtac Ronin Respirator Helmet” by Just/SDA (<a href="https://sketchfab.com/j87872776">sketchfab.com/j87872776</a>), licence CC BY 4.0, changed.</p>', '<p><b>The font</b> is D-DIN-PRO, SIL Open Font License. <b>XREAL, ROOF, Topdon</b> and the other names belong to their owners. This book has no connection with them.</p>']
+    K = S.used[3 * PER:]; per = -(-len(K) // 3); y = 29 + per * 6.3 + 6; return '', head('More sources, and who made what', '', 236) + columns(K, 29, per) + block(14, y, 269, '<h2>Helmets, face, font, names</h2>') + ''.join(block(14 + i * 91, y + 7, 87, t) for i, t in enumerate(own))

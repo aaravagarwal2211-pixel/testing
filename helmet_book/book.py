@@ -2,7 +2,7 @@
 import os, subprocess, sys, time
 import page as P
 import sheets_start, sheets_old
-for more in ('sheets_new', 'sheets_numbers', 'sheets_next', 'sheets_end'):
+for more in ('sheets_new', 'sheets_numbers', 'sheets_next', 'sheets_plan', 'sheets_end'):
     if os.path.exists(os.path.join(P.HERE, more + '.py')): __import__(more)
 
 if __name__ == '__main__':

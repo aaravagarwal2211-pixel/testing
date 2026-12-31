@@ -133,6 +133,12 @@ def glasses(az, el, centre, size, k=11.0, without='Plug'):
     return run
 
 
+def glasses_in(name):
+    """the new helmet cut at eye height, seen from above, with a 56 cm head as a ghost and the whole glasses on top of it"""
+    C, size, k = (0, 25, 20), (280, 330), 6.0; n = np.eye(3)[2]; D = {q: clip(p, n, 30.0) for q, p in new_all().items()}; D = {q: p for q, p in D.items() if len(p[1])}; W = wearer(); a, _ = draw(list(D.values()), 0, 90, C, k, size, fill=[color_new(q) for q in D], tone=.12, ink=(120, 128, 142))
+    hd = clip(W['Head'], n, 58.0); b, q = draw([hd], 0, 90, C, k, size, fill=[(236, 228, 220)], tone=.1, ink=(150, 140, 132)); a = over(a, b, q['mask'], .8); X = {q_: p for q_, p in W.items() if q_.startswith('Xreal')}; g, q = draw(list(X.values()), 0, 90, C, k, size, fill=[BLUE if 'Lens' in q_ else (120, 168, 226) for q_ in X], tone=.2, ink=(18, 52, 98)); save(name, over(a, g, q['mask']), q['R'], C, k, size)
+
+
 SMALL = ('Side_Band_Left', 'Band_Left', 'Side_Bracket_Left', 'Crown_Bracket', 'Back_Bracket', 'Knee_Rear_Left', 'Knee_Strip_Left', 'Lock_Body_Left', 'Lock_Slide_Left', 'Lock_Cover_Left', 'Button_Left', 'Stud_Base_Left', 'Guide_Left', 'Cap_Left')
 FACE = dict(Side_Bracket_Left=(-1, 0, 0), Crown_Bracket=(0, 0, 1), Back_Bracket=(0, 1, 0.12), Button_Left=(.973, .037, -.227), Cap_Left=(.897, -.378, .229), Lock_Slide_Left=(-.888, .112, .446), Knee_Rear_Left=(-.875, .442, .196), Lock_Body_Left=(-.888, .112, .446), Knee_Strip_Left=(-.875, .442, .196))          # looked at from this side; all others: from above, as they lie in the printer
 def small(name):
@@ -150,7 +156,7 @@ JOBS = dict(small=small, cover_old=cover('old'), cover_new=cover('new'),
     old_step1=steps_old('0'), old_step2=steps_old('33'), old_step3=steps_old('101'), old_drive=drive, old_xray_side=xray('old', 270, 0, (0, 29, 22), (330, 336), 5.0), old_xray_back=xray('old', 180, 0, (0, 20, 22), (290, 336), 5.0), old_xray_top=xray('old', 0, 90, (0, 29, 20), (290, 330), 5.0), old_half=half('old', 0, .3, 90, 0, (0, 24, 14), (330, 356)), old_eye=half('old', 2, 30.0, 0, 90, (0, 29, 20), (280, 324)), old_exploded=exploded('old'),
     new_step1=steps_new('shut'), new_step2=steps_new('pull'), new_step3=steps_new('out'), new_step4=steps_new('up'), new_travel=travel, new_xray_side=xray('new', 90, 0, (0, 25, 22), (336, 336), 5.0), new_xray_back=xray('new', 180, 0, (0, 20, 22), (290, 336), 5.0), new_half=half('new', 0, .3, 90, 0, (0, 24, 14), (336, 356)), new_eye=half('new', 2, 30.0, 0, 90, (0, 25, 20), (280, 330)), aim_half=half('new', 0, .3, 90, 0, (0, 24, 14), (336, 356), glasses=('Xreal_Frame', 'Xreal_Lens')), aim_eye=half('new', 2, 30.0, 0, 90, (0, 25, 20), (280, 330), glasses=('Xreal_Frame', 'Xreal_Lens')), new_exploded=exploded('new'),
     idea_front=idea(38, 12, (0, 25, 14), (330, 376)), idea_back=idea(218, 10, (0, 20, 14), (330, 376)), idea_top=lambda n: view_(n, dict(new_all(pads=False), **parts_boxes()), 0, 90, (0, 25, 20), (290, 336), 4.0, lambda q: (40, 46, 58) if 'Lens' in q else RED if q == 'Sensor_Heat' else BLUE if q == 'Sensor_Front' else GREEN if q.startswith('Sensor_Side') else YELLOW if q == 'Sensor_Back' else WHITE),
-    glasses_front=glasses(0, 0, (0, 60, 28), (182, 66), without=('Plug', 'Hinges')), glasses_side=glasses(90, 0, (0, 36, 28), (180, 66)), glasses_top=glasses(0, 90, (0, 36, 28), (182, 180)))
+    glasses_in=glasses_in, glasses_front=glasses(0, 0, (0, 60, 28), (182, 66), without=('Plug', 'Hinges')), glasses_side=glasses(90, 0, (0, 36, 28), (180, 66)), glasses_top=glasses(0, 90, (0, 36, 28), (182, 180)))
 if __name__ == '__main__':
     n = sys.argv[1:]
     if len(n) == 1: t = time.time(); JOBS[n[0]](n[0]); print('%-16s %.0f s' % (n[0], time.time() - t), flush=True)

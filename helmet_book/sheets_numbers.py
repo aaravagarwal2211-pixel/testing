@@ -36,7 +36,7 @@ def spec_print():
          ('Biggest part', 'jaw, 241 x 171 x 170 mm, 217 g, 5 h 53', 'jaw, the same size, 199 g, 5 h 06', 'You need 250 mm each way. The Kobra 4 has 260 mm.' + S('kobra')),
          ('Settings for the shell', '0.4 mm nozzle, 0.2 mm layers, 3 walls, 15 % infill', 'the same', 'Three walls from each side meet in the middle of a 2.65 mm wall. So the shell is almost solid, and more infill would change little.'),
          ('Settings for moving parts', '5 walls, solid', '6 walls, solid', 'These carry the load. Print them the way they lie in the file, so that the layers run along the force.'),
-         ('Screws', '55, all M3', '47: M3, two M4, two M5', 'All standard sizes. The old cart held inserts and a screw kit that neither design uses.'),
+         ('Screws', '55, all M3', '47: M3, two M4, two M5', 'All standard sizes. Neither helmet needs melt-in inserts.'),
          ('Weight ready to wear', 'about 1.29 kg, with glasses 1.37 kg', 'about 1.30 kg, with glasses 1.38 kg', 'For comparison: a carbon motorcycle helmet from ROOF weighs 1.09 to 1.15 kg, impact foam included.' + S('ro200')),
          ('Balance point, from the ears', '39 mm in front and 58 mm above, open 58 and 91 mm', '22 mm in front and 38 mm above', 'The closer to the ears, the less your neck has to hold. The new one sits better.'),
          ('Power', '7.4 V battery with 1300 mAh, turned into 5.2 V, 5 A fuse', 'none', 'Battery, fuse, switch and regulator sit in a printed box in your pocket.'),
@@ -117,6 +117,24 @@ def fit():
     a = '<h2>What to do with this</h2><p>The head size is measured round the forehead. Room for foam means: straight out from the skin to the shell, typical for a spot of 4 x 4 cm. The new shell has the same room, and 5 to 7 mm more at the nape. The heads and the glasses are models, good to about 2 mm. So try your own glasses with the glued front before you glue in the guides and the forehead rest.</p>'
     b = '<h2>It stays on without a strap</h2><p>With the new helmet shut and 8 mm of foam at chin and nape, a head slips out only if the foam gives way by 22, 26, 29 or 32 mm (54 to 60 cm). Foam of 8 mm cannot do that.</p>'
     return o, head('Both fit heads from 54 to 58 cm. At 60 cm it gets too tight', '') + block(14, 166, 118, b) + block(140, 166, 143, a)
+
+
+@sheet('The glasses inside the helmet', '1 : 2.6', PART)
+def glasses_fit():
+    f = Fig('glasses_in', 1 / 2.6, pin=((0, 0, 0), (67, 97))); A = lambda x, F: f.at((x, F, 40)); o = f.img(); go = lambda k: f'<a href="#{k}">sheet {page_of(k)}</a>'
+    o += note(103, 40, 'about 7 mm', A(56, 114), size=2.9, b=600, small='to the side shell') + note(31, 40, 'about 4 mm', A(-67, 112), a='end', size=2.9, b=600, small='to the foam cord') + note(118, 66, 'about 7 mm', A(81.5, 35), size=2.9, b=600, small='to the guide', shoulder=1.2) + note(21, 131, 'Plug', A(-60, -51), size=2.9, a='end', shoulder=1) + on(*A(0, 106), 'XREAL One', 2.9, DEEP) + on(*A(0, 10), 'head, 56 cm', 2.9, GREY)
+    o += caption(67, 156, 'The glasses on a 56 cm head, seen from above', 'Cut at eye height. Blue: the glasses. Purple: forehead rest and guides.')
+    y = 171; o += text(14, y, 'Free space from the glasses to anything hard', 3.6, DEEP, b=600) + line(14, y + 2, 132, y + 2, DEEP, .3)
+    for i, (c, v, k, t) in enumerate((('54 cm', '8 mm', 'good', 'fits'), ('56 cm', '7 mm', 'good', 'fits'), ('58 cm', '5 mm', 'warn', 'snug'), ('60 cm', '1 mm', 'bad', 'too tight'))): x = 14 + i * 30.5; o += text(x, y + 7.2, c, 3.0, GREY) + text(x, y + 13, v, 4.4, INK, b=600) + mark(x + 1.5, y + 17.6, k) + text(x + 4, y + 18.7, t, 3.0, INK, b=500)
+    I = [('Not the real pair yet', 'The glasses here are a 3D model built from the data sheet and pictures, good to about 2 mm.', 'Try the real pair in the glued front before the guides and the forehead rest go in.'),
+         ('Heads over 58 cm', 'At 60 cm only 1 mm is left, and the head itself touches the chin cradle.', 'Leave the cradle out. For comfort it needs a larger shell.'),
+         ('Foam cord at the forehead', 'On a 58 cm head it touches the glasses softly when they sit 2 mm off.', 'Trim the cord at that spot.'),
+         ('Buttons out of reach', 'With the helmet shut, no finger gets to the buttons on the glasses.', f'Set them before you shut it, or by program ({go("glasses_steps")}).'),
+         ('Fog and heat', 'Not tested. The model says nothing about breath on the lenses.', 'Fit both fans. Wear it 10 minutes first, then 30.'),
+         ('Normal spectacles', 'The check assumes that none are worn under the XREAL One.', 'Use lens inserts made for the XREAL.')]
+    G = 'Clear view past the helmet for 98 to 99 % of the picture, with both eyes. One eye alone: 69 to 76 %.|The helmet goes on and comes off with the glasses on the nose.|The parts that move stay at least 16 mm away from the glasses, and 11 mm from the plug.|The cable has a way out at least 12 mm wide. It is about 4 mm thick.|Nothing sits in front of the lenses.'.split('|')
+    b = '<p>The guides stood in the way by up to 4.5 mm and were moved. A forehead rest now stops the head in the same place every time. The head sits 3.5 mm further back, and the foam cord got 1 mm thinner.</p>'
+    return o, head('The XREAL One fits heads up to 58 cm. At 60 cm it is too tight', '') + block(142, 26, 141, '<h2>What works</h2><ul>' + ''.join(f'<li>{q}</li>' for q in G) + '</ul>') + block(142, 63, 141, '<h2>Known issues</h2>') + table(142, 69.6, 141, ('Issue', 'What the check shows', 'What to do'), [(f'<b>{a}</b>', b_, c) for a, b_, c in I], (32, 56, 53), size=9, cls='loose') + block(142, 151, 141, '<h2>Already fixed</h2>' + b + '<h2>Only a print can show</h2><p>If the real pair matches the model, how it feels after half an hour, and if the temples slide in without catching.</p>')
 
 
 @sheet('How strong the parts are', None, PART)
