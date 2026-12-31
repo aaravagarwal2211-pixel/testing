@@ -166,7 +166,7 @@ table{{border-collapse:collapse;font-size:8.8pt;line-height:1.26;font-variant-nu
 
 def strip(i, n, title, scale):
     """title block along the bottom edge of the frame"""
-    y = H - EDGE - 7.0; cells = [(f'Sheet {i} of {n}', 27), (title, None), ((f'Scale {scale}' if scale else 'No scale'), 34), ('Millimetres', 25), ('31 December 2026', 33), ('Ronin helmet', 28)]; free = W - 2 * EDGE - sum(w for _, w in cells if w); o = rect(EDGE, EDGE, W - 2 * EDGE, H - 2 * EDGE, 'none', DEEP, .35) + line(EDGE, y, W - EDGE, y, DEEP, .35); x = EDGE
+    y = H - EDGE - 7.0; cells = [(f'Sheet {i} of {n}', 27), (title, None), ((f'Scale {scale}' if scale else 'No scale'), 34), ('Millimetres', 25), ('31 December 2026', 33), ('Novum Bellator', 28)]; free = W - 2 * EDGE - sum(w for _, w in cells if w); o = rect(EDGE, EDGE, W - 2 * EDGE, H - 2 * EDGE, 'none', DEEP, .35) + line(EDGE, y, W - EDGE, y, DEEP, .35); x = EDGE
     for k, (s, w) in enumerate(cells): o += (line(x, y, x, H - EDGE, DEEP, .2) if k else '') + text(x + 3, y + 4.55, s, 2.75, DEEP, b=600 if k in (0, 1) else 400); x += w or free
     return o
 
@@ -176,5 +176,5 @@ def build(path, only=None, ctx=None):
     for i, s in enumerate(SHEETS, 1):
         if only and s['key'] not in only: continue
         svg, rest = s['make'](); out.append(f'<section class="sheet" id="{s["key"]}"><svg viewBox="0 0 297 210" xmlns="http://www.w3.org/2000/svg">{"" if s["plain"] else strip(i, n, s["title"], s["scale"])}{svg}</svg>{rest}</section>')
-    open(path, 'w').write(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Ronin helmet: drawing book</title><style>{CSS}</style></head><body>{"".join(out)}</body></html>'); return len(out)
+    open(path, 'w').write(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Novum Bellator: drawing book</title><style>{CSS}</style></head><body>{"".join(out)}</body></html>'); return len(out)
 def page_of(key): return next((i for i, s in enumerate(SHEETS, 1) if s['key'] == key), '?')          # '?' only while the book is still being written

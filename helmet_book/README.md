@@ -1,6 +1,6 @@
-# Ronin helmet: drawing book
+# Novum Bellator: drawing book
 
-**Open `Ronin_helmet_drawing_book.pdf`.** It has 52 pages, A4 sideways, with bookmarks and links.
+**Open `Novum_Bellator_drawing_book.pdf`.** It has 52 pages, A4 sideways, with bookmarks and links.
 
 | Sheets | What is on them |
 |---|---|

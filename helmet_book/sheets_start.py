@@ -7,7 +7,7 @@ B, SUMS = data('boxes'), data('sums')
 def cover():
     w = '#e8f1fa'; soft = '#a9c4e0'; o = rect(0, 0, W, H, DEEP) + rect(EDGE, EDGE, W - 2 * EDGE, H - 2 * EDGE, 'none', w, .35)
     a, b = Fig('cover_old', .35, middle=(83, 117), colours=96), Fig('cover_new', .372, middle=(222, 82), colours=96); o += a.img() + b.img()
-    o += text(17, 35, 'Ronin helmet', 19, w, b=600) + text(17.6, 45.5, 'Drawings, numbers and the way forward', 6.1, w)
+    o += text(17, 35, 'Novum Bellator', 19, w, b=600) + text(17.6, 45.5, 'Drawings, numbers and the way forward', 6.1, w)
     o += text(17.6, 172.5, 'Old helmet', 4.6, w, b=600) + text(17.6, 178.6, 'Two servos push the face forward and lift it.', 3.5, soft) + text(168, 158.4, 'New helmet', 4.6, w, b=600) + text(168, 164.5, 'The back opens by hand and swings up.', 3.5, soft)
     x, y, r = 168, 173, W - EDGE; o += line(x, y, r, y, w, .3) + line(x, y, x, H - EDGE, w, .3) + line(x, y + 10, r, y + 10, w, .2) + line(x, y + 20, r, y + 20, w, .2) + line(x + 41, y + 10, x + 41, y + 20, w, .2) + line(x + 78, y + 10, x + 78, y + 20, w, .2)
     o += text(x + 3.5, y + 6.4, 'For costume and testing. This is not protective headgear.', 3.5, w, b=600) + text(x + 3.5, y + 16.3, '31 December 2026', 3.3, w) + text(x + 44.5, y + 16.3, 'Millimetres', 3.3, w) + text(x + 81.5, y + 16.3, f'{len(SHEETS)} sheets', 3.3, w) + text(x + 3.5, y + 26.2, 'Outer shape: “Devtac Ronin Respirator Helmet” by Just/SDA, CC BY 4.0, changed.', 3.05, soft)
@@ -17,7 +17,7 @@ def cover():
 @sheet('The project on one page', part='Start')
 def short():
     go = lambda k: f'<a href="#{k}">sheet {page_of(k)}</a>'; H_ = C.STAGE['helmet']; keys = [s['key'] for s in SHEETS]; o = ''
-    a = '<h2>What it is</h2><p>A 3D printed Ronin helmet, for costume and as a test model. The wearer keeps XREAL One AR glasses on inside, and they are the helmet’s screen. There are two versions. The old one opens its face with two servos. The new one opens at the back by hand, without motor, battery or strap.</p><p>Later, heat cameras, radar and a local AI should find people in the dark and in smoke, for rescue, for the night and for games.</p>'
+    a = '<h2>What it is</h2><p>Novum Bellator is a 3D printed helmet with a Ronin face, for costume and as a test model. The wearer keeps XREAL One AR glasses on inside, and they are the helmet’s screen. There are two versions. The old one opens its face with two servos. The new one opens at the back by hand, without motor, battery or strap.</p><p>Later, heat cameras, radar and a local AI should find people in the dark and in smoke, for rescue, for the night and for games.</p>'
     ST = [('good', 'Both helmets are designed, every part has a print file.'), ('good', 'Collisions, strength, weight and glasses fit are checked on the computer.'), ('warn', f'The XREAL One fits heads up to 58 cm. At 60 cm it is too tight ({go("glasses_fit")}).'), ('bad', 'Nothing is printed or bought yet. The real glasses were never inside.'), ('bad', f'Sensors and local AI are a plan. None of it is built ({go("local_ai")}).')]; y = 68.0; h = block(14, y, 124, '<h2>Where it stands</h2>')
     for i, (k, t) in enumerate(ST): yy = y + 9.4 + i * 6.7; o += mark(15.6, yy, k); h += block(20, yy - 1.95, 118, f'<p>{t}</p>', 'body small')
     N = [('1', 'Lock and hinge set', '101 g, 5.4 printer hours', 'It clicks 50 times.'), ('2', 'Whole new helmet', f'Rs {C.span(H_)}, 46 printer hours', 'Head and glasses go in.'), ('3', 'First people finder', f'Rs {C.span(C.STAGE["finder"])}', 'It finds a person at 15 m.')]

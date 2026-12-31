@@ -1,4 +1,4 @@
-# Ronin helmet with a ROOF Djagger back
+# Novum Bellator: helmet with a ROOF Djagger back
 
 The face is still the Ronin. Everything behind the ears is new: the ROOF's shape, its split lines and its way of opening. Pull two red tabs, swing two side strips out, push the back up over the crown. To shut it, pull the back down and press the strips in. **No motors, no strap.**
 
