@@ -1,0 +1,6 @@
+{
+  "name": "stitch-it-up",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" }
+}

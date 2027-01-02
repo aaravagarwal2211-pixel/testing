@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stitch It Up</title>
+<meta name="claude:search" content="A sewing and upcycling tool. Add a photo of old cloth to get project ideas, or a picture of a garment to recreate it. Shows the design in 3D in your own fabric, drafts a full-size pattern to your measurements, checks it fits your cloth, and estimates the cost. Green cutting-mat look with a yellow tape measure.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#top">Stitch It Up</a>
+  <nav id="jump" aria-label="Sections"></nav>
+  <button type="button" class="quiet" data-act="projects" aria-expanded="false" aria-controls="projects">My projects</button>
+</header>
+<div id="projects" hidden></div>
+<div id="tape" hidden role="status"><div class="tape"><i></i></div><p><span id="tapeText"></span> <button type="button" class="link" data-act="stop">Stop</button></p></div>
+<div id="alert" role="alert" hidden></div>
+
+<main id="top">
+  <section class="bench" data-tab="fabric">
+    <div class="panel">
+      <div class="tabs" role="tablist" aria-label="What to do">
+        <button role="tab" id="tab-fabric" data-tab="fabric" aria-controls="form">Use my fabric</button>
+        <button role="tab" id="tab-copy" data-tab="copy" aria-controls="form">Copy a garment</button>
+        <button role="tab" id="tab-adjust" data-tab="adjust" aria-controls="adjust">Adjust design</button>
+      </div>
+
+      <form id="form" role="tabpanel">
+        <h1 id="headline"></h1>
+        <p id="lede"></p>
+        <div class="drops">
+          <label class="drop" id="drop0"><input type="file" id="file0" accept="image/*"><span class="dropText"></span></label>
+          <label class="drop" id="drop1"><input type="file" id="file1" accept="image/*"><span class="dropText"></span></label>
+        </div>
+        <div id="clothFields" class="fields">
+          <label class="wide">What is it?<select id="item"></select></label>
+          <label>Width, cm<input id="cw" type="number" inputmode="decimal" min="5" max="500"></label>
+          <label>Length, cm<input id="cl" type="number" inputmode="decimal" min="5" max="2000"></label>
+          <label>Pieces<input id="cc" type="number" inputmode="numeric" min="1" max="10"></label>
+        </div>
+        <label><span id="wishLabel"></span><textarea id="wish" rows="2" maxlength="600"></textarea></label>
+        <fieldset>
+          <legend>Your size</legend>
+          <div id="sizes" class="chips"></div>
+          <details><summary>Use exact measurements</summary>
+            <div class="fields four">
+              <label>Bust, cm<input id="bust" type="number" inputmode="decimal"></label>
+              <label>Waist, cm<input id="waist" type="number" inputmode="decimal"></label>
+              <label>Hip, cm<input id="hip" type="number" inputmode="decimal"></label>
+              <label>Height, cm<input id="height" type="number" inputmode="decimal"></label>
+            </div>
+          </details>
+        </fieldset>
+        <details>
+          <summary>Skill, tools and currency</summary>
+          <div class="fields">
+            <label>Sewing skill<select id="skill"><option value="beginner">Beginner</option><option value="some experience">Some experience</option><option value="confident">Confident</option></select></label>
+            <label>I sew with<select id="machine"><option value="1">A machine</option><option value="">Needle and thread</option></select></label>
+            <label>Currency<select id="currency"></select></label>
+            <label class="wide">Things I already have<input id="have" type="text" maxlength="400" placeholder="thread, buttons, elastic, scissors"></label>
+          </div>
+        </details>
+        <button class="go" id="go" type="submit"></button>
+        <p class="small" id="goNote"></p>
+      </form>
+
+      <div id="adjust" role="tabpanel" hidden></div>
+    </div>
+
+    <div class="mat side"><div class="viewer">
+      <div class="matHead"><h2 id="title"></h2><p id="subtitle"></p></div>
+      <canvas id="view" tabindex="0" role="img" aria-label="3D view of the design. Drag or use the arrow keys to turn it."></canvas>
+      <div class="viewBar">
+        <div class="chips" id="angles"><button type="button" data-face="0">Front</button><button type="button" data-face="0.75">Three-quarter</button><button type="button" data-face="1.5708">Side</button><button type="button" data-face="3.1416">Back</button></div>
+        <div class="chips" id="looks"></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section id="cloth" hidden></section>
+  <section id="ideas" hidden></section>
+  <section id="angleshots" class="band"></section>
+  <section id="pattern"></section>
+  <section id="layout" class="band"></section>
+  <section id="shopping"></section>
+  <section id="steps"></section>
+</main>
+<footer><p>A prototype. Patterns are drafted by formula from your measurements, so sew a quick test version in scrap cloth before cutting anything you care about.</p></footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
