@@ -5,7 +5,6 @@ import { createViewer, paintFabric } from './garment3d.js';
 import * as ai from './ai.js';
 import { SAMPLE, SAMPLE_PLAN } from './sample.js';
 
-const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -193,7 +192,7 @@ function renderSizes() {
 function renderButtons() {
   const t = COPY[form.tab] || COPY.fabric;
   $('go').textContent = t.go; $('go').disabled = !!working;
-  $('goNote').textContent = online.ai ? 'Uses your own Claude account. Your pictures go to Claude and nowhere else.' : online.checked ? ai.MESSAGES.offline : '';
+  $('goNote').textContent = online.ai ? (ai.local ? 'Uses your own Gemini key. Your pictures go to Google and nowhere else.' : 'Uses your own Claude account. Your pictures go to Claude and nowhere else.') : online.checked ? ai.MESSAGES.offline : '';
   for (const b of document.querySelectorAll('[data-ai]')) b.disabled = !!working || !online.ai;
 }
 
@@ -352,10 +351,28 @@ function saveProject() {
   renderProjects(); $('projects').hidden = false; document.querySelector('[data-act=projects]').setAttribute('aria-expanded', 'true'); scrollTo(0, 0);
 }
 
+// ---------- Gemini, when the page runs outside Claude ----------
+function renderConnect() {
+  const on = online.ai, box = $('connect');
+  box.hidden = !ai.local; if (!ai.local) return;
+  const list = online.models || (on ? [{ id: ai.savedGemini().model, name: ai.savedGemini().model }] : []);
+  box.innerHTML = on ? `<p><b>Gemini is connected.</b></p><label>Model<select id="model">${opt(Object.fromEntries(list.map((m) => [m.id, m.name])), online.model || ai.savedGemini().model)}</select></label><button type="button" class="link" data-act="forgetKey">Remove key</button>`
+    : `<form id="keyForm"><h2>Connect Gemini to use the AI</h2><p>Get a free key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>, then paste it here. It is saved in this browser and sent only to Google.</p>
+      <div class="ask"><label for="key">Gemini API key<input id="key" type="password" autocomplete="off" spellcheck="false" maxlength="300"></label><button class="quiet">Connect</button></div>
+      <p class="small">On the free tier, Google may use your photos to improve its products.</p></form>`;
+}
+function setOnline(s) { online = { ...s, checked: true }; renderConnect(); renderForm(); renderShopping(); renderButtons(); }
+async function connectKey(key, model) {
+  say('');
+  try { setOnline(await ai.useGemini(key, model)); }
+  catch (e) { const typed = $('key')?.value; renderConnect(); if ($('key')) { $('key').value = typed || ''; $('key').focus(); } say(ai.MESSAGES[e?.code] || ai.MESSAGES.other); }
+}
+
 // ---------- events ----------
 const acts = {
   stop: () => working?.abort(), plan: makePlan, change: askChange, prices: checkPrices, pdf: savePdf, save: saveProject,
   projects(b) { renderProjects(); const open = $('projects').hidden; $('projects').hidden = !open; b.setAttribute('aria-expanded', open); },
+  forgetKey() { setOnline(ai.forgetGemini()); },
   shrink() {
     const s = shrinkToFit(project.spec, project.body, project.cloth, { stretch: project.stretch !== 'none' }, range);
     if (!s) return say('Even a small version will not fit on this cloth. Try a bag, pouch or cushion, or add more cloth.');
@@ -375,6 +392,11 @@ document.addEventListener('click', async (e) => {
   else if (d.open) { const p = (store.get('projects') || [])[d.open]; if (p) { project = await unpack(p); form.tab = 'adjust'; $('projects').hidden = true; renderAll(); scrollTo(0, 0); } }
   else if (d.drop) { const all = store.get('projects') || []; all.splice(+d.drop, 1); store.set('projects', all); renderProjects(); }
 });
+document.addEventListener('submit', (e) => {
+  if (e.target.id !== 'keyForm') return;
+  e.preventDefault(); const key = $('key').value.trim(); if (!key) return $('key').focus();
+  const b = e.target.querySelector('button'); b.disabled = true; b.textContent = 'Checking'; connectKey(key);
+});
 $('form').addEventListener('submit', (e) => { e.preventDefault(); start(); });
 document.addEventListener('input', (e) => {
   const t = e.target, d = t.dataset;
@@ -389,6 +411,7 @@ document.addEventListener('input', (e) => {
 document.addEventListener('change', (e) => {
   const t = e.target, d = t.dataset;
   if (t.type === 'file') { addPhoto(+t.id.slice(-1), t.files[0]); t.value = ''; }
+  else if (t.id === 'model') connectKey(ai.savedGemini().key, t.value);
   else if (t.id === 'item') { form.item = t.value; [form.cw, form.cl, form.cc] = ITEMS[t.value]; renderForm(); remember(); }
   else if (['skill', 'machine', 'currency'].includes(t.id)) { form[t.id] = t.value; remember(); }
   else if (['bust', 'waist', 'hip', 'height'].includes(t.id)) { form.body = normalizeBody({ ...form.body, [t.id]: t.value }); project.body = { ...form.body }; t.value = form.body[t.id]; renderSizes(); const ex = project.example; edited(); project.example = ex; }
@@ -430,8 +453,9 @@ async function boot(kept) {
   const p = kept?.project || store.get('current');
   if (p?.spec) project = await unpack(p).catch(() => project); else project.body = { ...form.body };
   renderAll();
-  try { viewer = createViewer(await import(THREE_URL), view); renderAll(); } catch (e) { console.error(e); $('subtitle').textContent = 'The 3D view could not load on this device. The pattern still works.'; }
-  const r = await ai.ready; online = { ...r, checked: true }; renderForm(); renderShopping(); renderButtons();
+  try { viewer = createViewer(await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'), view); renderAll(); } catch (e) { console.error(e); $('subtitle').textContent = 'The 3D view could not load on this device. The pattern still works.'; }
+  setOnline(await ai.ready);
+  if (ai.local && online.ai) connectKey(ai.savedGemini().key, ai.savedGemini().model); // checks the key still works and fills the model list
 }
 const hot = globalThis.claude?.hot;
 hot?.snapshot?.(() => ({ form, project: project.example ? null : pack(project) }));

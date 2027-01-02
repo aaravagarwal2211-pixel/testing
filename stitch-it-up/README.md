@@ -8,7 +8,7 @@ Private prototype. Turn old cloth into something new, or recreate a garment from
 
 ## How it works
 
-Claude looks at the photos and fills in a small design description (`js/spec.js`). Ordinary code does everything that has to be exact.
+The AI (Claude, or Gemini in the local copy) looks at the photos and fills in a small design description (`js/spec.js`). Ordinary code does everything that has to be exact.
 
 | File | Job |
 | --- | --- |
@@ -16,23 +16,33 @@ Claude looks at the photos and fills in a small design description (`js/spec.js`
 | `js/draft.js` | Pattern pieces from measurements, the cutting layout, metres needed |
 | `js/pdf.js` | Full-size PDF tiles with a 5 cm test square |
 | `js/garment3d.js` | 3D garments wrapped in the photo of your cloth |
-| `js/ai.js` | Every prompt and every AI call. To run it on your own server, replace `ask` here |
+| `js/ai.js` | Every prompt and every AI call, and the choice between Claude and Gemini |
+| `js/gemini.js` | The Gemini connection: key, model list, requests and errors |
 | `js/app.js` | The page |
 | `js/sample.js` | The example shown before you add photos |
 
-There is no build step. AI features run only when the page is opened on claude.ai, on the viewer's own Claude account. Projects are saved in the browser.
+Inside claude.ai the page uses the viewer's own Claude account. Anywhere else it asks for a Gemini API key. Projects are saved in the browser.
 
-## Run it
+## The copy for your own computer
 
 ```bash
-node --test
+npm install
 ```
 
 ```bash
-python3 -m http.server 8000
+npm run build
 ```
 
-Opened locally, everything works except the AI buttons.
+This makes `dist/Stitch It Up.html`, one file that opens with a double-click. Paste a key from [Google AI Studio](https://aistudio.google.com/apikey) into the page to turn the AI on.
+
+- The key is saved in that browser and sent only to Google. Another web page opened from the same computer's disk may be able to read it, so use "Remove key" on a shared computer. Never put a key in the code.
+- Live shop prices are off, because Google's web search is not part of the Gemini free tier.
+
+## Test it
+
+```bash
+npm test
+```
 
 ## Known limits
 

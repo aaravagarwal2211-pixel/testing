@@ -1,6 +1,7 @@
 // Everything that talks to the AI. The rest of the app only sees the four functions at the bottom,
 // so a product version can swap `ask` for its own server without touching anything else.
 import { KINDS, OPTIONS, normalizeSpec } from './spec.js';
+import * as google from './gemini.js';
 
 const list = (o) => Object.keys(o).map((k) => `"${k}"`).join('|');
 const SPEC = `SPEC is the exact shape our pattern software can draft. Use only these values:
@@ -153,14 +154,25 @@ export const clean = {
 };
 
 // ---------- the connection ----------
+// Inside Claude the page uses the viewer's Claude account. Anywhere else it uses Gemini, with the viewer's own key.
+export const local = !globalThis.claude;
 let sample = null, limits = null;
+const status = () => ({ ai: !!sample, images: limits?.images || null, search: !!limits?.webSearch });
 export const ready = (async () => {
   try {
-    sample = (await globalThis.claude?.use?.('sample')) || null;
+    const g = local && google.saved();
+    sample = (local ? g.key && google.gemini(g) : await globalThis.claude?.use?.('sample')) || null;
     limits = sample ? await sample.limits().catch(() => null) : null;
   } catch { sample = null; }
-  return { ai: !!sample, images: limits?.images || null, search: !!limits?.webSearch };
+  return status();
 })();
+export async function useGemini(key, model) {
+  const g = await google.connect(key, model);
+  sample = google.gemini(g); limits = await sample.limits();
+  return { ...status(), model: g.model, models: g.models };
+}
+export function forgetGemini() { google.forget(); sample = limits = null; return status(); }
+export const savedGemini = google.saved;
 
 export const MESSAGES = {
   offline: 'The AI only runs when this page is open inside Claude. Everything else here still works.',
@@ -174,6 +186,15 @@ export const MESSAGES = {
   invalid_json: 'The answer came back scrambled. Press the button again.',
   web_search_unavailable: 'Web search is not available here, so prices stay as estimates.',
   other: 'Could not reach Claude. Check your connection and try again.',
+  ...(local && {
+    offline: 'Connect Gemini at the top of the page to use the AI. Everything else already works.',
+    bad_key: 'Google did not accept that key. Copy it again from Google AI Studio, with no spaces.',
+    model_gone: 'This key cannot use that Gemini model. Pick another one at the top of the page.',
+    rate_limited: 'Gemini says you have reached a limit. Wait a minute, or pick another model at the top of the page. Daily limits start again the next day.',
+    busy: 'Gemini is very busy right now. Wait a moment, then try again.',
+    refused: 'Gemini would not work with that picture or request. Try a different one.',
+    other: 'Could not reach Gemini. Check your internet connection and try again.',
+  }),
 };
 
 async function ask(task, ctx, { images, signal, onProgress } = {}) {
